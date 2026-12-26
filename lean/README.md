@@ -7,7 +7,7 @@ All main theorems of the paper are proved using only Lean's three standard axiom
 | --- | --- | --- |
 | Lean 4 | The proof library builds and its mapped declarations use only the standard axioms. | Passed |
 | nanoda | An independent checker verified the proofs of the four compared statements. | Passed |
-| Comparator | The theorems that are proved are exactly the ones we state. | Passed |
+| Comparator | The four proved Lean declarations match their statements in RegistryChallenge.lean. | Passed |
 
 Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_meissner_flux_repulsive_hubbard/
 <!-- LIVE-LINKS-END -->
@@ -20,22 +20,22 @@ The paper's link is on the [front page of this repository](https://github.com/da
 
 ## What is proved
 
-The models are lattice electrons on the torus (ℤ/Lℤ)^d with a cell of finitely many sites at each point. The class 𝔠 of Section 2.1 allows every real, self-adjoint and number-conserving Hamiltonian inside of a cell. Neighboring cells are mirror images under the exchange of particles and holes, and electrons hop between equivalent sites of neighboring cells with the amplitude t' and with the flux π through each square of four cells. A field h couples to a real pair field that is not zero, and whose pairs sit on two sites with opposite signs κ. The vector potential points along the lattice axis e₁ and acts on the hops between the cells. K_L(q) is the response to a static potential with the wave vector q, and ρ_L = K_L(0) is the stiffness. In the Hubbard models a cell consists of m rings of four sites, with the hopping 1 in a ring, the hopping t₂ between neighboring rings of a cell and the repulsion U = 2.
+The models are lattice electrons on the torus (ℤ/Lℤ)^d with a cell of finitely many sites at each point. In the class 𝔠 of Section 2.1 the Hamiltonian of a cell is self-adjoint and given by a real polynomial with equally many creation and annihilation operators in each term. Neighboring cells are mirror images under the exchange of particles and holes, and electrons hop between equivalent sites of neighboring cells with the amplitude t'. The bond signs give flux π through each square of four cells and have product `(-1)^(L/2 − 1)` along each straight closed path of length L. A field h couples to a real pair field that is not zero, and whose pairs sit on two sites with opposite signs κ. The vector potential points along the lattice axis e₁ and acts on the hops between the cells. K_L(q) is the response to a static potential with the wave vector q, and ρ_L = K_L(0) is the stiffness. In the Hubbard models a cell consists of m rings of four sites, with the hopping 1 in a ring, the hopping t₂ between neighboring rings of a cell and the repulsion U = 2.
 
 - **Theorem 1.1** (`theorem_1_1`). In each system of the class, for d ≥ 2, even L ≥ 4, every positive temperature, t' > 0, h ≥ 0 and every wave vector q perpendicular to e₁: K_L(q) ≥ ρ_L ≥ 0.
 - **Theorem 1.2** (`theorem_1_2_a`, `theorem_1_2_b`), for d ≥ 2 and even L ≥ 4. (a) The stiffness is at least c t'² times the third power of the absolute value of the order parameter, for β ≥ 1, 0 < t' ≤ 1 and 0 ≤ h ≤ 1. (b) Let σ > 0. Without a field and for 0 < t' ≤ 1, if the mean square of the averaged pair field is at least σ², then ρ_L ≥ c t'² in the printed range of temperatures and sizes. The constants depend on the Hamiltonian of a cell only through an upper bound for its norm.
 - **Theorems 1.3, 1.4 and 1.5** (one statement, `theorem_1_3_1_4_1_5`). For d = 2 and d = 3 there are m, t₂ > 0 and ν₀ such that the following holds for all small t' > 0 and all ν in the interval of the paper, whose center and length are given by the couplings K₁ and u of this cell.
   - *Meissner effect:* the response at all wave vectors perpendicular to e₁ is at least c t'². In the ground state this holds for the lower limits β → ∞, then L → ∞ through the even numbers, then h ↓ 0. For d = 3 it holds without a field on every torus with even L ≥ C, for C/L³ ≤ T ≤ ϑ₀ t'².
-  - *Off-diagonal long-range order* of the pairs at T = 0, and for d = 3 also for 0 ≤ T ≤ ϑ₀ t'².
-  - *Flux quantization* for d = 3, every even L ≥ C and 0 ≤ T ≤ ϑ₀ t'²: the free energy as a function of the flux θ has the period π, which is the flux hc/2e, up to C t'² exp(-cL). Its barriers between the multiples of π are bounded above and below by multiples of t'² L dist(θ, πℤ)², up to the printed errors.
+  - *Off-diagonal long-range order* of the pairs at h = 0. The lower limit through even L ≥ 4 is positive at T = 0 and, for d = 3, throughout 0 ≤ T ≤ ϑ₀ t'².
+  - *Flux quantization* for d = 3, h = 0, every even L ≥ C and 0 ≤ T ≤ ϑ₀ t'²: the free energy as a function of the flux θ has the period π, which is the flux hc/2e, up to C t'² exp(-cL). Its barriers between the multiples of π are bounded above and below by multiples of t'² L dist(θ, πℤ)², up to the printed errors.
 
 These four declarations are compared with their statements by `lake comparator`. The library also proves the following results, which are not a part of this comparison:
 
-- **Theorem 11.1** (`theorem_11_1`), the general statement behind the period hc/2e. Let an odd number of electrons in a cell cost at least the energy g > 0, let κ be a bound for the norms of all hopping operators, let D be the dimension of the Fock space of a cell, and let r = 8dκt'/g ≤ 1/2. Then for L ≥ 3, t' > 0, D ≥ 2 and 0 ≤ T ≤ g/(2 log D) the free energy has the period π in the flux up to (g/d) L^(d-1) r^L.
-- **Proposition 9.1** (`proposition_9_1`): long-range order without a field gives an order parameter in every field h > 0, for every temperature T ≥ 0.
-- **The symmetries of the free energy** (`fluxEnergy_symmetries`), a part of Lemma 10.1 which the abstract and the text after Theorem 1.5 use: in every system of the class, for even L ≥ 4 and T ≥ 0, F is even, has the exact period 2π, and has its minimum at the flux zero.
+- **Theorem 11.1** (`theorem_11_1`), the general statement behind the period hc/2e. Consider the systems of Section 11.1 in d ≥ 1 dimensions, with number-conserving cell Hamiltonians and single-electron hopping between neighboring cells. Let an odd number of electrons in a cell cost at least the energy g > 0, let κ be a bound for the norms of all hopping operators, let D be the dimension of the Fock space of a cell, and let r = 8dκt'/g ≤ 1/2. Then for L ≥ 3, t' > 0, D ≥ 2 and 0 ≤ T ≤ g/(2 log D) the free energy has the period π in the flux up to (g/d) L^(d-1) r^L.
+- **Proposition 9.1** (`proposition_9_1`). For every T ≥ 0 and h > 0, the lower limit of the order parameter `M_{L,h}` is at least the lower limit of `σ_L` at zero field, both as L tends to infinity through even sizes.
+- **The symmetries of the free energy** (`fluxEnergy_symmetries`), a part of Lemma 10.1 which the abstract and the text after Theorem 1.5 use: in every system of the class, for h = 0, even L ≥ 4 and T ≥ 0, F is even, has the exact period 2π, and has its minimum at the flux zero.
 
-No result of others is assumed. The theorems have no hypothesis that stands for a cited result or for a step of the proof, and there are no computer calculations taken on trust: the exact data of the ring of four sites are checked by Lean itself.
+No result of others is assumed. The theorems have no hypothesis that stands for a cited result or for a step of the proof. No computer calculations are taken on trust. Lean checks all ring calculations used in its proof.
 
 ## What to know when you compare Lean and the paper
 
