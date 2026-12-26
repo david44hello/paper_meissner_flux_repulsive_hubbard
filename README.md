@@ -1,0 +1,24 @@
+# Electrons That Only Repel Each Other Show the Meissner Effect and Flux Quantization in Weakly Coupled Hubbard Cells
+
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Version:** `v1` (2026-12-26)  
+**Permanent record:** https://mathpreprints.org/MVDFT.VZSZH  
+**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25650133  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25650132
+
+## Abstract
+
+Two effects define a superconductor: it expels magnetic fields, and the flux through a superconducting ring is quantized in units of hc/2e, half of the unit that single electrons would give. We prove both, as statements on equilibrium free energies, for Hubbard models whose only interaction is an on-site repulsion. The models are crystals of weakly coupled cells. The energies of the sites alternate from cell to cell, and the real hopping amplitudes between the cells have the flux π through each square of four cells. First, the static linear response to a transverse magnetic vector potential along a lattice axis, on the bonds between the cells, has a positive lower bound that is the same for all wavelengths and all large volumes. So the coefficient K in London's equation j = −KA stays positive at long wavelengths. In three dimensions this holds at low positive temperature. For the ground state, in two and three dimensions, we add a weak field that selects the phase of the pairs, and remove it after the limit of infinite volume. Second, on a three-dimensional torus that is threaded by a magnetic flux, in the ground state and at low positive temperature, the free energy has the period hc/2e and is minimal at the multiples of hc/2e, both up to an error that is exponentially small in the size of the torus, and the barriers between neighboring minima grow linearly with the size. In December 2026 Cao proved for models of this kind that electron pairs have off-diagonal long-range order and that the stiffness against an infinitesimal uniform twist is positive, and we follow his strategy for these two results. The new steps are an inequality that bounds the response at every transverse wave vector from below by the stiffness, a lower bound for the free energy at every finite flux, and a proof that single electrons that wind around the torus contribute only an exponentially small amount to the dependence on the flux.
+
+## Contents
+
+- `paper/meissner_flux_repulsive_hubbard_v1.pdf`: the paper (v1, 50 pages).
+- `paper/meissner_flux_repulsive_hubbard_v1.tex`: its LaTeX source.
+- `SHA256SUMS`: checksums of the files.
+
+## License
+
+- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
