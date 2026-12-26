@@ -1,0 +1,10 @@
+Copyright (C) Dave Goel 2026--now.
+
+Two files of lean/MeissnerFlux/Proofs/ contain short proofs that are adapted from the Lean formalization
+of arXiv:2205.00835 in https://github.com/google-deepmind/formal-papers-2022 (Apache License 2.0):
+the product formula of Trotter for matrices and an estimate for differences of powers, in Engine.lean and
+in LoopsExp.lean.
+
+lean/MeissnerFlux/Proofs/SourcesTrace.lean contains proofs that are adapted from MatrixConcentration.lean
+in the Lean formalization of arXiv:2308.07014 in https://github.com/google-deepmind/formal-papers-2023
+(Apache License 2.0): the trace inequality for powers of a matrix and the product formula.
