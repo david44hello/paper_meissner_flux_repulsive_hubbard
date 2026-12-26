@@ -1,0 +1,16 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "MeissnerFlux.theorem_1_1",
+    "MeissnerFlux.theorem_1_2_a",
+    "MeissnerFlux.theorem_1_2_b",
+    "MeissnerFlux.theorem_1_3_1_4_1_5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
