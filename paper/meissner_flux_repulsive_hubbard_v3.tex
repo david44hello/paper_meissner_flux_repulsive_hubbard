@@ -1,17 +1,15 @@
-
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem,graphicx,needspace}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\dimen\footins=9.2in
+\skip\footins=6pt plus 4pt minus 2pt
 \emergencystretch=1.5em
 \raggedbottom
 \hypersetup{
-  pdftitle={Electrons That Only Repel Each Other Show the Meissner Effect and Flux Quantization in Weakly Coupled Hubbard Cells},
+  pdftitle={Purely Repulsive Electrons Show the Meissner Effect and Flux Quantization in Weakly Coupled Hubbard Cells},
   pdfauthor={Dave Goel}
 }
 
@@ -22,6 +20,7 @@
 \newtheorem{conjecture}[theorem]{Conjecture}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+\newtheorem{openquestion}[theorem]{Open Question}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
@@ -44,7 +43,7 @@
 \allowdisplaybreaks[1]
 \makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
 
-\title[Meissner Effect and Flux Quantization from Repulsion]{Electrons That Only Repel Each Other Show the Meissner Effect and Flux Quantization in Weakly Coupled Hubbard~Cells}
+\title[Meissner Effect and Flux Quantization from Repulsion]{Purely Repulsive Electrons Show the Meissner Effect and Flux Quantization in Weakly Coupled Hubbard~Cells}
 \author{Dave Goel}
 \subjclass[2020]{Primary 82D55; Secondary 82B10, 82B20, 81V74}
 \keywords{superconductivity, Meissner effect, flux quantization, repulsive Hubbard model, reflection positivity, off-diagonal long-range order, superfluid stiffness}
@@ -52,6 +51,7 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -60,26 +60,43 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-Two effects define a superconductor: it expels magnetic fields, and the flux through a superconducting ring is quantized in units of $hc/2e$, half of the unit that single electrons would give. We prove both, as statements on equilibrium free energies, for Hubbard models whose only interaction is an on-site repulsion. The models are crystals of weakly coupled cells. The energies of the sites alternate from cell to cell, and the real hopping amplitudes between the cells have the flux $\pi$ through each square of four cells. First, the static linear response to a transverse magnetic vector potential along a lattice axis, on the bonds between the cells, has a positive lower bound that is the same for all wavelengths and all large volumes. So the coefficient $K$ in London's equation $j=-KA$ stays positive at long wavelengths. In three dimensions this holds at low positive temperature. For the ground state, in two and three dimensions, we add a weak field that selects the phase of the pairs, and remove it after the limit of infinite volume. Second, on a three-dimensional torus that is threaded by a magnetic flux, in the ground state and at low positive temperature, the free energy has the period $hc/2e$ and is minimal at the multiples of $hc/2e$, both up to an error that is exponentially small in the size of the torus, and the barriers between neighboring minima grow linearly with the size. In December 2026 Cao proved for models of this kind that electron pairs have off-diagonal long-range order and that the stiffness against an infinitesimal uniform twist is positive, and we follow his strategy for these two results. The new steps are an inequality that bounds the response at every transverse wave vector from below by the stiffness, a lower bound for the free energy at every finite flux, and a proof that single electrons that wind around the torus contribute only an exponentially small amount to the dependence on the flux.\footnotemark[2]
+Two equilibrium effects define a superconductor: magnetic-field expulsion and $hc/2e$ flux quantization. We prove equilibrium free-energy versions of both for certain purely repulsive Hubbard crystals ($U$ near $2$) of weakly coupled multi-ring cells with tuned alternating site energies, $\pi$-flux equivalent-site hopping, and no orbital projectors. First, the static response to an axis-aligned transverse vector potential on inter-cell bonds stays uniformly positive over all perpendicular wave vectors: on large even-side cubic 3D tori at low temperature ($T\ge C/L^3$) with zero pair field, and at zero temperature in 2D and 3D ($\beta\to\infty$, $L\to\infty$ over even-side tori, then vanishing pair field). Second, on large even-side cubic 3D tori at zero and low temperature, the free energy has period $hc/2e$ up to an error exponentially small in side length $L$, with barriers linear in $L$. Following Cao's December 2026 strategy, we contribute a transverse-response inequality, an exponential winding bound, and a finite-flux barrier bound.\footnotemark[2]
 \end{abstract}
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/MVDFT.VZSZH}{mathpreprints.org/MVDFT.VZSZH} and \href{https://github.com/david44hello/paper_meissner_flux_repulsive_hubbard/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-26, 07:55 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25650133}{doi:10.5281/zenodo.25650133} (latest \href{https://doi.org/10.5281/zenodo.25650132}{25650132}) \textperiodcentered{} \href{https://github.com/david44hello/paper_meissner_flux_repulsive_hubbard/tree/v1}{GitHub v1}
-\item \textbf{2026-12-26, 16:25 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25661112}{doi:10.5281/zenodo.25661112} \textperiodcentered{} \href{https://github.com/david44hello/paper_meissner_flux_repulsive_hubbard/tree/v2}{GitHub v2}
+\item \textbf{2026-12-26, 16:27 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25661112}{doi:10.5281/zenodo.25661112} \textperiodcentered{} \href{https://github.com/david44hello/paper_meissner_flux_repulsive_hubbard/tree/v2}{GitHub v2} \textperiodcentered{} \href{https://hexagonmath.org/2612.08798}{Hexagon 2612.08798}
+\item \textbf{2026-12-29, 09:35 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25747378}{doi:10.5281/zenodo.25747378} \textperiodcentered{} \href{https://github.com/david44hello/paper_meissner_flux_repulsive_hubbard/tree/v3}{GitHub v3}
 \end{itemize}}
-\footnotetext[2]{\urlstyle{same}Lean~4 source: \url{https://github.com/david44hello/paper_meissner_flux_repulsive_hubbard/tree/main/lean}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean~4 source: \url{https://github.com/david44hello/paper_meissner_flux_repulsive_hubbard/tree/main/lean}}
 \setcounter{footnote}{2}
 
-\section{Introduction and results}\label{sec:intro}
+\section{Introduction}\label{sec:intro}
 
-A superconductor expels magnetic fields, and a superconducting ring holds a magnetic flux that is a multiple of $hc/2e$. On the level of linear response the first of the two, the \emph{Meissner effect}, is London's equation: a static transverse vector potential $A$ is answered by a current $-K A$, where $K$ stays positive down to the longest wavelengths. In a normal metal the response to a transverse potential with the wave vector $q$ goes to zero for $q\to0$. This is the criterion of Scalapino, White and Zhang \cite{SWZ}, and it is stronger than the absence of resistance. The second one is \emph{flux quantization}. Byers and Yang \cite{ByersYang} explained it by the free energy as a function of the flux through the ring. It always has the period $hc/e$. In a superconducting state of electron pairs one expects that it nearly has the period $hc/2e$, with minima near all multiples of $hc/2e$ and with barriers between them.
+Can electrons that only repel each other form a superconductor that expels magnetic fields and quantizes magnetic flux in units of $hc/2e$? Byers and Yang~\cite{ByersYang}, Yang~\cite{Yang}, and Scalapino, White, and Zhang~\cite{SWZ} established these two equilibrium effects as the defining tests of a superconductor, and the Hubbard-model reviews of Lieb~\cite{Lieb1995}, Tasaki~\cite{Tasaki1998}, and Arovas, Berg, Kivelson, and Raghu~\cite{Arovas2022} highlight proving superconductivity from purely repulsive interactions as a central open problem in mathematical physics and condensed-matter theory. After Cao~\cite{Cao} proved off-diagonal long-range order and uniform-twist stiffness in projector-coupled repulsive Hubbard models in December 2026, three basic questions remained open: the static transverse Meissner response at nonzero wave vectors, a reflection-positive lattice without orbital projectors, and $hc/2e$ flux quantization with growing free-energy barriers.
 
-Can these two effects be proved for electrons that only repel each other? In December 2026 Cao \cite{Cao} proved that there are Hubbard models with an on-site repulsion as the only interaction whose electron pairs have off-diagonal long-range order, and that these models have a positive \emph{stiffness}: the free energy grows if the phase is twisted uniformly around the torus. In three dimensions at low positive temperature he needs no symmetry-breaking field for this. The response to a transverse potential with $q\ne0$ is left open in that work. It is listed there as a next step, together with the question whether there are models without projectors on orbitals for which reflection positivity holds. In this paper we answer the second question, and the first one for potentials along a lattice axis, and we go from infinitesimal twists to every finite flux.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_meissner.pdf}
+\caption{Static linear response $K_L(q)$ to a transverse vector potential along the lattice axis $e_1$ as a function of the perpendicular wave vector $\|q_\perp\|_\infty$ ($q\perp e_1$; $t'$ is the inter-cell hopping). (a)~Cao~\cite{Cao} (December 2026) established positive uniform-twist stiffness $\rho_L=K_L(0)\ge c(t')^2>0$ in projector-coupled bilayers, leaving the transverse response at $q\ne0$ open. (b)~For the projector-free weakly coupled Hubbard cells of Section~\ref{sec:modeldef} ($U=2$, sufficiently large even $m\ge4$, small $t_2>0$, $0<t'\le t'_*$, $\nu$ in \eqref{eq:nuintro}, even $L\ge C$), Theorem~\ref{thm:transverse} gives $K_L(q)\ge\rho_L$ for every $q\perp e_1$, and Theorem~\ref{thm:meissner} places $K_L(q)$ above $c(t')^2$ (for $d=3$ at $h=0$, $C/L^3\le T\le\vartheta_0(t')^2$, and for $d=2,3$ in the iterated ground-state limit $\beta\to\infty$, $L\to\infty$, $h\downarrow0$), while Remark~\ref{rem:upper} gives the matching upper bound $C(t')^2$ at $h=0$ and in that iterated limit.}
+\label{fig:meissner}
+\end{figure}
+
+On the level of linear response, the \emph{Meissner effect} is London's equation: a static transverse vector potential $A$ is answered by a current $j=-KA$, where $K$ stays positive down to the longest wavelengths. In a normal metal, by contrast, the response to a transverse potential with wave vector $q$ vanishes as $q\to0$. This is the criterion of Scalapino, White, and Zhang~\cite{SWZ}, and it is strictly stronger than the absence of resistance. The second signature is \emph{flux quantization}. Byers and Yang~\cite{ByersYang} explained it through the equilibrium free energy $F(\theta)$ as a function of the magnetic flux $\theta$ threaded through a ring: gauge invariance always gives period $hc/e$, whereas in a superconducting state of electron pairs one expects period $hc/2e$ up to exponentially small errors, with minima near all multiples of $hc/2e$ and growing free-energy barriers between them. For local Hamiltonians with a spin gap and a unique singlet ground state, Hastings~\cite{Hastings} constructed a trial state at flux $hc/2e$ exponentially close in energy to zero flux, leaving thermal states and finite-flux barriers open.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_flux.pdf}
+\caption{Scaled equilibrium free-energy barrier $\Delta F_L(\theta)/((t')^2L)$, where $\Delta F_L(\theta)=F_L(\theta)-F_L(0)$, on a three-dimensional torus threaded by magnetic flux $\theta$ ($U=2$, even $m\ge4$ and small $t_2>0$ as in Theorem~\ref{thm:meissner}, $0<t'\le t'_*$, $\nu$ in \eqref{eq:nuintro}, $h=0$, $0\le T\le\vartheta_0(t')^2$, even $L\ge L_*$). (a)~Previously known results for purely repulsive electrons: exact $2\pi=hc/e$ periodicity (Byers--Yang~\cite{ByersYang}) and an exponentially close $T=0$ trial energy at $\theta=\pi$ under a spin-gapped unique-singlet hypothesis (Hastings~\cite{Hastings}), with thermal states and finite-flux barriers open. (b)~Theorem~\ref{thm:flux} proves half-flux periodicity $|F(\theta+\pi)-F(\theta)|\le C(t')^2e^{-cL}$ via odd-cell loop suppression (Theorem~\ref{thm:loops}) and the quadratic corridor $c\,\dist(\theta,\pi\Z)^2-\delta_L/((t')^2L)\le \Delta F_L(\theta)/((t')^2L)\le C\,\dist(\theta,\pi\Z)^2+Ce^{-cL}/L$, where $\delta_L=C(t')^2e^{-cL}$ for $T\ge(t')^2/L^3$ and $\delta_L=C(t')^2/L^3$ for $0\le T<(t')^2/L^3$, yielding $O((t')^2L)$ equilibrium barriers between multiples of $hc/2e$.}
+\label{fig:flux}
+\end{figure}
+
+Building self-containedly on Cao's strategy~\cite{Cao}, we resolve all three questions---the transverse response for potentials along a lattice axis, a projector-free lattice, and equilibrium behavior at every finite flux (Figures~\ref{fig:meissner} and~\ref{fig:flux}). Our main results are:
 \begin{itemize}[leftmargin=1.6em]
-\item \emph{The transverse response is at least the stiffness} (Theorem~\ref{thm:transverse}). This holds for potentials along a lattice axis, in every finite volume, at every positive temperature and for every wave vector $q$ perpendicular to this axis, for a general class of lattice electrons with reflection positivity.
-\item \emph{The Meissner effect from repulsion} (Theorem~\ref{thm:meissner}). There are Hubbard models in two and three dimensions, with real hopping and an on-site repulsion $U>0$ as the only interaction, for which $K$ has in the thermodynamic limit a positive lower bound that is the same for all wavelengths. From one cell to another an electron hops in these models only between \emph{equivalent sites}.
-\item \emph{Flux quantization from repulsion} (Theorem~\ref{thm:flux}). For the same models in three dimensions the free energy on a torus has, as a function of the flux through it, the period $hc/2e$ up to an exponentially small error, and between the multiples of $hc/2e$ there are barriers that grow linearly with the size of the torus.
-\item \emph{A simpler proof of the order.} We give a proof of the long-range order and of the stiffness for our models in which only the exact data of one ring of four sites come from a computer.
+\item \emph{The transverse response is at least the stiffness} (Theorem~\ref{thm:transverse}). For potentials along a lattice axis, in every finite volume, at every positive temperature, and for every wave vector $q$ perpendicular to this axis, $K_L(q)\ge\rho_L\ge0$ for a general class $\mathfrak C$ of reflection-positive lattice electron models with arbitrary intra-cell interactions.
+\item \emph{The Meissner effect from repulsion} (Theorem~\ref{thm:meissner}). There are Hubbard crystals in two and three dimensions, with real equivalent-site hopping and an on-site repulsion $U>0$ as the only interaction, for which $K_L(q)$ has a positive lower bound uniform over all transverse wavelengths and large volumes.
+\item \emph{Flux quantization from repulsion} (Theorem~\ref{thm:flux}). For the same models in three dimensions, the free energy on a torus has period $hc/2e$ up to an exponentially small error (proved in Theorem~\ref{thm:loops} in every dimension without reflection positivity, $\pi$-flux, or translation invariance), and between the multiples of $hc/2e$ there are equilibrium barriers growing linearly with the size of the torus.
+\item \emph{A fixed-scale proof of pair order} (Theorem~\ref{thm:main}). We give a self-contained proof of off-diagonal long-range order and stiffness in which the effective spin model enters only at one fixed length scale and only the exact data of one four-site ring come from a computer.
 \end{itemize}
 
 \subsection{A general inequality}\label{sec:introgeneral}
@@ -100,7 +117,7 @@ For each system of the class $\mathfrak C$, all even $L\ge4$, $0<\beta<\infty$, 
 \end{equation}
 \end{theorem}
 
-The proof is one page. A reflection at a plane parallel to $e_1$ leaves a potential in the direction $e_1$ unchanged, so the free energy for a potential that depends on the other coordinates is at least the mean of the free energies for constant potentials.
+The proof is one page (Section~\ref{sec:transverse}). A reflection at a plane parallel to $e_1$ leaves a potential in the direction $e_1$ unchanged, so the free energy for a potential that depends on the other coordinates is at least the mean of the free energies for constant potentials.
 
 For the stiffness itself there are two theorems of Cao, one with a field and one without. Let $M_{L,h}=\frac1N\sum_x\langle\Phi_x\rangle$ be the order parameter in the field $h$.
 
@@ -122,14 +139,18 @@ On the Hamiltonian of a cell the constants depend only through an upper bound fo
 In part (a) Cao has the square of the mean value of a pair observable that is spread over a block of imaginary time \cite[Theorem ``Phase-selected quasi-average stiffness inequality'']{Cao}. For the order parameter at one time we get the third power. Part (b) is a finite-volume version of his Master Theorem~B together with his transfer criterion from equal times. In place of his asymptotic conditions it has inequalities for the temperature and the volume of each single torus. We give his arguments for the class $\mathfrak C$ in Sections~\ref{sec:stiffness} and~\ref{sec:nofield}. Together with Theorem~\ref{thm:transverse} we see that in the class $\mathfrak C$ \emph{long-range order of the pairs in $\Phi_x$ implies the Meissner effect}, on each large finite torus and without a field that breaks the symmetry, if the temperature is in the range \eqref{eq:orderhyp}.
 
 \subsection{The Meissner effect from repulsion}\label{sec:intromodel}
-In our Hubbard models a cell consists of $m$ rings of four sites. Inside a ring the hopping is $1$, neighboring rings of a cell are joined by a weaker hopping $t_2$, and the repulsion is $U=2$, in units of the hopping in a ring. Between equivalent sites of neighboring cells the electrons hop with the amplitudes $\pm t'$, with the flux $\pi$ through each square of four cells. The energies of the sites have two values, which alternate from cell to cell as the colors of a chessboard. In the cells of one color the two lowest states have zero or two holes, and in the other cells zero or two additional electrons. The mean density is one electron per site. So
+In our Hubbard models a cell consists of $m$ rings of four sites arranged in a cycle (Section~\ref{sec:modeldef}). Inside a ring the hopping is $1$, neighboring rings of a cell are joined by a weaker hopping $t_2>0$, and the repulsion is $U=2$, in units of the hopping in a ring. Between equivalent sites of neighboring cells the electrons hop with the amplitudes $\pm t'$, with the flux $\pi$ through each square of four cells. The energies of the sites take the two values $-\frac U2-\varepsilon_x\nu$, alternating from cell to cell with the chessboard parity $\varepsilon_x=(-1)^{x_1+\dots+x_d}$. In the cells of one color the two lowest states have zero or two holes, and in the other cells zero or two additional electrons, so the mean density is one electron per site. Thus
 \[
  H=\text{hopping}+U\sum_{\text{sites}}n_\uparrow n_\downarrow+\text{energies of the sites}
 \]
-is a crystal with $4m$ sites per cell and a hopping of short range. The pair field is of the type $d$: $\Phi_x=\varepsilon_x(\Delta_x+\Delta_x^\dagger)$, where $\Delta_x$, see \eqref{eq:Deltax}, is a sum of products $c_{xi\uparrow}c_{xj\downarrow}$ on the bonds of one ring, with signs that alternate around the ring, and $\varepsilon_x=\pm1$ is the color of the cell.
+is a crystal with $4m$ sites per cell and short-range hopping. The pair field is of $d$-wave type on the first ring of each cell: $\Phi_x=\varepsilon_x(\Delta_x+\Delta_x^\dagger)$, where $\Delta_x=\frac12\sum_{r\in\Z/4\Z}(-1)^r\big(c_{x,(r,1),\uparrow}c_{x,(r+1,1),\downarrow}-c_{x,(r,1),\uparrow}c_{x,(r-1,1),\downarrow}\big)$ sums singlet pairs on the bonds of ring $a=1$ with alternating signs around the ring.
 
 \begin{theorem}[Meissner effect]\label{thm:meissner}
-Let $d=2$ or $3$ and $U=2$. There are numbers $m$, $t_2>0$, $t'_*>0$ and $c>0$ such that for each $0<t'\le t'_*$ and for all numbers $\nu$ in the interval \eqref{eq:nuinterval}, which depends on $t'$ and has a length proportional to $(t')^2$, the Hubbard model \eqref{eq:Hx}, in which the sites have the energies $-\frac U2\mp\nu$, has the following property. ($L$ is always even.)
+Let $d=2$ or $3$ and $U=2$. There are an even integer $m\ge4$ and real numbers $t_2>0$, $t'_*>0$, $\nu_0$, $K_1$, $\xi_0>0$, and $c>0$ such that for each $0<t'\le t'_*$ and every $\nu$ in the interval
+\begin{equation}\label{eq:nuintro}
+ \Big|\nu-\nu_0+\frac d2K_1\,(t')^2\Big|\le\xi_0\,(t')^2,
+\end{equation}
+the coupled-ring Hubbard crystal of Section~\ref{sec:modeldef}, with site energies $-\frac U2-\varepsilon_x\nu$, has the following properties (for even $L\ge4$).
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
 \item In the ground state, that is, for the limit $\beta\to\infty$ of the response on a given torus,
 \begin{equation}\label{eq:meissner}
@@ -141,28 +162,28 @@ Let $d=2$ or $3$ and $U=2$. There are numbers $m$, $t_2>0$, $t'_*>0$ and $c>0$ s
 \end{equation}
 \end{enumerate}
 \end{theorem}
-The same is true for all $U$ in an open interval around $2$, see Remark~\ref{rem:U}. Part (b) needs neither a limit nor a field: at each temperature $0<T\le\vartheta_0(t')^2$ it holds on every sufficiently large torus. In part (a) the order of the limits is the usual one for a broken symmetry: the volume goes to infinity before the field $h$, which prefers one phase of the pairs, is removed. For $d=2$ without a field see Remark~\ref{rem:twod}. The power $(t')^2$ is the right one: a pair hops from cell to cell in second order in $t'$, and we have $K_L(q)\le C\big((t')^2+t'\sqrt h\big)$, see Remark~\ref{rem:upper}. Suppose that the electrons are coupled to a magnetic field with the energy density $B^2/2e^2$, and that the total energy is taken to second order in the fields. In this approximation a weak static field with a potential along a lattice axis and a small wave vector $q$ perpendicular to this axis is reduced by the factor $(1+e^2K/|q|^2)^{-1}$, which is at most $|q|^2/(|q|^2+e^2c\,(t')^2)$ by \eqref{eq:meissner} and \eqref{eq:meissnerT}. So the components of such a field that vary slowly are expelled, if the flux through single cells is neglected as in Section~\ref{sec:introgeneral}. (This is not yet a bound for the penetration depth. That would need to know how $K$ depends on $q$.)
+The interval \eqref{eq:nuintro} balances the zero- and two-hole cell ground states after accounting for the second-order inter-cell energy shift $\frac d2K_1(t')^2$; the parameters $\nu_0$, $K_1$, and $\xi_0$ are determined explicitly by the single cell $(m,t_2)$ in Section~\ref{sec:odlro} and Appendices~\ref{sec:cell} and~\ref{sec:effective}. The same result holds for all $U$ in an open interval around $2$, see Remark~\ref{rem:U}. Part~(b) needs neither a limit nor a field: at each temperature $0<T\le\vartheta_0(t')^2$ it holds on every sufficiently large torus. In part~(a) the order of limits is the usual one for a broken symmetry: the volume goes to infinity before the field $h$, which prefers one phase of the pairs, is removed. For $d=2$ without a field see Remark~\ref{rem:twod}. The power $(t')^2$ is sharp: a pair hops from cell to cell in second order in $t'$, and we have $K_L(q)\le C\big((t')^2+t'\sqrt h\big)$ by Remark~\ref{rem:upper}. If the electrons are coupled to a magnetic field with energy density $B^2/(2e^2)$ and the total energy is expanded to second order in the fields, a weak static field with potential along a lattice axis and small wave vector $q\perp e_1$ is reduced by $(1+e^2K/|q|^2)^{-1}\le |q|^2/(|q|^2+e^2c(t')^2)$ by \eqref{eq:meissner} and \eqref{eq:meissnerT}. Thus slowly varying components of such a field are expelled when intra-cell flux is neglected, as in Section~\ref{sec:introgeneral}. (This does not yet yield a bound on the penetration depth, which would require controlling the $q$-dependence of $K$.)
 
-The input for Theorem~\ref{thm:meissner} is the order. Let
+The input for Theorem~\ref{thm:meissner} is off-diagonal long-range order of pairs. Let
 \begin{equation}\label{eq:order}
  \Omega_L(T)=\frac1{N^2}\sum_{x,y\in\Lambda}\varepsilon_x\varepsilon_y\,\langle\Delta_x^\dagger\Delta_y\rangle_{T,h=0},
 \end{equation}
-and for $T=0$ its limit $T\to0$ on the given torus, the mean over the ground states. If $\Omega_L$ does not go to zero for $L\to\infty$, there is off-diagonal long-range order in the sense of Yang \cite{Yang}.
+and for $T=0$ its limit $T\to0$ on the given torus, the mean over the ground states. If $\Omega_L$ stays bounded away from zero as $L\to\infty$, there is off-diagonal long-range order in the sense of Yang~\cite{Yang}.
 
 \begin{theorem}[Off-diagonal long-range order]\label{thm:main}
-In the situation of Theorem~\ref{thm:meissner} there is $c>0$, which does not depend on $t'$, with $\liminf_{L\to\infty}\Omega_L(T)\ge c$ for $T=0$, and for $d=3$ and all $0\le T\le\vartheta_0(t')^2$.
+In the situation of Theorem~\ref{thm:meissner} there is $c>0$, independent of $t'$, with $\liminf_{L\to\infty}\Omega_L(T)\ge c$ for $T=0$, and for $d=3$ and all $0\le T\le\vartheta_0(t')^2$.
 \end{theorem}
-Cao \cite{Cao} proved such a theorem before us, for bilayers of rings that are coupled by projectors on two orbitals. He also has explicit lower bounds for the critical temperature in units of the square of the hopping, an open set of parameters, and more. Our proof gives no such numbers. It is simpler, because apart from the exact data of one ring (Appendix~\ref{app:ring}) the electrons enter only through constants that need not be known, see Section~\ref{sec:strategy}. The only other sharp number is a bound for an integral in the effective spin model (Appendix~\ref{app:integrals}).
+Cao~\cite{Cao} proved such a theorem before us, for bilayers of rings coupled by projectors on two orbitals, together with explicit lower bounds for the critical temperature in units of the squared hopping and an open set of parameters. Our proof gives no such numerical bounds, but is simpler: apart from the exact data of one four-site ring (Appendix~\ref{app:ring}) and one integral bound for the effective spin model (Appendix~\ref{app:integrals}), the electrons enter only through constants that need not be evaluated explicitly.
 
 \subsection{Flux quantization}\label{sec:introflux}
-Now let $d=3$ and $h=0$, and consider the same Hubbard models on the torus with $N=L^3$ cells. A flux $\theta$ through the torus gives an electron that goes once around the torus in the direction $-e_1$ the phase $e^{\mathrm i\theta}$. (The sign of $\theta$ plays no role in the results.) So $\theta=2\pi$ is the flux $hc/e$, and $\theta=\pi$ is the flux $hc/2e$. We distribute this phase evenly over the bonds, that is, we take $A_x=\theta/L$ for all $x$:
+Now let $d=3$ and $h=0$, and consider the same Hubbard models on the torus with $N=L^3$ cells. A flux $\theta$ through the torus gives an electron that travels once around the torus in the direction $-e_1$ the phase $e^{\mathrm i\theta}$ (the sign of $\theta$ plays no role). Thus $\theta=2\pi$ corresponds to the flux $hc/e$, and $\theta=\pi$ to $hc/2e$. Distributing this phase evenly over the inter-cell bonds in direction $e_1$ sets $A_x=\theta/L$ for all $x$, multiplying each hop from $x+e_1$ to $x$ by $e^{\mathrm i\theta/L}$ and its adjoint by $e^{-\mathrm i\theta/L}$:
 \begin{equation}\label{eq:fluxH}
- H(\theta)=\sum_xH_x+t'\sum_xK_{\{x,x+e_1\}}(\theta/L)+t'\sum_{j=2}^3\sum_xK_{\{x,x+e_j\}} ,
+ H(\theta)=\sum_xH_x+t'\sum_xK_{\{x,x+e_1\}}(\theta/L)+t'\sum_{j=2}^3\sum_xK_{\{x,x+e_j\}} .
 \end{equation}
-with the hopping operators \eqref{eq:Kb}. Let $F(\theta)$ be the free energy of $H(\theta)$ at the temperature $T$, and for $T=0$ the lowest eigenvalue. Let $\dist(\theta,\pi\Z)$ be the distance from $\theta$ to the nearest multiple of $\pi$.
+Let $F(\theta)$ be the free energy of $H(\theta)$ at temperature $T$, and for $T=0$ its lowest eigenvalue. Let $\dist(\theta,\pi\Z)$ be the distance from $\theta$ to the nearest multiple of $\pi$.
 
 \begin{theorem}[Flux quantization in units of $hc/2e$]\label{thm:flux}
-Let $d=3$ and $U=2$, and let $m$ and $t_2$ be as in Theorem~\ref{thm:meissner}. There are numbers $t'_*,\vartheta_0,c>0$ and $C,L_*<\infty$ such that for all $0<t'\le t'_*$, all $\nu$ in the interval \eqref{eq:nuinterval}, which depends on $t'$, all $0\le T\le\vartheta_0(t')^2$, all even $L\ge L_*$ and all $\theta\in\R$:
+Let $d=3$ and $U=2$, and let $m$, $t_2$, $\nu_0$, $K_1$, and $\xi_0$ be as in Theorem~\ref{thm:meissner}. There are numbers $t'_*,\vartheta_0,c>0$ and $C,L_*<\infty$ such that for all $0<t'\le t'_*$, all $\nu$ in the interval \eqref{eq:nuintro}, all $0\le T\le\vartheta_0(t')^2$, all even $L\ge L_*$, and all $\theta\in\R$:
 \begin{enumerate}[label=(\alph*),leftmargin=2em]
 \item The free energy has the period $hc/2e$ up to an exponentially small error,
 \begin{equation}\label{eq:periodpi}
@@ -179,37 +200,46 @@ Here
 \end{enumerate}
 \end{theorem}
 
-By Theorem~\ref{thm:domination} $F(0)$ is the exact minimum of $F$. The value $F(\pi)$ lies above it by at most $C(t')^2e^{-cL}$. At the flux $\pi/2$ in the middle between the two, $F$ is larger by an amount of the order $(t')^2L$, which goes to infinity. So for large $L$ the function $(F(\theta)-F(0))/(t')^2L$ is of the order $\dist(\theta,\pi\Z)^2$, and its minima approach the multiples of $hc/2e$. (We do not claim that $F$ has a local minimum exactly at $\pi$ in a finite volume.) Part (a) alone does not need the superconductor. It is also true for a normal state of pairs, in which there is no barrier. The two parts, together with the order of the pairs in Theorem~\ref{thm:main}, describe the behavior that one expects of a coherent state of pairs with the charge $2e$: the free energy prefers the multiples of $hc/2e$ by an amount that grows with the size.
-
+By Theorem~\ref{thm:domination}, $F(0)$ is the exact minimum of $F$, and $F(\pi)$ lies above it by at most $C(t')^2e^{-cL}$. At the midpoint $\theta=\pi/2$, $F$ is larger by an amount of order $(t')^2L$, which diverges as $L\to\infty$. Thus for large $L$ the scaled profile $(F(\theta)-F(0))/((t')^2L)$ is of order $\dist(\theta,\pi\Z)^2$, and its minima approach the multiples of $hc/2e$ (we do not claim an exact local minimum at $\theta=\pi$ in finite volume). Part~(a) alone does not require superconductivity; it holds even for a normal state of bound pairs without barriers. Together with pair order (Theorem~\ref{thm:main}), parts~(a) and~(b) give the equilibrium signature expected of a coherent state of charge-$2e$ pairs.
 
 \subsection{How the proof works}\label{sec:strategy}
-\emph{Reflection positivity} holds here for the electrons themselves. Lieb \cite{Lieb94} observed that the hopping of electrons through a plane is reflection positive if the reflection exchanges particles and holes, and if the flux is $\pi$. In our models the mirror image of a cell of one color is a cell of the other color. So we can dope the cells with holes and with electrons, and keep the reflection positivity.
+\emph{Reflection positivity.} Reflection positivity holds here for the electrons themselves. Lieb~\cite{Lieb94} observed that electron hopping across a plane is reflection positive if the reflection exchanges particles and holes and the plaquette flux is $\pi$. In our models the mirror image of an even cell is an odd cell, so we can dope the cells alternately with holes and electrons and keep the reflection positivity.
 
-\emph{Twists and pairs together.} Expand $e^{-\beta H}$ in the hops through a plane. The weight of the left half is then a function of the list of these hops, and so is the weight of the right half. A twist multiplies such a function by a phase for each hop, and this is a unitary operator. A term with two electrons that cross the plane on the same bond has the form (pair)$\,\times\,$(mirror image of the pair), and a source for pairs that is spread over a short window of imaginary time acts on these functions as the annihilation operator of a pair of fermions, which is bounded. So a twist and a source of pairs are dominated \emph{together} (Theorem~\ref{thm:domination}). The bound for the source alone is Gaussian domination. It gives an infrared bound for pairs, although the Hamiltonian contains only the hopping of single electrons. This idea is the heart of \cite{Cao}, and we follow the strategy of that paper also in the choice of the cells, in the infrared bound and in the reduction to a spin model. Our version works in continuous time and with one bounded operator. Also the way to the stiffness without a field is Cao's: if a flux $\theta$ through the torus acts on one plane only, then the quotient of the partition functions with and without the flux is the mean value of $e^{\mathrm i\theta n}$, where the net number $n$ of electrons that cross the plane has a \emph{positive} probability law.
+\emph{Twists and pairs together.} Expand $e^{-\beta H}$ in the hops across a reflection plane, so that the weights of the left and right halves are functions of the crossing history. A twist multiplies such a function by a phase per hop, which is a unitary operator. A term where two electrons cross the plane on the same bond factors as $(\text{pair})\times(\text{mirror image of the pair})$, and a pair source spread over a short imaginary-time window acts on crossing histories as a bounded pair operator in the fermionic Fock space of hops. Thus twists and pair sources are dominated jointly (Theorem~\ref{thm:domination}). This idea is the heart of~\cite{Cao}, and we follow that strategy in the choice of cells, the infrared bound, and the reduction to a spin model; our version works in continuous time with one bounded operator. The route to stiffness without a symmetry-breaking field is also Cao's: moving a flux $\theta$ onto one plane writes $Z(\theta)/Z(0)=\mathbb E[e^{\mathrm i\theta n}]$, where the net number $n$ of electrons crossing the plane has a positive probability law.
 
-\emph{From one scale to all scales.} The bound for the sources is of the order $(t')^{-2}$, and the double commutator of the pair field has a mean value of the order $(t')^2$. In the infrared bound the square roots of the two are multiplied, and the powers of $t'$ cancel, as in \cite{Cao}. So the total weight of the fluctuations with momenta $0<|k|<\delta$ is at most $C(\delta^{d-1}+\vartheta\delta^{d-2})+Ct'$ with $\vartheta=T/(t')^2$, uniformly in the volume, for $d=3$, and for $d=2$ at $T=0$. We can first fix a small $\delta$ and then make $t'$ small. The total weight of all momenta $|k|<\delta$, including $k=0$, is at least the weight with a smooth cutoff, and for fixed $\delta$ this depends up to a small error only on correlations over a bounded distance. For $t'\to0$ these correlations are those of an effective spin model. This model is close to the XY model, whose order is known \cite{DLS,KLSxy}, and Section~\ref{sec:orderxy} extends this to what we need. The difference is the weight at $k=0$, and this is the long-range order. \emph{So the effective model is needed only at one fixed scale.} We combine many rings into one cell for one purpose only: this makes the effective model close to the XY model. (For one ring per cell the interaction $K_z$ of the densities of the pairs in the effective model is stronger than their hopping, $K_z/2u=1.22\ldots$, and this favors a density wave. Cao proved this for one ring and all $U$ at which the holes bind \cite[Theorem~1]{Cao}.)
+\emph{From one fixed scale to all scales.} In the infrared bound the source factor $(t')^{-2}$ and the double commutator $O((t')^2)$ cancel under the square root, as in~\cite{Cao}. For $T=\vartheta(t')^2$ (with $\vartheta=0$ in $d=2$), the weight of the doublet pair-field Fourier modes $T_k=N^{-1/2}\sum_x e^{\mathrm ik\cdot x}P_x$ at nonzero momenta $0<|k|\le\delta$ is bounded uniformly in the volume, while at fixed $\delta$ the total weight $|k|\le\delta$ reduces as $t'\to0$ to correlations of an effective spin model close to the XY model~\cite{DLS,KLSxy}:
+\[
+ \frac{1}{N}\langle T_0^2\rangle
+ \;=\;
+ \underbrace{\frac{1}{N}\sum_{|k|\le\delta}\langle T_k^\dagger T_k\rangle}_{\ge\, w\text{ (fixed-scale spin model)}}
+ \;-\;
+ \underbrace{\frac{1}{N}\sum_{0<|k|\le\delta}\langle T_k^\dagger T_k\rangle}_{\le\, C(\delta^{d-1}+\vartheta\delta^{d-2})+Ct'\text{ (IR bound)}}.
+\]
+Choosing first a small fixed $\delta$ and then small $t',\vartheta$ leaves a positive weight at $k=0$, which gives long-range order. \emph{Thus the effective model is needed only at one fixed scale.} We combine $m$ rings into one cell solely to bring the effective spin model close to the XY point: for one ring per cell, the pair-density repulsion exceeds the pair hopping ($K_z/(2u)=1.22\ldots$), which favors a density wave~\cite[Theorem~1]{Cao}.
 
-\emph{Flux quantization.} The proof has three parts. (i) \emph{The period $hc/2e$} comes from the energy that a cell with an odd number of electrons costs. We expand in the hops between the cells. The cells with an odd number of electrons and the hops then form closed loops in space and imaginary time, and a flux $\pi$ changes only the sign of the loops that go around the torus an odd number of times. The weight of such a loop is exponentially small. (ii) \emph{The upper bound} is a variational estimate. It also shows that the flux changes the energy per cell very little, so the pairs have a fixed weight at small wave vectors for every flux. (iii) \emph{The lower bound} says that at a flux far from $\pi\Z$ a state can have pairs at small wave vectors only if it costs a free energy of the order $(t')^2L$. A pair has two charges. So a pair field with the wave vector $2\pi j/L$ along $e_1$ is twisted by the angle $2(\pi j-\theta)/L$ from cell to cell, and for some integer $j$ this twist vanishes only if $\theta\in\pi\Z$. To make this quantitative we put sources of pairs on \emph{a few lines} parallel to $e_1$. Reflections at planes parallel to $e_1$ do not change the flux, and they cut none of these lines. So the chessboard argument shows that sources on $n$ of the $L^2$ lines are dominated up to a factor that contains only the fraction $n/L^2$ of the free energy of the flux. On the other hand the pairs at small wave vectors gain a definite amount from such sources.
+\emph{Flux quantization.} The proof of Theorem~\ref{thm:flux} splits into three steps. First, the period $hc/2e$ comes from the energy gap $g$ for cells with an odd number of electrons: expanding in inter-cell hops partitions the odd-cell intervals and hops into disjoint closed loops in spacetime, and shifting $\theta\mapsto\theta+\pi$ flips the sign only of loops winding an odd number of times around the torus, whose weight is exponentially small in $L$. Second, a variational comparison gives the upper bound $O((t')^2L\,\theta^2)$ and preserves the fixed-scale pair weight at every flux. Third, for the lower bound, a pair carries charge $2e$, so a pair mode at wave vector $k_1=2\pi j/L$ is twisted by $2(\pi j-\theta)/L$ per cell, which vanishes for some integer $j$ only if $\theta\in\pi\Z$. Placing pair sources on $n$ of the $L^2$ lines parallel to $e_1$---which are never cut by reflections parallel to $e_1$---yields by the chessboard estimate a factor carrying only the fraction $n/L^2$ of the flux free energy, whereas the small-momentum pairs gain a definite energy from those sources.
 
-\subsection{Related work and limits}\label{sec:related}
-The mechanism that binds the holes is not ours. The only interaction on a ring of four sites is repulsive. Nevertheless, if $0<U<4.58$, two rings have a lower energy with both holes on the same ring than with one hole on each. The binding of pairs in small clusters with a repulsion was studied by White, Chakravarty, Gelfand and Kivelson \cite{WCGK}, and by Chakravarty, Gelfand and Kivelson \cite{CGK} for larger molecules. Tsai and Kivelson \cite{TK} and Yao, Tsai and Kivelson \cite{YTK} proposed weakly coupled rings of four sites as a system in which superconductivity from repulsion \cite{KL} can be controlled.
+\subsection{Related work and scope}\label{sec:related}
+\emph{Pair binding from repulsion.} The mechanism that binds holes on a small cluster is not ours. On a four-site Hubbard ring with $0<U<4.58$, two rings lower their energy by placing both holes on the same ring rather than one on each. This cluster pair-binding mechanism was analyzed by White, Chakravarty, Gelfand, and Kivelson~\cite{WCGK} and by Chakravarty, Gelfand, and Kivelson~\cite{CGK} for larger molecules. Tsai and Kivelson~\cite{TK} and Yao, Tsai, and Kivelson~\cite{YTK} proposed weakly coupled four-site rings as a controlled setting for superconductivity from repulsion~\cite{KL}.
 
-That off-diagonal long-range order and the Meissner effect belong together is an old idea. Sewell \cite{Sewell} and Nieh, Su and Zhao \cite{NSZ} showed that a state with long-range order cannot carry a uniform magnetic field, under assumptions on its homogeneity and its covariance under magnetic translations, in the setting of continuous translations. This is a statement on the compatibility of a state with a field. The response of the free energy to a field is a different question. For BCS-like models, in which the pairing interaction is a part of the Hamiltonian, Bru and de Siqueira Pedra \cite{BruPedra} proved that there are superconducting states of minimal magnetic free energy whose surface currents cancel the field in the bulk. For the Bose--Hubbard model with a repulsion of any strength D'Ambrosio \cite{DAmbrosio} proved in December 2026, with a comparison of two copies due to Misaki \cite{Misaki}, that condensation implies a positive lower bound for the response at all transverse wave vectors. In the representation by two copies the matrix elements of the hopping are not negative, and this is not available for electrons.
+\emph{ODLRO and the Meissner effect.} That off-diagonal long-range order and the Meissner effect belong together is an old idea. Sewell~\cite{Sewell} and Nieh, Su, and Zhao~\cite{NSZ} showed that a state with long-range order cannot carry a uniform magnetic field, under assumptions on its homogeneity and its covariance under magnetic translations in the continuum. That is a statement on the compatibility of a state with a field, whereas the response of the free energy to a field is a different question.
 
-That the free energy has the period $hc/e$ for every system of electrons is due to Byers and Yang \cite{ByersYang}, who also described the parabolas at the distance $hc/2e$ for paired electrons. The arguments of Sewell and of Nieh, Su and Zhao lead from order to the possible values of the flux. For local Hamiltonians with a spin gap and a unique ground state, a singlet, Hastings \cite{Hastings} constructed a state at the flux $hc/2e$ whose energy differs from the ground state energy without flux only by an exponentially small amount. For some models with flat bands in one dimension the period $hc/2e$ is exact \cite{Tovmasyan}. Callegari, Cini, Perfetto and Stefanucci \cite{Callegari} found flux quantization in units of $hc/2e$ numerically in small rings of repulsive Hubbard clusters. We do not know an earlier proof, for a Hamiltonian of electrons in which only single electrons hop and all interactions are repulsive, that the free energy has barriers between the multiples of $hc/2e$ that grow with the size.
+For BCS-like models, where the pairing interaction is built into the Hamiltonian, Bru and de Siqueira Pedra~\cite{BruPedra} proved that superconducting minimizers generate surface currents that cancel the bulk field. For the repulsive Bose--Hubbard model, D'Ambrosio~\cite{DAmbrosio} proved in December 2026, using a two-copy comparison due to Misaki~\cite{Misaki}, that condensation implies a positive lower bound for the response at all transverse wave vectors. In the two-copy representation the hopping matrix elements are nonnegative for bosons, and this is not available for electrons.
 
-For the half-filled repulsive Hubbard model on a bipartite graph with particle-hole symmetric energies of the sites there is no superconductivity \cite{Fauseweh}. This does not contradict our theorems: our energies alternate and break this symmetry, although the mean density is still one electron per site. For electrons with an attraction, long-range order of pairs in the ground state is known at half filling \cite{Tian,ShenQiu}.
+\emph{Flux quantization.} Exact $hc/e$ periodicity of the free energy for any electronic system and the $hc/2e$ parabola picture for paired electrons are due to Byers and Yang~\cite{ByersYang}, and Sewell~\cite{Sewell} and Nieh, Su, and Zhao~\cite{NSZ} deduced allowed flux values from ODLRO. For local Hamiltonians with a spin gap and a unique singlet ground state, Hastings~\cite{Hastings} constructed a trial state at flux $hc/2e$ whose energy differs from the zero-flux ground energy by an exponentially small amount. In one-dimensional flat-band lattices, exact $hc/2e$ periodicity holds in special models~\cite{Tovmasyan}, and Callegari, Cini, Perfetto, and Stefanucci~\cite{Callegari} observed $hc/2e$ flux quantization numerically in small rings of repulsive Hubbard clusters. We know of no earlier proof, for a Hamiltonian of electrons with single-electron hopping and purely repulsive interactions, that the free energy develops equilibrium barriers growing with the system size between multiples of $hc/2e$.
 
-\emph{What the results do not say.} The theorems hold for the crystals described above and not for the Hubbard model on the square lattice with equal hopping amplitudes. They say nothing about copper oxides, and give no value for a critical temperature or for the numbers $t_2$ and $t'$. The flux $\pi$ of the hopping between the cells and the alternating energies of the sites are special. All proofs except the one for the period $hc/2e$ (Section~\ref{sec:loops}) need them. The cells are large: the condition $\Delta\le\frac1{25}$ that we use for the effective model is reached with $m=32$ rings, that is $128$ sites per cell. We have not optimized this number. The Meissner effect is proved here as a statement on the static linear response, for potentials along a lattice axis. There is no dynamical magnetic field in our models, and we do not treat strong fields and vortices. The theorem on flux quantization compares equilibrium states at different values of an external flux. It says nothing about the time after which a current in a ring decays.
+\emph{Other Hubbard results.} For the half-filled repulsive Hubbard model on a bipartite graph with particle--hole symmetric site energies, Fauseweh~\cite{Fauseweh} proved the absence of superconductivity; our alternating site energies break the symmetry used there while keeping mean density one electron per site. For attractive Hubbard models, ground-state pair ODLRO at half filling is classical~\cite{ShenQiu,Tian}.
 
-\emph{What is taken from Cao's work, and what is new.} From \cite{Cao} we take the strategy for the order of the pairs and for the stiffness: the domination of twists and sources of pairs together (Section~\ref{sec:domination}), the way from the order to the stiffness in a field and without a field (Sections~\ref{sec:stiffness} and~\ref{sec:nofield}), cells that are mirror images of each other, with energies of the sites that alternate, and the analysis of one ring (Section~\ref{sec:cell}), the infrared bound for pairs (Section~\ref{sec:infrared}), and the reduction to a spin model (Section~\ref{sec:effective}), and he also has the step from the order to an order parameter in a small field (Section~\ref{sec:field}). Two devices in Section~\ref{sec:barrier}, the positive law for a flux on one plane and the comparison of two trial states, are his as well. New are the inequality for every transverse wave vector (Section~\ref{sec:transverse}), the models in which an electron hops from cell to cell only between equivalent sites (Sections~\ref{sec:modeldef} and~\ref{sec:cell}), the proof of the order with the effective model at one fixed length scale only (Section~\ref{sec:orderxy}), the proof that single electrons do not wind around the torus (Section~\ref{sec:loops}), and the lower bound for the free energy at every finite flux (Section~\ref{sec:barrier}).
+\emph{Scope and limitations.} Our theorems apply to the weakly coupled cell crystals defined above, not to the uniform square-lattice Hubbard model, and say nothing about copper oxides, numerical critical temperatures, or explicit values of $t_2$ and $t'$. All proofs except the $hc/2e$ periodicity bound (Section~\ref{sec:loops}) rely on inter-cell $\pi$-flux and alternating site energies. The cells are large: our proof takes a sufficiently large even number $m\ge4$ of rings to force the effective anisotropy $\Delta$ below $1/25$ (the orientation values in Appendix~\ref{app:ring} correspond to $m=32$ rings, i.e., $128$ sites per cell), which we have not optimized. The Meissner effect is proved in static linear response for potentials along a lattice axis acting on inter-cell bonds, with no dynamical magnetic field, strong fields, vortices, or penetration-depth bound. Theorem~\ref{thm:flux} compares equilibrium free energies at different external fluxes and does not bound the lifetime of a persistent current.
 
-\emph{Organization.} Section~\ref{sec:model} contains the class $\mathfrak C$ and its reflection positivity, Section~\ref{sec:domination} the domination of twists and pair sources, and Section~\ref{sec:response} the proofs of Theorems~\ref{thm:transverse} and~\ref{thm:stiffness}. The other sections are on the Hubbard models: the states of one cell (Section~\ref{sec:cell}), the infrared bound (Section~\ref{sec:infrared}), the effective model (Section~\ref{sec:effective}) and its order at one fixed scale (Section~\ref{sec:orderxy}). Theorems~\ref{thm:meissner} and~\ref{thm:main} are proved in Section~\ref{sec:final}. The last three sections contain the proof of Theorem~\ref{thm:flux}: the upper bound and the pairs in the presence of a flux (Section~\ref{sec:flux}), the period (Section~\ref{sec:loops}) and the barrier (Section~\ref{sec:barrier}).
+\emph{Credit to Cao and what is new.} From Cao~\cite{Cao} we take the core strategy for pair order and stiffness: joint domination of twists and pair sources (Section~\ref{sec:domination}), the passage from order to stiffness with and without a field (Sections~\ref{sec:stiffness} and~\ref{sec:nofield}), mirror-symmetric cells with alternating site energies and the four-site ring analysis (Appendix~\ref{sec:cell}), the infrared bound (Appendix~\ref{sec:infrared}), the reduction to an effective spin model (Appendix~\ref{sec:effective}), and the passage from order to an order parameter in a small field (Section~\ref{sec:field}). Two devices in Section~\ref{sec:barrier} and Appendix~\ref{app:barrier}---the positive probability law for a single-plane flux and the comparison of two trial density matrices---are his as well. New here are the finite-volume inequality $K_L(q)\ge\rho_L$ for every transverse wave vector $q\perp e_1$ (Section~\ref{sec:transverse}), the projector-free equivalent-site models (Section~\ref{sec:modeldef} and Appendix~\ref{sec:cell}), the fixed-scale proof of pair order (Appendix~\ref{sec:orderxy}), the loop-expansion proof that single electrons do not wind (Section~\ref{sec:loops}), and the $O((t')^2L)$ free-energy barrier at every finite flux (Section~\ref{sec:barrier} and Appendix~\ref{app:barrier}).
+
+\emph{Organization.} Section~\ref{sec:model} defines the class $\mathfrak C$, proves mirror symmetry, and specifies the coupled-ring Hubbard crystals. Section~\ref{sec:domination} proves joint domination of twists and pair sources (Theorem~\ref{thm:domination}), and Section~\ref{sec:response} proves Theorems~\ref{thm:transverse} and~\ref{thm:stiffness}. Section~\ref{sec:final} combines the cell, infrared, and fixed-scale spin-model inputs to prove Theorems~\ref{thm:main} and~\ref{thm:meissner}. Section~\ref{sec:flux} proves Theorem~\ref{thm:flux}, including the standalone proof that single electrons do not wind (Theorem~\ref{thm:loops}) and the core lines-chessboard and small-flux barrier arguments. Section~\ref{sec:discussion} discusses open problems and conjectures. Routine technical verifications are placed in Appendices~\ref{sec:cell}--\ref{app:barrier}: the four-site ring and $m$-ring cell (Appendix~\ref{sec:cell}), quasi-local window operators and the infrared bound (Appendix~\ref{sec:infrared}), the second-order effective spin model, fixed-scale XY order, integrals $I_2,I_3$, and pairs with flux (Appendix~\ref{sec:effective}), and the dyadic-shell derivation of the large-flux barrier (Appendix~\ref{app:barrier}).
 
 \section{The models and their mirror symmetry}\label{sec:model}
 
 \subsection{Lattice, cells and Hamiltonian}\label{sec:class}
-Let $d\ge2$, let $L\ge4$ be even and let $\Lambda=(\Z/L\Z)^d$, with $N=L^d$ points. We call the points $x\in\Lambda$ \emph{cells}, and we write $\varepsilon_x=(-1)^{x_1+\dots+x_d}$ for the parity of a cell. The sites of a cell are the elements of a finite set $\cC$, and each site $i\in\cC$ has a sign $\kappa_i=\pm1$. There are two kinds of electrons, $\sigma\in\{\uparrow,\downarrow\}$, with annihilation operators $c_{xi\sigma}$, and $n_{xi\sigma}=c^\dagger_{xi\sigma}c_{xi\sigma}$, $n_{xi}=n_{xi\uparrow}+n_{xi\downarrow}$.
+Let $d\ge2$, let $L\ge4$ be even and let $\Lambda=(\Z/L\Z)^d$, with $N=L^d$ points. We call the points $x\in\Lambda$ \emph{cells}, and we write $\varepsilon_x=(-1)^{x_1+\dots+x_d}$ for the parity of a cell. The sites of a cell are the elements of a finite set $\cC$, and each site $i\in\cC$ has a sign $\kappa_i=\pm1$. There are two kinds of electrons, $\sigma\in\{\uparrow,\downarrow\}$, with fermionic annihilation and creation operators $c_{xi\sigma},c^\dagger_{xi\sigma}$ satisfying the canonical anticommutation relations $\{c_{xi\sigma},c^\dagger_{yj\tau}\}=\delta_{xy}\delta_{ij}\delta_{\sigma\tau}$ and $\{c_{xi\sigma},c_{yj\tau}\}=0$, and number operators $n_{xi\sigma}=c^\dagger_{xi\sigma}c_{xi\sigma}$, $n_{xi}=n_{xi\uparrow}+n_{xi\downarrow}$.
 
 \emph{The cells.} Let $\mathfrak h$ be a self-adjoint polynomial in the operators $c_{i\sigma},c^\dagger_{i\sigma}$ of one cell, with real coefficients and with equally many annihilation and creation operators in each term. For even cells, $\varepsilon_x=1$, let $H_x$ be the copy of $\mathfrak h$ in the cell $x$. For odd cells let $H_x$ be its image under the exchange of particles and holes, that is, the operator that we get from $\mathfrak h$ if we replace $c_{i\sigma}$ by $\kappa_ic^\dagger_{xi\sigma}$ and $c^\dagger_{i\sigma}$ by $\kappa_ic_{xi\sigma}$.
 
@@ -299,7 +329,7 @@ So $\tau_xs_{a_x}$ has the same value on both layers, and we choose the common s
 The reflection exchanges cells with few holes and cells with few additional electrons. \emph{This is why neighboring cells must be mirror images of each other.} The signs \eqref{eq:signs} are those of the flux $\pi$, for which Lieb \cite{Lieb94} found the reflection positivity of the hopping of electrons, see also \cite{MN96}. Cells with alternating energies of the sites and this kind of reflection are already in Cao's Model~S \cite{Cao}.
 
 \subsection{The Hubbard models of this paper}\label{sec:modeldef}
-In all sections on the Hubbard models, from Section~\ref{sec:cell} on, a cell consists of $m$ rings of four sites. Its sites are the elements $i=(r,a)$ of
+In the Hubbard models of Theorems~\ref{thm:meissner}--\ref{thm:flux}, a cell consists of $m$ rings of four sites (see Figure~\ref{fig:lattice}). Its sites are the elements $i=(r,a)$ of
 \[
  \cC=(\Z/4\Z)\times\{1,\dots,m\},\qquad m\ge4\text{ even},\qquad\kappa_{(r,a)}=(-1)^{r+a}.
 \]
@@ -309,20 +339,25 @@ Inside a cell there is a hopping $1$ between $(r,a)$ and $(r+1,a)$ (the bonds of
 \end{equation}
 with $U>0$ and $\nu\in\R$. This belongs to the class $\mathfrak C$: the exchange of particles and holes with the signs $\kappa_i$ leaves the hopping unchanged, because $\kappa_i\kappa_j=-1$ on its bonds, it leaves the repulsion unchanged, and it changes the sign of $n_{xi}-1$.
 
-The only interaction is the repulsion $U$ of two electrons at the same site, because $U(n_\uparrow-\frac12)(n_\downarrow-\frac12)=Un_\uparrow n_\downarrow-\frac U2(n_\uparrow+n_\downarrow)+\frac U4$. All other terms are hopping amplitudes and energies of the sites. The energy of a site is $-\frac U2-\varepsilon_x\nu$, \emph{it alternates from cell to cell}. All hopping amplitudes are real for $A=0$, and the boundary conditions are periodic if $L/2$ is odd and antiperiodic if $L/2$ is even. The numbers $f_{ij}$ of the pair field are those of Corollary~\ref{cor:amplitude}.
+The only interaction is the repulsion $U$ of two electrons at the same site, because $U(n_\uparrow-\frac12)(n_\downarrow-\frac12)=Un_\uparrow n_\downarrow-\frac U2(n_\uparrow+n_\downarrow)+\frac U4$. All other terms are hopping amplitudes and energies of the sites. The energy of a site is $-\frac U2-\varepsilon_x\nu$, \emph{it alternates from cell to cell}. All hopping amplitudes are real for $A=0$, and the boundary conditions are periodic if $L/2$ is odd and antiperiodic if $L/2$ is even. The numbers $f_{ij}$ of the pair field are the $d$-wave bond signs of $\Delta_x$ on ring $a=1$ from Section~\ref{sec:intromodel} (Corollary~\ref{cor:amplitude}).
+
+
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_lattice_cell.pdf}
+\caption{Geometry of the projector-free Hubbard crystal of Section~\ref{sec:modeldef}. (a)~Alternating even ($\varepsilon_x=+1$, zero or two holes) and odd ($\varepsilon_x=-1$, zero or two extra electrons) cells linked by equivalent-site hopping $K_b(0)$ in \eqref{eq:Kb} carrying site signs $\kappa_i$ and bond signs $s_b$ in \eqref{eq:signs} (flux $\pi$ around each plaquette and straight-loop product $(-1)^{L/2-1}$); on an even-$L\ge4$ torus, two antipodal planes parallel to the shown plane define the particle--hole reflection $\Theta$ of Lemma~\ref{lem:mirror}. (b)~Inside one cell, an even number $m\ge4$ of four-site Hubbard rings ($t=1$, $U=2$) form a periodic cycle with weak inter-ring hopping $t_2>0$ so that every bond connects sites of opposite sign $\kappa_{(r,a)}=(-1)^{r+a}$; taking $m$ large and $t_2$ small forces the effective anisotropy $\Delta=K_z/(2u)$ below $1/25$.}
+\label{fig:lattice}
+\end{figure}
 
 
 \section{Domination for a vector potential and a source of pairs}\label{sec:domination}
 
-Infrared bounds need a source that reflection positivity can treat as a square. In the class $\mathfrak C$ only single electrons
-hop from cell to cell, so the Hamiltonian contains no term that is quadratic in the pair fields. In this section we show that
-sources of pairs are dominated nevertheless, together with a vector potential on the bonds. The reason is that two hops of single
-electrons through a plane already contain a pair on each side. Such bounds are due to Cao \cite{Cao}, for pairs of two electrons in the same
-orbital. His Master Theorem~A is the domination of sources of pairs together with the infrared bound that follows from it. In the proof of his Master Theorem~B, which is the positive stiffness without a field, twists and sources on the bonds of one direction are dominated together, with phases that may be different for each bond. His proof uses discrete time and an exterior algebra. We work in continuous time, in the
-Fock space of the hops, and with pairs of electrons at two different sites, which is what a hopping between equivalent sites needs.
+Infrared bounds require a source that reflection positivity can treat as a square, yet in the class $\mathfrak C$ only single electrons hop between cells and the Hamiltonian contains no term quadratic in pair fields. We show in this section that pair sources are nevertheless dominated jointly with a vector potential on the bonds: two single-electron hops of opposite spins across a reflection plane already act as a pair annihilation or creation operator on each side, and in the fermionic Fock space of crossing histories that operator is bounded by the trace norm $\|f\|_1$ of the pair matrix. Such domination bounds were introduced by Cao \cite{Cao} for pairs in the same orbital (his Master Theorem~A, and the joint twist--source domination in his Master Theorem~B) using discrete time and an exterior algebra. Here we work in continuous time, directly in the Fock space of hops, and with pairs on two different sites, which is what equivalent-site hopping requires.
 
 Throughout, $L\ge4$ is even, $\mathcal B$ is the set of the $dN$ bonds $b=(x,x+e)$, and $0<t'\le1$.
 
+\Needspace{9\baselineskip}
 \subsection{The sources}
 
 \paragraph{The Hamiltonian.} We fix a system of the class $\mathfrak C$. In this section the vector potential $A=(A_b)$ may be a real number for \emph{each} bond, in all directions. With $K_b(\cdot)$ from \eqref{eq:Kb} and a real number $h$ let
@@ -345,7 +380,7 @@ singular values. For a cell $x$, a window $w$ and $\gamma\in\R$ we define
 \begin{equation}\label{eq:p}
  p^\gamma_{x,w}=\varepsilon_x\int_w\!dt_1\int_w\!dt_2\sum_{i,j}f_{ij}\Bigl[e^{\mathrm i\gamma}c_{xi\uparrow}(t_1)c_{xj\downarrow}(t_2)-e^{-\mathrm i\gamma}c^\dagger_{xi\uparrow}(t_1)c^\dagger_{xj\downarrow}(t_2)\Bigr],
 \end{equation}
-always read inside of $\mathcal T$. For $\gamma=0$ this is the field $\Phi_x$ with its two operators spread independently over the window, and we write $p_{x,w}=p^0_{x,w}$. The \emph{source} on the bond $b=(x,y)$ in the
+always read inside of $\mathcal T$. For $\gamma=0$ this is the field $\Phi_x$ with its two operators spread independently over the window, and we write $p_{x,w}=p^0_{x,w}$. Conjugating a pair operator across a cut bond with Peierls phase $A_b$ shifts its phase by $\mp A_b$ on the two endpoints; in the Fock space of crossing histories, the resulting difference below acts as a skew-adjoint pair operator of norm at most $B=2s\|f\|_1/t'$, so $\cos\varphi_{bw}+B^{-1}\sin\varphi_{bw}\,S_{bw}$ is a contraction (Lemma~\ref{lem:fock}). The \emph{source} on the bond $b=(x,y)$ in the
 window $w$ is
 \begin{equation}\label{eq:s}
  S_{bw}=p^{\gamma-A_b}_{x,w}-p^{\gamma+A_b}_{y,w}.
@@ -481,98 +516,6 @@ trivial bonds of $(A,\varphi)$ in the three parts, then
 \]
 a contradiction. So all bonds are trivial, $|Z[A,\varphi]|=Z[0,0]$, and $M=Z[0,0]$. \hfill$\square$
 
-\subsection{Windows as operators}
-
-For the infrared bound we need the case $A=0$, $\gamma=0$ to second order in $\varphi$. That a bound for blocks of imaginary time gives a spectral estimate is again an idea of Cao \cite{Cao}. Write $\langle\,\cdot\,\rangle$ for the insertion into \eqref{eq:Zphi} at $A=0$, $\varphi=0$, divided by $Z=Z[0,0]$. For $\gamma=0$ all matrices are real, so these numbers are real.
-
-\begin{corollary}\label{cor:second}
-Let $\gamma=0$, $A=0$ and $S_{bw}=p_{x,w}-p_{y,w}$ for $b=(x,y)$. For all real $g=(g_{bw})$,
-\begin{equation}\label{eq:second}
- \sum_{(b,w)\ne(b',w')}g_{bw}g_{b'w'}\langle S_{bw}S_{b'w'}\rangle\le B^2\sum_{b,w}g_{bw}^2 .
-\end{equation}
-\end{corollary}
-\begin{proof}
-Theorem \ref{thm:domination} with $\tan\varphi_{bw}=\varepsilon Bg_{bw}$ gives $1+\varepsilon\sum g_{bw}\langle S_{bw}\rangle
-+\frac{\varepsilon^2}2\sum_{\ne}g_{bw}g_{b'w'}\langle S_{bw}S_{b'w'}\rangle+O(\varepsilon^3)\le\prod(1+\varepsilon^2B^2g_{bw}^2)^{1/2}=1+\frac{\varepsilon^2}2B^2\sum g_{bw}^2+O(\varepsilon^4)$. Add the
-inequality for $-\varepsilon$, divide by $\varepsilon^2$ and let $\varepsilon\to0$.
-\end{proof}
-
-From now on let $0\le h\le1$, $A=0$, and $H_h=H_h(0)$. The letter $C$ stands for constants that depend only on $d$, on the cell and its Hamiltonian, and on $s,f$. They never depend on $t'$, $h$, $L$, $\beta$ or $k$.
-
-Let $U=e^{-sH_h}$. For an operator $O$ and $0\le t\le s$ let $O(t)=e^{(t-s/2)H_h}Oe^{-(t-s/2)H_h}$. If $O$ is inserted at the time $t$ after the beginning of a window, then the window gives
-$e^{-(s-t)H_h}Oe^{-tH_h}=U^{1/2}O(t)U^{1/2}$. So for every insertion into one window there is an operator, the one between the two factors $U^{1/2}$. Let $\hat p^\gamma_x$ belong to $p^\gamma_{x,w}$, $\hat p_x=\hat p^0_x$, and let $\hat p_{xy}$ belong to the product $p_{x,w}p_{y,w}$ in the same window. So
-\begin{equation}\label{eq:phat}
- \hat p^\gamma_x=\varepsilon_x\int_0^s\!\!\int_0^s\!dt_1dt_2\sum_{i,j}f_{ij}\,\mathcal T'\bigl[e^{\mathrm i\gamma}c_{xi\uparrow}(t_1)c_{xj\downarrow}(t_2)-e^{-\mathrm i\gamma}c^\dagger_{xi\uparrow}(t_1)c^\dagger_{xj\downarrow}(t_2)\bigr],
-\end{equation}
-where $\mathcal T'$ orders the operators $c^\sharp(t)$ with the fermionic sign.
-
-\paragraph{Quasi-local operators.} Let $B_r(x)$ be the set of cells at distance at most $r$ from $x$. For an operator $O$ and a cell $x$ let
-$|O|_x=\inf\sum_{r\ge0}e^{r}\|O_r\|$, the infimum over all $O=\sum_rO_r$ with $O_r$ supported in $B_r(x)$ and of the same parity as $O$. Clearly $\|O\|\le|O|_x$ and
-$|OO'|_x\le|O|_x|O'|_x$. If $O$ and $O'$ are odd or even and $[\cdot,\cdot]_{\rm g}$ is the anticommutator for two odd operators and the commutator otherwise, then
-\begin{equation}\label{eq:comm}
- \|[O,O']_{\rm g}\|\le4\,e^{-\operatorname{dist}(x,x')}|O|_x|O'|_{x'},
-\end{equation}
-because $[O_r,O'_{r'}]_{\rm g}=0$ unless $r+r'\ge\operatorname{dist}(x,x')$.
-
-\begin{lemma}\label{lem:quasi}
-There is $s_0>0$, depending only on $d$ and the cell, such that for $0<t'\le1$, $0\le h\le1$, $0<s\le s_0$ and all $L$:
-\begin{itemize}
-\item[(a)] $|e^{\tau H_h}Oe^{-\tau H_h}|_x\le C\|O\|$ if $O$ is supported in $B_1(x)$ and $|\tau|\le s$.
-\item[(b)] $\hat p^\gamma_x$ is Hermitian and $|\hat p^\gamma_x|_x\le C$.
-\item[(c)] $\|\hat p_{xy}-\hat p_x\hat p_y\|\le Ce^{-\operatorname{dist}(x,y)}$ for all $x,y$.
-\end{itemize}
-\end{lemma}
-\begin{proof}
-(a) Write $H_h=\sum_Zh_Z$, where $Z$ runs over cells and bonds and $\|h_Z\|\le C_0$. Then
-$e^{\tau H_h}Oe^{-\tau H_h}=\sum_n\frac{\tau^n}{n!}\sum[h_{Z_n},[\dots,[h_{Z_1},O]]]$. Only those terms are not zero where each $Z_l$ meets $B_1(x)\cup Z_1\cup\dots\cup Z_{l-1}$, a set
-of at most $C_1+l$ cells. So there are at most $\prod_{l\le n}(2d+1)(C_1+l)\le C^nn!$ terms, each with norm at most $(2C_0)^n\|O\|$ and support in $B_{1+n}(x)$. The
-sum is at most $\sum_n(C|\tau|)^ne^{1+n}\|O\|$, which converges for $|\tau|\le s_0$.
-
-(b) The bound follows from (a) and \eqref{eq:phat}. The adjoint of $c(t)$ is $c^\dagger(\bar t)$ with $\bar t=s-t$, and the adjoint of
-$\mathcal T'[c_{xi\uparrow}(t_1)c_{xj\downarrow}(t_2)]$ is $\mathcal T'[c^\dagger_{xj\downarrow}(\bar t_2)c^\dagger_{xi\uparrow}(\bar t_1)]=-\mathcal T'[c^\dagger_{xi\uparrow}(\bar t_1)c^\dagger_{xj\downarrow}(\bar t_2)]$ for both
-orders of the times. So the two terms in \eqref{eq:phat} are adjoint to each other.
-
-(c) $\hat p_{xy}$ is an integral over the times of four operators $c^\sharp(t)$ in the order of their times, and $\hat p_x\hat p_y$ is the same integral with the two operators of $x$ to the left. At most four exchanges of neighbours lead from one to the other, and each leaves a
-graded commutator (\ref{eq:comm}) of an operator that is quasi-local at $x$ and one that is quasi-local at $y$, times bounded operators.
-\end{proof}
-
-The constants in Lemma~\ref{lem:quasi} and in Corollary~\ref{cor:operator} can be chosen such that they do not depend on $s\in(0,s_0]$. In Section~\ref{sec:infrared} we divide by the number $a$ in \eqref{eq:a}, which is of the order $s^2$, and for this we need a lower bound for $s$. We will use a length $s$ in an interval $[\frac12s_1,s_1]$, such that $\beta/s$ is an integer. The number $s_1\in(0,s_0]$ is chosen in Section~\ref{sec:infrared}. From now on $s$ and $f$ are fixed. Let $|j\rangle$ be an orthonormal basis of
-eigenvectors, $H_h|j\rangle=E_j|j\rangle$, $p_j=e^{-\beta E_j}/Z$, and let $\langle O\rangle=\sum_jp_j\langle j|O|j\rangle$ be the Gibbs state. For $E\in\mathbb R$ let
-\begin{equation}\label{eq:m}
- \mathfrak m(E)=\sum_{n=1}^{N_{\rm w}-1}e^{-nsE}>0,\qquad \mathfrak q(O)=\sum_{j,l}p_j\,\mathfrak m(E_l-E_j)\,|\langle l|O|j\rangle|^2 .
-\end{equation}
-For $k\in\Lambda^*=\frac{2\pi}L\Z^d/2\pi\Z^d$ let $\hat p_k=N^{-1/2}\sum_xe^{\mathrm ik\cdot x}\hat p_x$ and $\mathcal E(k)=\sum_e|1-e^{\mathrm ik_e}|^2$.
-
-\begin{corollary}\label{cor:operator}
-$\displaystyle\mathfrak q(\hat p_k)\le\frac C{t'^2\,\mathcal E(k)}$ for all $k\in\Lambda^*$, $k\ne0$, for $0<t'\le1$, $0\le h\le1$ and $\beta=N_{\rm w}s$.
-\end{corollary}
-\begin{proof}
-Let $g=(g_b)$ be real numbers, $|g|^2=\sum_bg_b^2$, and let $\ell_x=\sum_{b=(x,\cdot)}g_b-\sum_{b=(\cdot,x)}g_b$ be the divergence of $g$. Then
-$\sum_bg_bS_{bw}=\sum_x\ell_xp_{x,w}$, \emph{because $p_{x,w}$ is the same field for all bonds at $x$}. Put $\hat p_{\ell}=\sum_x\ell_x\hat p_x$. Take $g_{bw}=g_b$ in Corollary \ref{cor:second}. For two windows at distance $n$ the insertion is a trace
-$Z^{-1}\Tr[U^{N_{\rm w}-n}\,\cdot\,U^n\,\cdot\,]$. So the left side of (\ref{eq:second}) is
-\[
- N_{\rm w}\Bigl(\sum_{n=1}^{N_{\rm w}-1}Z^{-1}\Tr[U^{N_{\rm w}-n}\hat p_{\ell} U^n\hat p_{\ell}]+R\Bigr)=N_{\rm w}\bigl(\mathfrak q(\hat p_{\ell})+R\bigr),\qquad
- R=\sum_{x,y}\ell_x\ell_y\langle\hat p_{xy}\rangle-\sum_bg_b^2\langle S_{bw}^2\rangle .
-\]
-Here the terms with $\hat p_{xy}$ come from two sources in the same window, and the cyclicity of the trace gives $\langle\hat p_{xy}\rangle$. The numbers $\langle S_{bw}^2\rangle$ are bounded, and $\sum_x\ell_x^2\le C|g|^2$. By Lemma \ref{lem:quasi}(c)
-\[
- R\ge\langle\hat p_{\ell}^2\rangle-C\sum_{x,y}|\ell_x\ell_y|e^{-\operatorname{dist}(x,y)}-C|g|^2\ge-C|g|^2,
-\]
-because $\hat p_{\ell}$ is Hermitian and so $\langle\hat p_{\ell}^2\rangle\ge0$. The right side of (\ref{eq:second}) is $N_{\rm w}B^2|g|^2$ with $B^2\le C/t'^2$. So $\mathfrak q(\hat p_{\ell})\le C|g|^2/t'^2$ for real $g$.
-
-For complex $g=u+\mathrm iv$ the same bound holds. Let $O,O'$ be the Hermitian operators $\hat p_{\ell}$ for $u$ and for $v$. Then
-\[
- \mathfrak q(O+\mathrm iO')=\mathfrak q(O)+\mathfrak q(O')-2\sum_{j,l}p_j\,\mathfrak m(E_l-E_j)\operatorname{Im}\bigl(\overline{\langle l|O|j\rangle}\langle l|O'|j\rangle\bigr).
-\]
-The weight $p_j\,\mathfrak m(E_l-E_j)=Z^{-1}\sum_ne^{-(\beta-ns)E_j-nsE_l}$ does not change if $j$ and $l$ are exchanged, and the imaginary part changes its sign. So the last sum is zero.
-
-Finally let $g_b=N^{-1/2}\mathcal E(k)^{-1}(1-e^{\mathrm ik_e})e^{\mathrm ik\cdot x}$ for $b=(x,x+e)$. Then
-\[
- \ell_x=N^{-1/2}\mathcal E(k)^{-1}\sum_e(1-e^{\mathrm ik_e})(1-e^{-\mathrm ik_e})\,e^{\mathrm ik\cdot x}=N^{-1/2}e^{\mathrm ik\cdot x},
-\]
-so $\hat p_{\ell}=\hat p_k$, and $|g|^2=\mathcal E(k)^{-1}$.
-\end{proof}
-
 \section{The response to a vector potential}\label{sec:response}
 In this section a system of the class $\mathfrak C$ is fixed, and $L$, $\beta<\infty$, $h\in[0,1]$ and $t'\in(0,1]$ are arbitrary. For Theorem~\ref{thm:transverse} the restriction to $h,t'\le1$ is no loss of generality: for $\lambda\ge1$ the operator $\lambda^{-1}H(A,h)$ belongs to the class $\mathfrak C$ with $\lambda^{-1}\mathfrak h$, $\lambda^{-1}t'$ and $\lambda^{-1}h$, and at the inverse temperature $\lambda\beta$ it has the same partition function. So its free energy is $\lambda^{-1}F(A)$, and both sides of \eqref{eq:transverse} are divided by $\lambda$.
 
@@ -638,10 +581,10 @@ is not positive for any real $\alpha,\varphi$, and this means $4B^{-2}\bar p^{\,
 \begin{equation}\label{eq:rhop}
  \rho_L\ \ge\ \frac{(t')^2\,\bar p^{\,2}}{s^3\norm f_1^2\,(1+C(st')^2)} .
 \end{equation}
-It remains to compare $\bar p$ with the order parameter $M_{L,h}$. The insertion $p_{x,w}$ is the mean value of the operator $\hat p_x$ of Section~\ref{sec:domination}, in which the two electron operators of $\Phi_x$ are shifted in imaginary time by at most $s$. So by Lemma~\ref{lem:quasi}(a) $\norm{\hat p_x-s^2\Phi_x}\le C_1s^3$, and $|\bar p|\ge s^2(|M_{L,h}|-C_1s)$. We choose $s$ between $\frac12s_*$ and $s_*$ for $s_*=\min\big(s_0,\frac12,|M_{L,h}|/2C_1\big)$ such that $\beta/s$ is an integer. This is possible because $\beta\ge1$. (If $M_{L,h}=0$, there is nothing to prove.) Then $|\bar p|\ge\frac12s^2|M_{L,h}|$, and \eqref{eq:rhop} gives $\rho_L\ge c\,(t')^2s\,M_{L,h}^2\ge c'(t')^2|M_{L,h}|^3$, since $|M_{L,h}|\le C$.\qed
+It remains to compare $\bar p$ with the order parameter $M_{L,h}$. The insertion $p_{x,w}$ is the mean value of the operator $\hat p_x$ of Appendix~\ref{sec:windows}, in which the two electron operators of $\Phi_x$ are shifted in imaginary time by at most $s$. So by Lemma~\ref{lem:quasi}(a) (specifically the $n\ge1$ tail in its proof) $\norm{\hat p_x-s^2\Phi_x}\le C_1s^3$, and $|\bar p|\ge s^2(|M_{L,h}|-C_1s)$. We choose $s$ between $\frac12s_*$ and $s_*$ for $s_*=\min\big(s_0,\frac12,|M_{L,h}|/2C_1\big)$ such that $\beta/s$ is an integer. This is possible because $\beta\ge1$. (If $M_{L,h}=0$, there is nothing to prove.) Then $|\bar p|\ge\frac12s^2|M_{L,h}|$, and \eqref{eq:rhop} gives $\rho_L\ge c\,(t')^2s\,M_{L,h}^2\ge c'(t')^2|M_{L,h}|^3$, since $|M_{L,h}|\le C$.\qed
 
 \begin{remark}\label{rem:upper}
-There is also an upper bound. The second derivative of $F$ is the mean value of the second derivative of $H(A,h)$ minus a term that is not negative. By Lemma~\ref{lem:ph} the mean value of $K_b$ is the same for all bonds $b$ in the direction $e_1$, so $K_L(q)\le t'|\langle K_b\rangle|$ for all $q$. Consider the Hubbard models of this paper, at the temperatures in Theorem~\ref{thm:meissner} and with $0\le h\le1$. The proof of Lemma~\ref{lem:excited} works also in the field $h$. The additional term $-h\sum_x\Phi_x$ changes the comparison of the free energies by at most $ChN$, and it has the mean value zero in the trial state, which conserves the number of electrons. Let $q_{\rm exc}=\langle Q_x\rangle$ be the probability that a cell is excited, with the projection $Q_x$ and the gap $g_0$ of Section~\ref{sec:infrared}. We get
+There is also an upper bound. The second derivative of $F$ is the mean value of the second derivative of $H(A,h)$ minus a term that is not negative. By Lemma~\ref{lem:ph} the mean value of $K_b$ is the same for all bonds $b$ in the direction $e_1$, so $K_L(q)\le t'|\langle K_b\rangle|$ for all $q$. Consider the Hubbard models of this paper, at the temperatures in Theorem~\ref{thm:meissner} and with $0\le h\le1$. The proof of Lemma~\ref{lem:excited} works also in the field $h$. The additional term $-h\sum_x\Phi_x$ changes the comparison of the free energies by at most $ChN$, and it has the mean value zero in the trial state, which conserves the number of electrons. Let $q_{\rm exc}=\langle Q_x\rangle$ be the probability that a cell is excited, with the projection $Q_x$ and the gap $g_0$ of Appendix~\ref{sec:infrared}. We get
 \[
  \tfrac12g_0\,q_{\rm exc}\le Ct'q_{\rm exc}^{1/2}+C(t')^2+Ch,\qquad\text{so}\qquad q_{\rm exc}\le C\big((t')^2+h\big),\quad|\langle K_b\rangle|\le C\big(t'+\sqrt h\big),
 \]
@@ -690,7 +633,7 @@ If $\epsilon$, $\theta$, $1/L$ and $\beta/N$ are at most a small constant $\epsi
 \[
  X=\frac{\tan\varphi}B\sum_{x,w}S_{x,w}(\alpha)=\frac{2\tan\varphi\sin\alpha}B\sum_{x,w}p_{x,w},\qquad Y=-\frac{\tan^2\varphi}{2B^2}\sum_{x,w}S_{x,w}(\alpha)^2+\dots,
 \]
-where $Y$ contains the terms of the order two and higher in the logarithm of each factor. (We used $p^{\pi/2-\alpha}-p^{\pi/2+\alpha}=2\sin\alpha\;p$.) By Lemma~\ref{lem:quasi}(a), which holds for $\tilde H$ with the same proof, and by H\"older's inequality for traces, the insertion of a product of $n$ fields $p^{\gamma'}_{x,w}$, in any cells and windows, has in the state $\langle\,\cdot\,\rangle_\theta$ a mean value of at most $(Cs^2)^n$. We put $\varphi=uD^{-1/2}$ with $0<u\le1$. By \eqref{eq:thetaR} and $sD=\beta N$ we have $\alpha^2D=R/(s\,(t')^2)$. So, if every field is replaced by $Cs^2$ and every coefficient by its absolute value, then $X$ becomes at most $C\frac{t'}s\varphi\alpha Ds^2=C\sqrt{Rs}\,u$ and $Y$ at most $C(st'\varphi)^2D\le Cu^2$. Here $C$ does not depend on $s$ and $R$. The terms with an odd number of fields vanish, since the number of electrons is conserved. Hence
+where $Y$ contains the terms of the order two and higher in the logarithm of each factor. (We used $p^{\pi/2-\alpha}-p^{\pi/2+\alpha}=2\sin\alpha\;p$.) By Lemma~\ref{lem:quasi}(a), which holds for $\tilde H$ with the same proof, and by H\"older's inequality for traces, the insertion of a product of $n$ fields $p^{\gamma'}_{x,w}$, in any cells and windows, has in the state $\langle\,\cdot\,\rangle_\theta$ a mean value of at most $(Cs^2)^n$. We put $\varphi=uD^{-1/2}$ with $0<u\le1$. By \eqref{eq:thetaR} and $sD=\beta N$ we have $\alpha^2D=R/(s\,(t')^2)$. So, if every field is replaced by $Cs^2$ and every coefficient by its absolute value, then $X$ becomes at most $C\frac{t'}s\varphi\alpha Ds^2=C\sqrt{Rs}\,u$ and $Y$, since $st'\varphi\le s_0D^{-1/2}$ is small for large $L$, at most $C(st'\varphi)^2D\le Cu^2$. Here $C$ does not depend on $s$ and $R$. The terms with an odd number of fields vanish, since the number of electrons is conserved. Hence
 \[
  \operatorname{Re}\frac{z(\alpha,\varphi)}{z(\theta)}\ \ge\ 1+\tfrac12\operatorname{Re}\langle X^2\rangle_\theta-Cu^2-C_{R}\,u^4 .
 \]
@@ -708,7 +651,356 @@ with $c_0>0$ that does not depend on $R$, $s$ and $u$. Now we choose $R$ such th
 \]
 So in every case $1-z(\theta)=\epsilon\ge\min(\epsilon_0,\frac12u^2)$, which is a positive constant that depends only on the system and on $\sigma$. This is what had to be shown in Step 1.\qed
 
-\section{The states of one cell}\label{sec:cell}
+
+\section{Off-diagonal long-range order and the Meissner effect}\label{sec:final}
+
+We now prove Theorems~\ref{thm:main} and~\ref{thm:meissner} for the coupled-ring Hubbard crystals of Section~\ref{sec:modeldef}. To make this section self-contained, we recall the quantities constructed in Appendices~\ref{sec:cell}--\ref{sec:effective}: at $U=2$, an even cell of even $m\ge4$ weakly coupled four-site rings has a unique two-dimensional ground space spanned by spin singlets $o$ ($4m$ electrons) and $p$ ($4m-2$ electrons) at site energy $\nu_0$, separated by a gap $g_0(m,t_2)>0$ with excited-state projection $Q_x$ (Lemma~\ref{lem:cell}) and nonvanishing $d$-wave matrix element $\alpha=\ip{p}{\Delta_x o}\ne0$ (Corollary~\ref{cor:amplitude}). On this doublet space, $P_x$ is the normalized pair-flip operator with Fourier modes $T_k=N^{-1/2}\sum_x e^{\mathrm ik\cdot x}P_x$, whose nonzero-momentum weight is bounded uniformly in the volume by the infrared bound (Theorem~\ref{thm:infrared}). To second order in $t'$, the cell doublets interact through an effective spin-$\frac12$ $XXZ$ Hamiltonian with pair-hopping amplitude $u>0$, density--density coupling $K_z>0$, energy shift $K_1$, and anisotropy ratio $\Delta=K_z/(2u)$ (Appendix~\ref{sec:effective}); choosing sufficiently large even $m\ge4$ and small $t_2>0$ forces $\Delta\le\frac{1}{25}$ (Lemma~\ref{lem:smalldelta}; the orientation values in Appendix~\ref{app:ring} suggest $m=32$, i.e., $128$ sites per cell), which yields a fixed-scale pair weight $\frac{1}{N}\sum_{|k|\le\delta}\langle T_k^\dagger T_k\rangle\ge\frac{1}{1000}$ (Proposition~\ref{prop:onescale}).
+
+\subsection{Off-diagonal long-range order}\label{sec:odlro}
+\emph{The model.} By Lemma~\ref{lem:smalldelta} we can fix first an even number $m\ge4$ and then $t_2\in(0,t_2^*(m)]$ such that $u>0$ and $\Delta\le\frac1{25}$. By Corollary~\ref{cor:amplitude} we may also assume that $\ip p{\Delta_xo}\ne0$. The energies of the sites are given by $\nu$, with
+\begin{equation}\label{eq:nuinterval}
+ \big|\nu-\nu_0+\tfrac d2K_1\,(t')^2\big|\le\xi_0\,(t')^2,\qquad\xi_0=\frac{ud}{500},
+\end{equation}
+where $\nu_0$ is the number of Lemma~\ref{lem:cell} and $K_1$ the one of Lemma~\ref{lem:heff}. So $\nu$ can be any number in an interval of the length $2\xi_0(t')^2$. Let $h=0$ and $T=\vartheta(t')^2$ with $0\le\vartheta\le1$, and $\vartheta=0$ if $d=2$. We write $\langle\,\cdot\,\rangle$ for the Gibbs state on the torus with $N=L^d$ cells, and $T_k=N^{-1/2}\sum_xe^{\mathrm i k\cdot x}P_x$ with the pair field $P_x$ of Appendix~\ref{sec:infrared}, $k\in\Lambda^*$.
+
+\emph{The two inputs.} By Theorem~\ref{thm:infrared} there are $C<\infty$ and $t'_1>0$, which do not depend on $L$, $t'$, $\vartheta$, $\delta$ and $\nu$, with
+\begin{equation}\label{eq:inputA}
+ \frac1N\sum_{0<|k|\le\delta}\langle T_k^\dagger T_k\rangle\le C\big(\delta^{d-1}+\vartheta\,\delta^{d-2}\big)+Ct'\qquad(0<\delta\le\tfrac12,\ 0<t'\le t'_1).
+\end{equation}
+By Proposition~\ref{prop:onescale}, for each $\delta\in(0,1)$ there are $t'_2(\delta)>0$, $\vartheta_2(\delta)>0$ and $L_2(\delta)<\infty$ with
+\begin{equation}\label{eq:inputB}
+ \frac1N\sum_{|k|\le\delta}\langle T_k^\dagger T_k\rangle\ge w:=\frac1{1000}\qquad(0<t'\le t'_2(\delta),\ 0\le\vartheta\le\vartheta_2(\delta),\ L\ge L_2(\delta)\text{ even}).
+\end{equation}
+
+\emph{The weight at $k=0$.} First we choose $\delta$ so small that the first term on the right side of \eqref{eq:inputA} is at most $\frac w4$ for all $\vartheta\le1$. This is possible for $d=3$, and for $d=2$ with $\vartheta=0$. This $\delta$ is fixed from now on, and so is $\vartheta_0=\min(1,\vartheta_2(\delta))$. We take $\vartheta\le\vartheta_0$ and $t'\le t'_*=\min(t'_1,t'_2(\delta),\frac w{4C})$. For $L\ge L_2(\delta)$ the difference of \eqref{eq:inputB} and \eqref{eq:inputA} is
+\begin{equation}\label{eq:zero}
+ \frac1N\langle T_0^2\rangle=\Big\langle\Big(\frac1N\sum_xP_x\Big)^2\Big\rangle\ge\frac w2 .
+\end{equation}
+
+\emph{From $P_x$ to electrons.} We have $\Phi_x=\varepsilon_x(\Delta_x+\Delta_x^\dagger)$. Let $\alpha\ne0$ be the number $\ip p{\Delta_xo}$ in Corollary~\ref{cor:amplitude}, with an even cell $x$. In the basis of the eigenspaces of $H_x$ at $\nu=\nu_0$ we write $\Phi_x=\alpha P_x+O_x+D_x$. Here $O_x$ contains the matrix elements between the doublet of the cell and the other states, and $D_x$ those between the other states. (Inside of the doublet $\Phi_x$ is equal to $\alpha P_x$, since it changes the number of electrons by two, for odd cells by the symmetry between particles and holes, with the choice of the signs of the states in Appendix~\ref{sec:infrared}.) Let $Q_x$ be the projection onto the complement of the doublet. By Lemma~\ref{lem:excited} we have $\langle Q_x\rangle\le C(t')^2$ for every cell. For $x\ne y$ the operators $O_x,D_x$ commute with $O_y,D_y,Q_y$, and $O_x=Q_xO_x+O_xQ_x$, $D_x=Q_xD_xQ_x$. Hence for $x\neq y$ and $A_x\in\{O_x,D_x\}$, $B_y\in\{P_y,O_y,D_y\}$
+\[
+ |\langle A_xB_y\rangle|\le C\langle Q_x\rangle^{1/2}\le Ct' .
+\]
+We sum over $x$ and $y$ and obtain from \eqref{eq:zero}
+\begin{equation}\label{eq:electrons}
+ \Big\langle\Big(\frac1N\sum_x\Phi_x\Big)^2\Big\rangle\ge\alpha^2\,\frac w2-Ct'-\frac CN .
+\end{equation}
+The state is invariant under $e^{\mathrm i \varphi\cN}$ with the total number $\cN$ of electrons. So products of two annihilators or two creators of pairs have the mean value zero, and the left side of \eqref{eq:electrons} is
+\[
+ \frac1{N^2}\sum_{x,y}\varepsilon_x\varepsilon_y\langle\Delta_x^\dagger\Delta_y+\Delta_y\Delta_x^\dagger\rangle=2\,\Omega_L(T)+\frac1{N^2}\sum_x\langle[\Delta_x,\Delta_x^\dagger]\rangle ,
+\]
+since operators of different cells with an even number of electrons commute. The last term is at most $C/N$. After making $t'_*$ smaller we get
+\begin{equation}\label{eq:final}
+ \liminf_{L\to\infty}\Big\langle\Big(\frac1N\sum_x\Phi_x\Big)^2\Big\rangle\ge\frac{\alpha^2w}4,\qquad\liminf_{L\to\infty}\Omega_L(T)\ge\frac{\alpha^2w}8 .
+\end{equation}
+This proves Theorem~\ref{thm:main}.
+
+\subsection{From long-range order to the order parameter}\label{sec:field}
+Let $\Phi_x$ be the pair fields \eqref{eq:pairgeneral} and $O=\frac1N\sum_{x\in\Lambda}\Phi_x$. For $h\ge0$ let $\langle\,\cdot\,\rangle_{h}$ be the Gibbs state of $H-h\sum_x\Phi_x$ on the torus at the temperature $T$, or its limit $T\to0$. We write
+\begin{equation}\label{eq:Mh}
+ M_{L,h}=\langle O\rangle_{h},\qquad\sigma_L=\langle O^2\rangle_{0}^{1/2} .
+\end{equation}
+At $h=0$ the number of electrons is conserved and $M_{L,0}=0$. The next proposition says that long-range order at $h=0$ gives a positive order parameter in every small field. Results of this kind go back to Griffiths \cite{Griffiths66}. For quantum systems see Koma and Tasaki \cite{KomaTasaki}, who have a better constant, and for the present kind of models also Cao \cite{Cao}, at $T=0$, and at positive temperature in three dimensions. There his trial state is $G\rho G$, up to normalization, with the Gibbs state $\rho$ at $h=0$ and a function $G$ of the averaged pair field, and he estimates its entropy relative to $\rho$ by a comparison with $\rho^{1/2}G^2\rho^{1/2}$. For $T>0$ we use a state of this second form directly. We give a short proof for all $T\ge0$.
+
+\begin{proposition}\label{prop:field}
+For every $T\ge0$ and every $h>0$
+\begin{equation}\label{eq:field}
+ \liminf_{L\to\infty}M_{L,h}\ \ge\ \liminf_{L\to\infty}\sigma_L .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We may assume that the right side is positive. Then $\sigma_L\ge\sigma>0$ for all large $L$. The constants $C$ in this proof do not depend on $L$ and $h$. Three facts are used.
+
+(i) Since $H$ conserves the number of electrons and $O$ changes it by $\pm2$, we have $\langle O\rangle_0=\langle O^3\rangle_0=0$.
+
+(ii) $\norm O\le C$, and $\norm{[O,[H,O]]}\le C/N$, because this is $N^{-2}$ times a sum of at most $CN$ nonzero double commutators of local operators.
+
+(iii) Let $F(h)=-T\log\Tr e^{-(H-h\sum_x\Phi_x)/T}$, and for $T=0$ let $F(h)$ be the ground state energy of $H-h\sum_x\Phi_x$. For $T>0$ the function $F$ is concave with $F'(h)=-NM_{L,h}$. So $NM_{L,h}\ge(F(0)-F(h))/h$. For $T\to0$ all terms converge, so this holds for $T=0$ as well.
+
+It remains to bound $F(h)$ from above by the energy of a trial state.
+
+\emph{The case $T=0$.} Let $E_0=F(0)$, and let $\langle\,\cdot\,\rangle_0$ be the mean over the ground states of $H$. Put $Y=1+O/\sigma_L$. By (i) $\langle Y^2\rangle_0=2$, so $\omega'(X)=\frac12\langle YXY\rangle_0$ is a state. By (i) again
+\begin{align*}
+ \omega'(O)&=\tfrac12\Big(\langle O\rangle_0+\tfrac2{\sigma_L}\langle O^2\rangle_0+\tfrac1{\sigma_L^2}\langle O^3\rangle_0\Big)=\sigma_L,\\
+ \omega'(H)-E_0&=\frac{\langle O(H-E_0)O\rangle_0}{2\sigma_L^2}=\frac{\langle[O,[H,O]]\rangle_0}{4\sigma_L^2}\le\frac C{\sigma^2N} .
+\end{align*}
+Hence $F(h)\le E_0+\frac C{\sigma^2N}-hN\sigma_L$, and $M_{L,h}\ge\sigma_L-\frac C{h\sigma^2N^2}$ by (iii).
+
+\emph{The case $T>0$.} Let $\rho=e^{-H/T}/\Tr e^{-H/T}$ and
+\[
+ A=(1+O/\sigma_L)^2,\qquad\rho'=\tfrac12\,\rho^{1/2}A\,\rho^{1/2} .
+\]
+By (i) $\Tr\rho A=2$, so $\rho'$ is a density matrix. Since $0\le A\le\norm A$ we have $\rho'\le\frac12\norm A\,\rho$. The logarithm is operator monotone, so the relative entropy satisfies
+\[
+ S(\rho'|\rho)=\Tr\rho'(\log\rho'-\log\rho)\le\log\tfrac12\norm A\le C_\sigma,
+\]
+where $C_\sigma$ depends on $\sigma$ but not on $L$. (If $\rho'$ has a kernel, use the monotonicity for $\rho'+\epsilon\le\frac12\norm A\,\rho+\epsilon$, take the trace with $\rho'$, and let $\epsilon\downarrow0$.) The variational principle for the free energy, with the trial state $\rho'$, reads $F(h)\le F(0)+T\,S(\rho'|\rho)-hN\Tr\rho'O$. By (i) the terms with $O$ and $O^3$ in $\Tr\rho'O$ vanish, since $\rho^{1/2}$ conserves the number of electrons. So
+\[
+ \Tr\rho'O=\frac1{\sigma_L}\Tr\rho^{1/2}O\rho^{1/2}O=\sigma_L-\frac1{2\sigma_L}\sum_{j,l}\big(\sqrt{p_j}-\sqrt{p_l}\big)^2\abs{\bra jO\ket l}^2 .
+\]
+Here $\ket j$ are the eigenvectors of $H$ with the eigenvalues $E_j$, and $p_j$ those of $\rho$. We have
+\[
+ \big(\sqrt{p_j}-\sqrt{p_l}\big)^2=(p_j-p_l)\tanh\frac{E_l-E_j}{4T}\le\frac1{4T}(p_j-p_l)(E_l-E_j),
+\]
+and $\sum_{j,l}(p_j-p_l)(E_l-E_j)\abs{\bra jO\ket l}^2=\langle[O,[H,O]]\rangle_0\le C/N$. Therefore $\Tr\rho'O\ge\sigma_L-\frac C{\sigma TN}$, and (iii) gives
+\[
+ M_{L,h}\ge\sigma_L-\frac C{\sigma TN}-\frac{T\,C_\sigma}{hN} .
+\]
+Let $L\to\infty$.
+\end{proof}
+
+
+\subsection{The Meissner effect}\label{sec:meissner}
+\emph{The ground state.} Let $T=0$ and $h>0$. By \eqref{eq:final} and Proposition~\ref{prop:field} the order parameter $M_{L,h}=\frac1N\sum_x\langle\Phi_x\rangle$ satisfies
+\begin{equation}\label{eq:Mpositive}
+ \liminf_{L\to\infty}M_{L,h}\ \ge\ \tfrac12\,|\alpha|\,w^{1/2}=:\mu>0
+\end{equation}
+for every $h>0$. The number $\mu$ depends neither on $t'$ nor on $h$. Theorems~\ref{thm:transverse} and~\ref{thm:stiffness}(a) say that for $h\le1$ and $\beta\ge1$
+\[
+ \min_{q\in\Lambda^*,\,q_1=0}K_L(q)\ \ge\ \rho_L\ \ge\ c\,(t')^2\,|M_{L,h}|^3 .
+\]
+The constants in Theorem~\ref{thm:stiffness} depend on the Hamiltonian of the cell only through an upper bound for its norm, which enters $s_0$ and the constants of Lemma~\ref{lem:quasi}. So the same constants serve for all $\nu$ in \eqref{eq:nuinterval}, since there $|\nu-\nu_0|\le\frac d2|K_1|+\xi_0$. We first let $\beta\to\infty$ on a given torus. Then $M_{L,h}$ converges to its value at $T=0$. After that we let $L\to\infty$, and get \eqref{eq:meissner} with the constant $c\mu^3$.
+
+\emph{Positive temperature.} Let $d=3$ and $h=0$. In \eqref{eq:electrons} the errors are uniform in $0\le T\le\vartheta_0(t')^2$ and $\nu$. So after making $t'_*$ smaller there is $L_0$, which does not depend on $t'$, $T$ and $\nu$, with $\langle(\frac1N\sum_x\Phi_x)^2\rangle\ge\sigma^2:=\alpha^2w/4$ for all even $L\ge L_0$ and all these $T$. We apply Theorem~\ref{thm:stiffness}(b) with this $\sigma$. Since $\vartheta_0\le1$ and $t'\le1$, the last two conditions in \eqref{eq:orderhyp} hold for $\frac C{L^3}\le T\le\vartheta_0(t')^2$ and $L\ge C$. So $\rho_L\ge c\,(t')^2$, and \eqref{eq:meissnerT} follows from Theorem~\ref{thm:transverse}. This proves Theorem~\ref{thm:meissner}.\qed
+
+\begin{remark}\label{rem:twod}
+Let $d=2$ and $h=0$, $0<t'\le t'_*$ and $\nu$ as in \eqref{eq:nuinterval}. At a fixed positive temperature there is no long-range order for $L\to\infty$ \cite{KomaTasaki92}. But the temperature may go to zero slowly. For $d=2$ the second term of \eqref{eq:onek} contributes at most $C\vartheta\log L$ to the mean over the $k$ with $0<|k|\le\delta$. So \eqref{eq:zero} holds for $0\le T\le c\,(t')^2/\log L$ and $L\ge C$, and as above we get
+\[
+ \min_{q\in\Lambda^*,\,q_1=0}K_L(q)\ \ge\ c\,(t')^2\qquad\text{for }\ \frac C{L^2}\le T\le\frac{c\,(t')^2}{\log L},\quad L\ge C .
+\]
+Cao \cite{Cao} has the stiffness of his models in this way for the sequence $T=(t')^2/L$, with his hopping in place of $t'$.
+\end{remark}
+
+\section{Flux quantization: period \texorpdfstring{$hc/2e$}{hc/2e} and equilibrium barriers}\label{sec:flux}
+
+In this section we prove Theorem~\ref{thm:flux}. Throughout, $d=3$ and $h=0$, the numbers $m$ and $t_2$ are those of Section~\ref{sec:odlro}, $\nu$ satisfies \eqref{eq:nuinterval}, and $H(\theta)$ is the Hamiltonian \eqref{eq:fluxH}. A gauge transformation moves the whole phase to the bonds cut by one plane, as in Section~\ref{sec:nofield}. We first establish the quadratic upper bound (Lemma~\ref{lem:fluxeasy}), then prove standalone half-flux periodicity via odd-cell loop suppression (Theorem~\ref{thm:loops}), next prove the equilibrium barriers between minima (Proposition~\ref{prop:barrier}, with the pair-weight estimate in Appendix~\ref{sec:fluxpairs} and the dyadic-shell derivation in Appendix~\ref{app:barrier}), and finally assemble Theorem~\ref{thm:flux} in Section~\ref{sec:fluxproof}.
+
+\subsection{The upper bound}\label{sec:fluxupper}
+\begin{lemma}\label{lem:fluxeasy}
+Let $0\le T\le(t')^2$ and $t'\le t'_1$ with the number $t'_1$ of Appendix~\ref{sec:infrared}. Then $F(-\theta)=F(\theta)=F(\theta+2\pi)$ and
+\begin{equation}\label{eq:fluxupper}
+ 0\ \le\ F(\theta)-F(0)\ \le\ C(t')^2L\,\theta^2\qquad\text{for all }\theta\in\R .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The complex conjugation in the occupation basis maps $H(\theta)$ to $H(-\theta)$. If the phase is moved to one plane, then it enters only through $e^{\mathrm i\theta}$. This gives the two symmetries. The first inequality is Theorem~\ref{thm:domination} without sources, and for $T=0$ its limit.
+
+Let $\rho$ be the Gibbs state of $H(0)$, and $a=\theta/L$. By the variational principle $F(\theta)-F(0)\le\Tr\rho\,(H(\theta)-H(0))$. For a bond $b=\{x,x+e_1\}$ we have $K_b(a)-K_b=(\cos a-1)K_b+\sin a\,J_b$, where $J_b=\mathrm is_b\sum_{i,\sigma}\kappa_i(c^\dagger_{xi\sigma}c_{x+e_1,i\sigma}-c^\dagger_{x+e_1,i\sigma}c_{xi\sigma})$. The state $\rho$ is real, and the matrix of $J_b$ is imaginary and Hermitian, so $\Tr\rho J_b=0$. By \eqref{eq:odd} $|\Tr\rho K_b|\le Ct'$. So $F(\theta)-F(0)\le t'N\,\frac{a^2}2\,Ct'=\frac C2(t')^2L\,\theta^2$. For $T=0$ let $T\to0$.
+\end{proof}
+
+
+\subsection{Single electrons do not wind}\label{sec:loops}
+
+In this section we show that the free energy has the period $\pi$ in the flux, up to an error that is exponentially small in $L$. The reason is simple: a cell with an odd number of electrons costs energy, so a single electron cannot travel around the torus. \emph{No order is needed}, and no reflection positivity. The result says that the part of the flux dependence that distinguishes the charge $e$ from the charge $2e$ is exponentially small. It does not say that the pairs condense.
+
+\subsubsection{Setting and result}
+Let $d\ge1$, $L\ge3$ and $\Lambda=(\Z/L\Z)^d$, $N=L^d$. The Fock space of each cell $x\in\Lambda$ has the finite dimension $D\ge2$. Let
+\begin{equation}\label{eq:Hloops}
+ H(\theta)=H_0+t'\sum_bK_b(\theta),\qquad H_0=\sum_{x\in\Lambda}h_x,\qquad t'>0,
+\end{equation}
+where $h_x$ is a self-adjoint operator of the cell $x$ that conserves the number of electrons in the cell, and $b$ runs over the bonds between neighboring cells. For $b=\{x,y\}$ the operator $K_b=T_b+T_b^\dagger$ moves one electron: $T_b$ is a sum of products of a creation operator of $x$ and an annihilation operator of $y$. For a flux $\theta\in\R$ we put $K_b(\theta)=e^{\mathrm i \theta/L}T_b+e^{-\mathrm i \theta/L}T_b^\dagger$ if $y=x+e_1$, and $K_b(\theta)=K_b$ for the other directions. Let $\kappa=\max_{b,\theta}\norm{K_b(\theta)}$, and let
+\[
+ F(\theta)=-\tfrac1\beta\log\Tr e^{-\beta H(\theta)}\ \ (0<\beta<\infty),\qquad F(\theta)=\inf{\rm spec}\,H(\theta)\ \ (\beta=\infty).
+\]
+Let $P_x^{\rm odd}$ be the projection onto the states of the cell $x$ with an odd number of electrons. We assume that these states cost energy: there is $g>0$ with
+\begin{equation}\label{eq:gapodd}
+ P_x^{\rm odd}h_xP_x^{\rm odd}\ \ge\ \big(\inf{\rm spec}\,h_x+g\big)P_x^{\rm odd}\qquad\text{for all }x\in\Lambda .
+\end{equation}
+
+\begin{theorem}[Period $\pi$]\label{thm:loops}
+Let $r=8d\kappa t'/g\le\frac12$. Then for all $\theta\in\R$ and all $\beta\in[\frac2g\log D,\infty]$
+\begin{equation}\label{eq:rloops}
+ \abs{F(\theta+\pi)-F(\theta)}\ \le\ \frac gd\,L^{d-1}\,r^{L}.
+\end{equation}
+\end{theorem}
+
+A single electron that goes once around the torus in the direction $-e_1$ gets the phase $e^{\mathrm i \theta}$, so $\theta=2\pi$ is the flux $hc/e$, and $\theta=\pi$ is the flux $hc/2e$. The period $2\pi$ is exact, by a gauge transformation \cite{ByersYang}.
+
+\begin{remark}\label{rem:loopsmodel}
+For the Hubbard models of Section~\ref{sec:modeldef} with $|\nu-\nu_0|\le C_\nu t'^2$ the assumption \eqref{eq:gapodd} holds with $g=\frac12g_0$ for small $t'$, by Lemma~\ref{lem:cell}, because the two lowest states of a cell have an even number of electrons. The signs $s_b$ and the boundary conditions play no role.
+\end{remark}
+
+\subsubsection{Proof of Theorem \ref{thm:loops}}
+We subtract constants and assume $\inf{\rm spec}\,h_x=0$ for all $x$. By the gauge transformation $\exp(i\frac\theta L\sum_xx_1n_x)$, $0\le x_1<L$, with $n_x$ the number of electrons in $x$, the flux moves to the bonds with $x_1=L-1$, $y_1=0$. We call them the bonds of the \emph{plane}. They get the phase $e^{\pm i\theta}$, and all others have the phase $1$. We use the same letters for the operators after the transformation. So $K_b(\theta+\pi)=-K_b(\theta)$ for the bonds of the plane.
+
+\paragraph{Step 1: loops.} Let $0<\beta<\infty$. We expand in all hops,
+\begin{equation}\label{eq:loopsF}
+ \begin{aligned}
+ Z(\theta)&=\Tr e^{-\beta H(\theta)}\\
+ &=\sum_{n\ge0}(-t')^n\int_{\beta>t_1>\dots>t_n>0}\sum_{b_1,\dots,b_n}\Tr\,e^{-(\beta-t_1)H_0}K_{b_1}e^{-(t_1-t_2)H_0}K_{b_2}\cdots K_{b_n}e^{-t_nH_0}\,dt_1\cdots dt_n,
+ \end{aligned}
+\end{equation}
+and we insert the decomposition of the unity into the projections on given parities of all cells at the time $0$. $H_0$ conserves these parities, and $K_b$ changes the parity of exactly the two cells of $b$. So for each term the parity of each cell is known at each time, and the term vanishes unless the parities at $0$ and at $\beta$ are the same. We call the parities at the time $0$ together with the list $(t_i,b_i)$ a \emph{history}. Time is a circle of length $\beta$.
+
+An \emph{odd segment} is a cell together with a maximal interval of time on which it is odd. It has two ends, or it is a full circle. At a hop on $b=\{x,y\}$ the cell $x$ changes its parity, so exactly one odd segment of $x$ ends there (it lies before or after the hop), and the same holds for $y$. Up to a set of measure zero no two hops happen at the same time. So each hop joins two ends of odd segments, and each end belongs to one hop. \emph{The odd segments and the hops form disjoint closed loops.}
+
+\paragraph{Step 2: signs.} If $\theta$ is replaced by $\theta+\pi$, the term of a history gets the factor $(-1)^m$, where $m$ is the number of its hops on bonds of the plane. Each hop belongs to one loop. We call a loop \emph{winding} if it contains an odd number of hops on bonds of the plane, that is, if it goes around the torus an odd number of times in the direction $e_1$. So $(-1)^m=\prod_\gamma s(\gamma)$ over the loops of the history, with $s(\gamma)=-1$ for winding loops and $s(\gamma)=1$ for the others. We write $\prod_\gamma s(\gamma)=\sum_S(-2)^{|S|}$, the sum over all sets $S$ of winding loops of the history. So
+\begin{equation}\label{eq:subsets}
+ Z(\theta+\pi)-Z(\theta)=\sum_{S\ne\emptyset}(-2)^{|S|}\,Z(\theta;S),
+\end{equation}
+where $S$ runs over the finite sets of disjoint winding loops (the sum includes the integral over the times of their hops), and $Z(\theta;S)$ is the sum of the terms of \eqref{eq:loopsF} for $\theta$ over all histories that contain the loops of $S$.
+
+\paragraph{Step 3: the rest is free.} Fix $S$. Let $t_1>\dots>t_n$ be the times of all hops of the loops in $S$ and $b_1,\dots,b_n$ their bonds. These times cut the circle into intervals $I_1,\dots,I_n$ of lengths $\tau_1,\dots,\tau_n$, $\sum_j\tau_j=\beta$. Let $O_j$ be the set of the cells that carry an odd segment of $S$ during $I_j$. A history contains $S$ if and only if it has the hops of $S$, the cells of $O_j$ are odd during $I_j$ and are not touched by any other hop in this time, and at each $t_j$ the two cells of $b_j$ change their parity in the way that is given by $S$. There is no other restriction for the other hops. So we can sum over them:
+\begin{equation}\label{eq:rest}
+ Z(\theta;S)=(-t')^n\,\Tr\prod_{j=1}^n\big(A_j\,P_j\,e^{-\tau_jH_j}\big),\qquad H_j=H_0+t'\sum_{b:\ b\cap O_j=\emptyset}K_b(\theta),
+\end{equation}
+in the order of the times. Here $P_j=\prod_{x\in O_j}P^{\rm odd}_x$ commutes with $H_j$, and $A_j$ is the operator $K_{b}(\theta)$ of the hop at the end of $I_j$, multiplied from both sides by projections on the parities of its two cells. So $\norm{A_j}\le\kappa$. All operators in \eqref{eq:rest} are even, so there are no further signs. By H\"older's inequality for traces
+\[
+ \abs{Z(\theta;S)}\le(\kappa t')^n\prod_{j=1}^n\big(\Tr P_je^{-\beta H_j}\big)^{\tau_j/\beta}.
+\]
+
+\paragraph{Step 4: odd cells cost energy.} In $H_j$ the cells of $O_j$ are decoupled from each other and from the rest. So the Gibbs state $\rho_j$ of $H_j$ is a product, and in $\rho_j$ the parities of the cells of $O_j$ are conserved. The hops $K_b(\theta)$ with $b\cap O_j\ne\emptyset$ change one of these parities, so their mean value in $\rho_j$ is zero. By the inequality of Peierls and Bogoliubov
+\begin{equation}\label{eq:PB}
+ Z(\theta)\ \ge\ \Tr e^{-\beta H_j}\,\exp\Big(-\beta t'\sum_{b\cap O_j\ne\emptyset}\Tr\rho_jK_b(\theta)\Big)=\Tr e^{-\beta H_j}.
+\end{equation}
+In the quotient of $\Tr P_je^{-\beta H_j}$ and $\Tr e^{-\beta H_j}$ only the traces over the cells of $O_j$ are left. For one cell $\Tr e^{-\beta h_x}\ge1$ and $\Tr P_x^{\rm odd}e^{-\beta h_x}\le De^{-\beta g}$ by \eqref{eq:gapodd}. Together
+\[
+ \Tr P_je^{-\beta H_j}\le Z(\theta)\,\big(De^{-\beta g}\big)^{|O_j|}\le Z(\theta)\,e^{-\beta g|O_j|/2}\qquad\text{for }\beta\ge\tfrac2g\log D .
+\]
+Let $n(\gamma)$ be the number of hops of a loop and $l(\gamma)$ the total length of its odd segments. Since $\sum_j\tau_j|O_j|=\sum_{\gamma\in S}l(\gamma)$,
+\begin{equation}\label{eq:weight}
+ \abs{Z(\theta;S)}\le Z(\theta)\prod_{\gamma\in S}w(\gamma),\qquad w(\gamma)=(\kappa t')^{n(\gamma)}e^{-g\,l(\gamma)/2}.
+\end{equation}
+
+\paragraph{Step 5: the sum over the loops.} The bound \eqref{eq:weight} is a product, so \eqref{eq:subsets} gives
+\[
+ Z(\theta+\pi)\le e^\epsilon Z(\theta),\qquad\epsilon=2\int_{\rm winding}w(\gamma)\,d\gamma .
+\]
+A winding loop has a hop on a bond of the plane. There are $L^{d-1}$ such bonds, and the time of the hop lies in an interval of length $\beta$. From this hop we follow the loop, starting at the cell with $x_1=0$. The next odd segment lies before or after the hop in time (two choices), it has a length $\tau>0$, and at its end there is a hop to one of $2d$ neighbors. This gives at most the factor
+\[
+ 2\cdot2d\,\kappa t'\int_0^\infty e^{-g\tau/2}d\tau=\frac{8d\kappa t'}g=r
+\]
+for each hop after the first one. The last segment leads back to the first hop, so its length is fixed by the others, and there are two choices for its direction. A winding loop goes around the torus, and a hop changes only one coordinate, by one. So it has at least $L$ hops, and
+\[
+ \epsilon\le2\cdot\beta L^{d-1}\kappa t'\cdot2\sum_{n\ge L}r^{n-1}\le8\,\beta L^{d-1}\kappa t'\,r^{L-1}=\frac gd\,\beta L^{d-1}r^L .
+\]
+
+\paragraph{Step 6: both directions.} The bound of Step 5 holds for every flux. We use it for $\theta+\pi$ in place of $\theta$. Since $Z(\theta+2\pi)=Z(\theta)$, it says $Z(\theta)\le e^\epsilon Z(\theta+\pi)$. So for all finite $\beta\ge\frac2g\log D$
+\[
+ \abs{F(\theta+\pi)-F(\theta)}=\frac1\beta\,\Bigl|\log\frac{Z(\theta+\pi)}{Z(\theta)}\Bigr|\le\frac\epsilon\beta\le\frac gd\,L^{d-1}r^L .
+\]
+\emph{The right side does not depend on $\beta$.} On a given torus $F(\theta)$ converges for $\beta\to\infty$ to the lowest eigenvalue of $H(\theta)$. This proves \eqref{eq:rloops}, also for $\beta=\infty$.\hfill$\square$
+
+\begin{remark}
+The theorem holds in every dimension, and for each chemical potential in $h_x$ for which odd cells cost energy. It does not use translation invariance. It also holds for a normal state of pairs. If in such a state $F(\theta)-F(0)$ goes to zero for all $\theta$ as $L\to\infty$, then the theorem says very little. It becomes a statement about a superconductor together with the lower bound of Theorem~\ref{thm:flux}(b).
+\end{remark}
+
+
+
+\subsection{Equilibrium barriers between minima}\label{sec:barrier}
+
+In this section $d=3$, $h=0$ and $|\theta|\le\frac\pi2$. The numbers $m$ and $t_2$ are those of Section~\ref{sec:odlro}, and $\nu$ satisfies \eqref{eq:nuinterval}. The flux $\theta$ goes through the torus with the potential $A_x=A:=\theta/L$ for all $x$, and $H_\theta=H(A,0)$. We write $\langle\,\cdot\,\rangle$ for the state of $H_\theta$ at the temperature $T=\vartheta t'^2$, $0\le\vartheta\le1$. For a Hermitian matrix $K$ let
+$\mathfrak F(K)=-T\log\Tr e^{-K/T}$ if $T>0$, and let $\mathfrak F(K)$ be the lowest eigenvalue of $K$ if $T=0$. We put $\delta F=\mathfrak F(H_\theta)-\mathfrak F(H_{\theta=0})$.
+By Theorem~\ref{thm:domination} $\delta F\ge0$. Constants $C,c>0$ do not depend on $\theta,\vartheta,t',\nu,L$.
+
+\begin{proposition}\label{prop:barrier}
+There are $c,\vartheta_0,t'_*>0$ and $C_*,L_*<\infty$ such that for $0<t'\le t'_*$, $0\le T=\vartheta t'^2\le\vartheta_0t'^2$, all $\nu$ in \eqref{eq:nuinterval}, all even $L\ge L_*$ and $|\theta|\le\frac\pi2$
+\begin{align}
+ \delta F&\ \ge\ c\,t'^2\,\theta^2L&&\text{if }\ \theta^2\ge C_*\Bigl(\frac\vartheta L+\frac1{L^4}\Bigr),\label{eq:barrier}\\
+ \delta F&\ \ge\ c\,t'^2\,\theta^2L\,\frac{\vartheta}{\vartheta+L^{-3}}&&\text{for all other }\theta.\label{eq:barriersmall}
+\end{align}
+\end{proposition}
+
+So for $T\ge t'^2/L^3$ the bound $\delta F\ge c\,t'^2\theta^2L$ holds for all $|\theta|\le\frac\pi2$, and at $T=0$ we have $\delta F\ge c\,t'^2\theta^2L-Ct'^2L^{-3}$.
+
+\emph{The idea.} At small momenta the pair field has a fixed weight. A pair has two charges, so a pair field $e^{\mathrm ik_1x_1}$ is twisted by the angle $k_1-2A$ from cell to cell. We show that a weight at such a momentum costs a free energy of the order $t'^2(k_1-2A)^2L^3$. If $\delta F$ is small compared with $t'^2L$, only
+the momentum $k=0$ is left, and then $\delta F$ is at least of the order $t'^2A^2L^3$. The tool is Theorem~\ref{thm:domination} with sources on a few lines parallel to $e_1$.
+
+\subsubsection{Sources on a few lines}
+Let $\Lambda^\perp=(\Z/L\Z)^2$ and $x=(x_1,x_\perp)$. A \emph{line} is a set $\Z/L\Z\times\{z\}$ with $z\in\Lambda^\perp$.
+
+Let $R$ be a set of $n$ lines, and let $y$ be a real function on $\Z/L\Z$. We take the sources
+\begin{equation}\label{eq:linesource}
+ \varphi_{bw}=\arctan y(x_1)\quad\text{for }b=(x,x+e_1)\text{ on a line of }R\text{ and all windows }w,
+\end{equation}
+and $\varphi_{bw}=0$ for all other bonds.
+
+\begin{lemma}\label{lem:lines}
+$|Z[A,\varphi]|\le Z[A,0]\,\exp\bigl(\frac n{L^2}\,\beta\,\delta F\bigr)$ for $0<\beta<\infty$.
+\end{lemma}
+\begin{proof}
+For $D\subset\Lambda^\perp$ let $Z(D)$ be $|Z[A,\varphi]|$ with the sources \eqref{eq:linesource} on the lines of $D$, and
+\[
+ G(D)=Z(D)\,Z[A,0]^{-1+|D|/L^2}\,Z[0,0]^{-|D|/L^2}.
+\]
+Reflections at planes perpendicular to $e_2$ or $e_3$ cut no line, and they change neither $A$ nor $y$. So \eqref{eq:CS} gives $G(D)\le G(D^{\rm L})^{1/2}G(D^{\rm R})^{1/2}$, where $D^{\rm L}$ and $D^{\rm R}$ are the symmetric sets that agree with $D$ on one of the halves. As in the proof of Proposition~\ref{prop:chess},
+a maximizer of $G$ with the largest number of pairs of neighbors that both belong to $D$ or both do not belong to $D$ is $\emptyset$ or $\Lambda^\perp$. We have $G(\emptyset)=1$, and $G(\Lambda^\perp)=Z(\Lambda^\perp)/Z[0,0]\le1$ by Theorem~\ref{thm:domination}. So $G(D)\le1$ for all $D$, and $Z[0,0]/Z[A,0]=e^{\beta\,\delta F}$.
+\end{proof}
+
+
+
+Lemma~\ref{lem:lines} is the engine of the large-flux lower bound \eqref{eq:barrier}. Placing sources on $n$ of the $L^2$ lines parallel to $e_1$ costs only the fraction $n/L^2$ of the total flux free energy $\delta F$, because reflections perpendicular to $e_2$ and $e_3$ leave both the flux $A=\theta/L$ and the line profile $y(x_1)$ invariant. Passing from window sources to a Hamiltonian pair field $\hat X_R$ on those $n$ lines (Lemma~\ref{lem:field}) via the Araki--Lieb--Thirring inequality turns this partition-function bound into a variational upper bound on the linear energy gain $\langle\hat X_R\rangle$ in terms of $n\sum_r y(r)^2+\frac{n}{L^2}\delta F$. Because neighboring-bond sources act on a mode at wave vector $k_1$ through the twisted pair difference $k_1-2A$, choosing a tent profile $y_\ell$ of width $\ell\sim |k_1|^{-1}$ (or constant $y\equiv 1$ at $k_1=0$) matches the signal to the shell pair weight while controlling the source cost $n\sum_r y(r)^2$. Optimizing over the number of lines $n$ forces the shell weight $\mathcal M_\ell^2$ to satisfy $\mathcal M_\ell^4\lesssim (\ell/L)\,\delta F/((t')^2 L)$ on each dyadic shell $0<|k_1|\le\delta$. Summing over dyadic momentum shells along $e_1$---while Lemma~\ref{lem:perp} bounds all $k_\perp\ne0$ modes by the transverse infrared bound---forces the fixed-scale pair weight of Proposition~\ref{prop:onescaleflux} onto $k_1=0$, where the constant profile $y\equiv 1$ and the twist $2A=2\theta/L$ yield $\delta F\ge c\,(t')^2\theta^2L$. The full dyadic-shell estimate is carried out in Appendix~\ref{app:barrier}.
+
+\subsubsection{Small fluxes at positive temperature}
+
+For $T=0$ \eqref{eq:barriersmall} says only $\delta F\ge0$. Let $T>0$ and $z(\theta)=Z[\theta/L,0]/Z[0,0]=e^{-\beta\,\delta F}$, $\theta\in\R$. We use Cao's positive law \cite{Cao} for a flux on one plane, as in Section~\ref{sec:nofield}, and an elementary inequality for the cosine. A gauge transformation puts the whole flux on the bonds that are cut by \emph{one} of two antipodal planes perpendicular to $e_1$. These bonds get the phase $\theta$, and all others the phase zero. Then
+\eqref{eq:RP} with $\overline{a_{\rm R}}=a_{\rm L}$ says
+\[
+ z(\theta)=\int d\omega\,p(\omega)\,e^{\mathrm i\theta n(\omega)},\qquad p(\omega)=\frac{t'^{|\omega|}|a_{\rm L}(\omega)|^2}{Z[0,0]}\ge0,\qquad\int d\omega\,p(\omega)=1,
+\]
+where the integer $\pm n(\omega)$ is the sum of the $n_b(\omega)$ over the bonds of this plane. Since $z$ is real, $1-z(\theta)$ is the mean value of $1-\cos(\theta n)$. From $1-\cos2v=2(1-\cos v)(1+\cos v)\le4(1-\cos v)$ we get
+\begin{equation}\label{eq:doubling}
+ 1-z(2\theta)\le4\,(1-z(\theta))\qquad\text{for all }\theta .
+\end{equation}
+Let $\theta_1^2=C_*(\vartheta L^{-1}+L^{-4})$. For large $L$ we have $2\theta_1\le\frac\pi2$. If $\theta_1\le\theta'\le2\theta_1$, then \eqref{eq:barrier} gives $\beta\,\delta F(\theta')\ge c\,\theta_1^2L/\vartheta\ge cC_*$, hence $1-z(\theta')\ge c_8>0$. For $0<|\theta|<\theta_1$ choose $j\ge1$ with $\theta_1\le2^j|\theta|<2\theta_1$. By \eqref{eq:doubling}, applied $j$ times,
+$1-z(\theta)\ge4^{-j}c_8\ge c_8\theta^2/(4\theta_1^2)$. Since $-\log z\ge1-z$,
+\[
+ \delta F\ \ge\ T\,\frac{c_8\theta^2}{4\theta_1^2}=\frac{c_8}{4C_*}\,t'^2\theta^2L\,\frac{\vartheta}{\vartheta+L^{-3}} .
+\]
+This is \eqref{eq:barriersmall}, and Proposition~\ref{prop:barrier} is proved.\hfill$\square$
+
+
+\subsection{Proof of Theorem \ref{thm:flux}}\label{sec:fluxproof}
+We collect the parts. \emph{Part (a)} is Theorem~\ref{thm:loops} with Remark~\ref{rem:loopsmodel}: if $t'$ is so small that $r\le\frac12$ and $\vartheta_0(t')^2\le g/(2\log D)$ there, then $r^L\le r^2\,2^{2-L}\le C(t')^2\,2^{-L}$, and the right side of \eqref{eq:rloops} is at most $C(t')^2e^{-cL}$ for large $L$, uniformly in $t'$ and $T$. For \emph{part (b)} we use the symmetries $F(-\theta)=F(\theta)=F(\theta+2\pi)$ of Lemma~\ref{lem:fluxeasy}. So we may assume $0\le\theta\le\pi$. If $\theta\le\frac\pi2$, then $\dist(\theta,\pi\Z)=\theta$. The upper bound is \eqref{eq:fluxupper}. The lower bound is Proposition~\ref{prop:barrier}: for $T\ge(t')^2/L^3$ the last factor in \eqref{eq:barriersmall} is at least $\frac12$, and for smaller $T$ the left side of \eqref{eq:fluxbarrier} is not positive for the $\theta$ in \eqref{eq:barriersmall}, if the constant in $\delta_L$ is large. If $\frac\pi2<\theta\le\pi$, we apply these bounds to $\theta-\pi$ and use part (a). \hfill$\square$
+
+
+\section{Discussion}\label{sec:discussion}
+
+We have established the two defining equilibrium signatures of a superconductor---a positive static transverse Meissner response at every wavelength and $hc/2e$ magnetic flux quantization with linearly growing free-energy barriers---for purely repulsive Hubbard crystals with equivalent-site hopping and no orbital projectors. Our construction relies on three structural features: cells made of a sufficiently large even number $m\ge4$ of coupled four-site rings (the orientation values in Appendix~\ref{app:ring} correspond to $m=32$ rings, i.e., $128$ sites per cell), alternating site energies with inter-cell $\pi$-flux that maintain particle--hole reflection positivity, and a static external vector potential acting along a lattice axis on inter-cell bonds. Removing these restrictions leads naturally to the following conjectures and open questions.
+
+\begin{conjecture}[Two-ring cells in two dimensions]\label{conj:smallcell}
+In $d=2$ at $U=2$, for cells of $m=2$ four-site rings ($8$ sites per cell) coupled by a single inter-ring hopping $t_2>0$ with site signs $\kappa_{(r,a)}=(-1)^{r+a}$, there exist small $t_2>0$ and $t'_*>0$ together with parameters $\nu_0$, $K_1$, and $\xi_0>0$ such that for all $0<t'\le t'_*$ and every $\nu$ in the corresponding degeneracy window \eqref{eq:nuintro}, ground-state off-diagonal long-range order of pairs ($\liminf_{L\to\infty}\Omega_L(0)>0$) and a uniform positive transverse Meissner response
+\[
+ \liminf_{h\downarrow0}\ \liminf_{L\to\infty}\ \liminf_{\beta\to\infty}\ \min_{q\in\Lambda^*,\,q_1=0}K_L(q)\ \ge\ c\,(t')^2
+\]
+hold for a constant $c>0$ independent of $t'$.
+\end{conjecture}
+
+Our proof takes a sufficiently large even number $m\ge4$ of rings solely to force the effective spin anisotropy $\Delta=K_z/(2u)$ below the conservative sum-rule threshold $1/25$ in Section~\ref{sec:odlro}. For a single ring ($m=1$), Cao~\cite{Cao} proved that $K_z/(2u)\approx 1.221>1$ drives a charge-density wave instead of pair order. Once two rings share a pair ($m=2$ with a single inter-ring bond $t_2>0$), the effective ratio already drops to $\Delta\approx 0.61<1$ (easy-plane $XXZ$). In three dimensions, sharper infrared bounds already establish $XY$ long-range order for the spin-$\frac12$ $XXZ$ model across the full easy-plane regime $0\le\Delta<1$~\cite{KuboKishi88}, so $m=2$ in $d=3$ lies within reach of the three-dimensional method; in two dimensions at $T=0$, by contrast, known rigorous infrared bounds stop well below $\Delta\approx 0.61$, leaving the minimal eight-site cell genuinely open.
+
+More generally, in $d=3$ for $q\in\Lambda^*\setminus\{0\}$ and a unit vector $\hat e\in\R^3$, let $A^{\rm c}_{x,\alpha}=\varepsilon\,\hat e_\alpha\cos\bigl(q\cdot(x+\tfrac12 e_\alpha)\bigr)$ and $A^{\rm s}_{x,\alpha}=\varepsilon\,\hat e_\alpha\sin\bigl(q\cdot(x+\tfrac12 e_\alpha)\bigr)$ on all inter-cell bonds $\{x,x+e_\alpha\}$ ($\alpha\in\{1,2,3\}$), and define the static linear-response tensor $K_L^{\alpha\beta}(q)$ by
+\[
+ \hat e^\top K_L(q)\,\hat e\ =\ \frac1N\frac{\partial^2}{\partial\varepsilon^2}\bigl(F(A^{\rm c})+F(A^{\rm s})\bigr)\Big|_{\varepsilon=0},
+\]
+which reduces to \eqref{eq:Kdef} whenever $\hat e=e_1$ and $q_1=0$ (using $F(A)=F(-A)$ and Lemma~\ref{lem:ph}). By lattice gauge invariance ($\phi^{\rm c}_{x+e_\alpha}-\phi^{\rm c}_x=\varepsilon\tilde q_\alpha\cos(q\cdot(x+\tfrac12 e_\alpha))$ for $\phi^{\rm c}_x=\varepsilon\sin(q\cdot x)$, and similarly for $\phi^{\rm s}_x=-\varepsilon\cos(q\cdot x)$), $K_L(q)$ annihilates the discrete longitudinal vector $\tilde q$ with components $\tilde q_\alpha=2\sin(q_\alpha/2)$.
+
+\begin{conjecture}[Isotropic transverse Meissner response]\label{conj:isotropic}
+In the setting of Theorem~\ref{thm:meissner}(b) ($d=3$, $U=2$, $h=0$, sufficiently large even $m\ge4$, small $t_2>0$, $0<t'\le t'_*$, $\nu$ in \eqref{eq:nuintro}, and $C/L^3\le T\le\vartheta_0(t')^2$), there is a constant $c>0$ independent of $t'$ such that
+\[
+ \liminf_{L\to\infty}\ \min_{q\in\Lambda^*\setminus\{0\}}\ \min_{\hat e\cdot\tilde q=0,\ \|\hat e\|=1}\ \hat e^\top K_L(q)\,\hat e\ \ge\ c\,(t')^2,
+\]
+and as $q\to0$ the response tensor approaches the isotropic transverse projector with stiffness $\rho=\lim_{L\to\infty}\rho_L$,
+\[
+ \lim_{q\to0}\ \lim_{L\to\infty}\ \Bigl(K_L^{\alpha\beta}(q)-\rho\Bigl(\delta_{\alpha\beta}-\frac{q_\alpha q_\beta}{|q|^2}\Bigr)\Bigr)\ =\ 0.
+\]
+\end{conjecture}
+
+Theorem~\ref{thm:transverse} restricts the vector potential to a lattice axis $e_j$ and the wave vector to $q\perp e_j$ because reflection planes parallel to $e_j$ preserve the Peierls phases only on bonds parallel to $e_j$. At long wavelengths, however, the effective spin Hamiltonian of Appendix~\ref{sec:effective} is cubic-symmetric, and its hydrodynamic free energy depends on a weak transverse vector potential only through the isotropic superfluid stiffness $\rho$, pointing directly to Conjecture~\ref{conj:isotropic}.
+
+\begin{openquestion}[Uniformly doped purely repulsive Hubbard crystals]\label{oq:doped}
+Both Cao's models~\cite{Cao} and ours maintain a mean density of one electron per site by alternating hole-doped and electron-doped cells so that neighboring cells are particle--hole mirror images. Proving superconducting order, the Meissner effect, or $hc/2e$ flux quantization in a translation-invariant purely repulsive Hubbard crystal doped away from half filling ($n\ne1$)---without alternating site energies or $\pi$-flux---remains open. Away from particle--hole symmetry, reflection positivity fails because histories in which several pairs hop in parallel can carry negative weights. In a companion preprint~\cite{Goel2026doped}, superconducting order---and at positive temperature stiffness and $hc/2e$ flux periodicity with logarithmic barriers---are established upon light doping in a three-dimensional two-orbital $t$--$J$ model insulator with an explicit antiferromagnetic exchange term; obtaining comparable results from purely on-site repulsion $U>0$, and extending them to the Meissner response, requires a method beyond reflection positivity.
+\end{openquestion}
+
+\begin{openquestion}[Self-consistent magnetic fields and penetration depth]\label{oq:selfconsistent}
+Our results treat a prescribed static external vector potential acting on inter-cell bonds, neglecting magnetic flux inside individual cells and the back-reaction of the induced currents. Coupling the electrons to a dynamical or self-consistent classical magnetic field (including intra-cell Peierls phases) to prove exponential decay of the magnetic field inside a slab or half-space, together with a rigorous upper bound on the London penetration depth and a treatment of stronger fields and vortices, remains open.
+\end{openquestion}
+
+\begin{openquestion}[Metastable persistent currents]\label{oq:persistent}
+Theorem~\ref{thm:flux} compares equilibrium free energies at different values of an external flux and shows that the barriers between multiples of $hc/2e$ grow linearly with $L$. Whether these equilibrium barriers imply exponentially long-lived metastable persistent currents around a superconducting ring under real-time unitary or dissipative many-body dynamics is an open problem.
+\end{openquestion}
+
+\appendix
+\section{The four-site ring and the \texorpdfstring{$m$}{m}-ring Hubbard cell}\label{sec:cell}
 In this section we show that two holes in a cell form a pair, and that a cell has exactly two ground states at the right energy of the sites: one without a pair and one with a pair that is spread over all rings. \emph{We take $U=2$.} Other values are possible, see Remark~\ref{rem:U}.
 
 We follow the strategy of Cao's Model~S and his analysis of the ring \cite{Cao}. Cells that are mirror images under particles and holes, energies of the sites that alternate, the two states of the ring, and the fact that one ring per cell favors a density wave are already in his work. New here is the cell: a cycle of weakly coupled rings, with a separate scale for the hopping between equivalent sites of neighboring cells.
@@ -820,7 +1112,7 @@ plus an error $o(t_2^2)$, where $\hat q_a$ is $1$ if there is a pair on the ring
 
 \emph{One pair.} In the sector $\hat q=1$ the operator $-u\sum(\cdots)$ has the simple lowest eigenvalue $-2u$ with the eigenvector $m^{-1/2}\sum_a\ket a$. We choose $\nu'=\nu'_0$ such that $2D_{24}-2D_{44}+2\nu'_0-2u=0$. Then $h'-mD_{44}$ vanishes in the lowest states with $\hat q=0$ and $\hat q=1$.
 
-\emph{More pairs.} For $\hat q=q\ge2$ a state is a symmetric function $f$ of $q$ points of the cycle that vanishes if two of them agree. We have $V\ge0$ by Lemma~\ref{lem:repel}, and
+\emph{More pairs.} For $\hat q=q\ge2$ a state is a symmetric function $f$ of $q$ points of the cycle that vanishes if two of them agree, with the norm of $\ell^2((\Z/m\Z)^q)$. We have $V\ge0$ by Lemma~\ref{lem:repel}, and
 \begin{align*}
  \ip f{(h'-mD_{44})f}&\ge2uq\norm f^2-u\sum_{i=1}^q\sum_{\pm}\ip{f}{f(\dots,a_i\pm1,\dots)}\\
  &=\frac u2\sum_{i=1}^q\sum_{\pm}\norm{f-f(\dots,a_i\pm1,\dots)}^2\ge0 .
@@ -843,15 +1135,128 @@ In what follows we only use Lemma~\ref{lem:cell} and Corollary~\ref{cor:amplitud
 \end{remark}
 
 
-\section{An infrared bound for the pair field}\label{sec:infrared}
+
+\subsection{Characteristic polynomials and exact matrix elements}\label{app:ring}
+\emph{Characteristic polynomials.} Let $h$ be the operator \eqref{eq:ring}. In the sector with $n_\uparrow$ and $n_\downarrow$ electrons $\det(E-h)$ is the product of the following factors, up to signs. The exponents are the multiplicities. By the symmetry between the two spin directions and by $E_{8-n}=E_n+(4-n)U$ these are all sectors that we need. The products were computed with integer coefficients in $E$ and $U$.
+\begin{itemize}[leftmargin=1.4em]
+\item $(1,0)$ and $(3,0)$: $(E-2)(E+2)E^2$.
+\item $(1,1)$: $(E-2)^2(E+2)^2E^4(E-U)\,(E^3-UE^2-16E+8U)\,(E^2-UE-4)^2$.
+\item $(2,1)$: $(E-2)(E+2)E^2(E-U)^2(E-U+2)(E-U-2)\,(E^2-UE+U-4)^2(E^2-UE-U-4)^2$ $\times\,(E^4-2UE^3+U^2E^2-16E^2+16UE-3U^2)^2$.
+\item $(2,2)$: $E(E-2U)(E-U)^6(E-U+2)^4(E-U-2)^4(E^2-UE-4)^2(E^2-3UE+2U^2-4)^2$ $\times\,(E^3-3UE^2+2U^2E-16E+24U)\,(E^3-3UE^2+2U^2E-16E+8U)$ $\times\,(E^3-2UE^2+U^2E-16E+8U)\,(E^3-4UE^2+5U^2E-16E-2U^3+24U)$.
+\item $(3,1)$: $E(E-U)^4(E-U+2)^2(E-U-2)^2(E^2-UE-4)^2(E^3-2UE^2+U^2E-16E+8U)$.
+\end{itemize}
+For $U=2$ the lowest roots are $-3.62721\ldots$ and then $-2$ in $(1,1)$, $-3.20925\ldots$ (twice) and then $-2$ in $(2,1)$, $-2\sqrt2$ and then $-2.68584\ldots$ in $(2,2)$, and $-2.68584\ldots$ in $(3,1)$. Since $-3.20925\ldots$ is not an eigenvalue in $(3,0)$, the lowest level with three electrons has the spin $\frac12$ and the multiplicity $4$. Since $-2\sqrt2$ is not an eigenvalue in $(3,1)$, $\phi_4$ is a singlet, and so is $\phi_2$.
+
+\emph{Matrix elements.} For $U=2$ let $\tilde\phi$ be a vector with rational components in the occupation basis and $\tilde E$ a rational number. If the other eigenvalues in the sector differ from $\tilde E$ by at least $g$, then the distance of $\tilde\phi/\norm{\tilde\phi}$ to the eigenspace is at most $\norm{(h-\tilde E)\tilde\phi}/(g\norm{\tilde\phi})$. With numerical eigenvectors, rounded to multiples of $2^{-50}$, and rational arithmetic, all these distances are smaller than $10^{-13}$. For the projection $\Pi_3$ we use two such vectors in each of the sectors $(2,1)$ and $(1,2)$, which are orthonormal up to errors below $10^{-12}$. One finds for the numbers in Lemmas~\ref{lem:ring} and~\ref{lem:repel}
+\[
+ 0.34072762139<|a_0|<0.34072762141,\qquad 1.86586313726<Z<1.86586313729 .
+\]
+A second calculation without eigenvectors confirms these intervals: if $p$ is the square-free part of the characteristic polynomial in a sector, $E$ its lowest root and $r(X)=p(X)/(X-E)$, then $r(h)/r(E)$ is exactly the projection onto the lowest eigenspace, also if $E$ is degenerate. Here $a_0^2$ and $Z$ are traces of products of these projections and of electron operators, and they were evaluated with interval arithmetic. For orientation, the couplings in \eqref{eq:couplings} are $u=50.24$, $D_{24}=-50.31$, $D_{44}=-1.59$, $D_{22}=-0.04$, and the coupling $K_z$ of two mirror rings, defined as in \eqref{eq:uK}, is $122.67$. These last numbers are not used in the proof.
+
+\section{Quasi-local window operators and the infrared bound}\label{sec:infrared}
+
+\subsection{Windows as operators}\label{sec:windows}
+
+For the infrared bound we need the case $A=0$, $\gamma=0$ to second order in $\varphi$. That a bound for blocks of imaginary time gives a spectral estimate is again an idea of Cao \cite{Cao}. Write $\langle\,\cdot\,\rangle$ for the insertion into \eqref{eq:Zphi} at $A=0$, $\varphi=0$, divided by $Z=Z[0,0]$. For $\gamma=0$ all matrices are real, so these numbers are real.
+
+\begin{corollary}\label{cor:second}
+Let $\gamma=0$, $A=0$ and $S_{bw}=p_{x,w}-p_{y,w}$ for $b=(x,y)$. For all real $g=(g_{bw})$,
+\begin{equation}\label{eq:second}
+ \sum_{(b,w)\ne(b',w')}g_{bw}g_{b'w'}\langle S_{bw}S_{b'w'}\rangle\le B^2\sum_{b,w}g_{bw}^2 .
+\end{equation}
+\end{corollary}
+\begin{proof}
+Theorem \ref{thm:domination} with $\tan\varphi_{bw}=\varepsilon Bg_{bw}$ gives $1+\varepsilon\sum g_{bw}\langle S_{bw}\rangle
++\frac{\varepsilon^2}2\sum_{\ne}g_{bw}g_{b'w'}\langle S_{bw}S_{b'w'}\rangle+O(\varepsilon^3)\le\prod(1+\varepsilon^2B^2g_{bw}^2)^{1/2}=1+\frac{\varepsilon^2}2B^2\sum g_{bw}^2+O(\varepsilon^4)$. Add the
+inequality for $-\varepsilon$, divide by $\varepsilon^2$ and let $\varepsilon\to0$.
+\end{proof}
+
+From now on let $0\le h\le1$, $A=0$, and $H_h=H_h(0)$. The letter $C$ stands for constants that depend only on $d$, on the cell and its Hamiltonian, and on $s,f$. They never depend on $t'$, $h$, $L$, $\beta$ or $k$.
+
+Let $U=e^{-sH_h}$. For an operator $O$ and $0\le t\le s$ let $O(t)=e^{(t-s/2)H_h}Oe^{-(t-s/2)H_h}$. If $O$ is inserted at the time $t$ after the beginning of a window, then the window gives
+$e^{-(s-t)H_h}Oe^{-tH_h}=U^{1/2}O(t)U^{1/2}$. So for every insertion into one window there is an operator, the one between the two factors $U^{1/2}$. Let $\hat p^\gamma_x$ belong to $p^\gamma_{x,w}$, $\hat p_x=\hat p^0_x$, and let $\hat p_{xy}$ belong to the product $p_{x,w}p_{y,w}$ in the same window. So
+\begin{equation}\label{eq:phat}
+ \hat p^\gamma_x=\varepsilon_x\int_0^s\!\!\int_0^s\!dt_1dt_2\sum_{i,j}f_{ij}\,\mathcal T'\bigl[e^{\mathrm i\gamma}c_{xi\uparrow}(t_1)c_{xj\downarrow}(t_2)-e^{-\mathrm i\gamma}c^\dagger_{xi\uparrow}(t_1)c^\dagger_{xj\downarrow}(t_2)\bigr],
+\end{equation}
+where $\mathcal T'$ orders the operators $c^\sharp(t)$ with the fermionic sign.
+
+\paragraph{Quasi-local operators.} Let $B_r(x)$ be the set of cells at distance at most $r$ from $x$. For an operator $O$ and a cell $x$ let
+$|O|_x=\inf\sum_{r\ge0}e^{r}\|O_r\|$, the infimum over all $O=\sum_rO_r$ with $O_r$ supported in $B_r(x)$ and of the same parity as $O$. Clearly $\|O\|\le|O|_x$ and
+$|OO'|_x\le|O|_x|O'|_x$. If $O$ and $O'$ are odd or even and $[\cdot,\cdot]_{\rm g}$ is the anticommutator for two odd operators and the commutator otherwise, then
+\begin{equation}\label{eq:comm}
+ \|[O,O']_{\rm g}\|\le4\,e^{-\operatorname{dist}(x,x')}|O|_x|O'|_{x'},
+\end{equation}
+because $[O_r,O'_{r'}]_{\rm g}=0$ unless $r+r'\ge\operatorname{dist}(x,x')$.
+
+\begin{lemma}\label{lem:quasi}
+There is $s_0>0$, depending only on $d$ and the cell, such that for $0<t'\le1$, $0\le h\le1$, $0<s\le s_0$ and all $L$:
+\begin{itemize}
+\item[(a)] $|e^{\tau H_h}Oe^{-\tau H_h}|_x\le C\|O\|$ if $O$ is supported in $B_1(x)$ and $|\tau|\le s$.
+\item[(b)] $\hat p^\gamma_x$ is Hermitian and $|\hat p^\gamma_x|_x\le C$.
+\item[(c)] $\|\hat p_{xy}-\hat p_x\hat p_y\|\le Ce^{-\operatorname{dist}(x,y)}$ for all $x,y$.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+(a) Write $H_h=\sum_Zh_Z$, where $Z$ runs over cells and bonds and $\|h_Z\|\le C_0$. Then
+$e^{\tau H_h}Oe^{-\tau H_h}=\sum_n\frac{\tau^n}{n!}\sum[h_{Z_n},[\dots,[h_{Z_1},O]]]$. Only those terms are not zero where each $Z_l$ meets $B_1(x)\cup Z_1\cup\dots\cup Z_{l-1}$, a set
+of at most $C_1+l$ cells. So there are at most $\prod_{l\le n}(2d+1)(C_1+l)\le C^nn!$ terms, each with norm at most $(2C_0)^n\|O\|$ and support in $B_{1+n}(x)$. The
+sum is at most $\sum_n(C|\tau|)^ne^{1+n}\|O\|$, which converges for $|\tau|\le s_0$.
+
+(b) The bound follows from (a) and \eqref{eq:phat}. The adjoint of $c(t)$ is $c^\dagger(\bar t)$ with $\bar t=s-t$, and the adjoint of
+$\mathcal T'[c_{xi\uparrow}(t_1)c_{xj\downarrow}(t_2)]$ is $\mathcal T'[c^\dagger_{xj\downarrow}(\bar t_2)c^\dagger_{xi\uparrow}(\bar t_1)]=-\mathcal T'[c^\dagger_{xi\uparrow}(\bar t_1)c^\dagger_{xj\downarrow}(\bar t_2)]$ for both
+orders of the times. So the two terms in \eqref{eq:phat} are adjoint to each other.
+
+(c) $\hat p_{xy}$ is an integral over the times of four operators $c^\sharp(t)$ in the order of their times, and $\hat p_x\hat p_y$ is the same integral with the two operators of $x$ to the left. At most four exchanges of neighbours lead from one to the other, and each leaves a
+graded commutator (\ref{eq:comm}) of an operator that is quasi-local at $x$ and one that is quasi-local at $y$, times bounded operators.
+\end{proof}
+
+The constants in Lemma~\ref{lem:quasi} and in Corollary~\ref{cor:operator} can be chosen such that they do not depend on $s\in(0,s_0]$. In Appendix~\ref{sec:infrared} we divide by the number $a$ in \eqref{eq:a}, which is of the order $s^2$, and for this we need a lower bound for $s$. We will use a length $s$ in an interval $[\frac12s_1,s_1]$, such that $\beta/s$ is an integer. The number $s_1\in(0,s_0]$ is chosen in Appendix~\ref{sec:infrared}. From now on $s$ and $f$ are fixed. Let $|j\rangle$ be an orthonormal basis of
+eigenvectors, $H_h|j\rangle=E_j|j\rangle$, $p_j=e^{-\beta E_j}/Z$, and let $\langle O\rangle=\sum_jp_j\langle j|O|j\rangle$ be the Gibbs state. For $E\in\mathbb R$ let
+\begin{equation}\label{eq:m}
+ \mathfrak m(E)=\sum_{n=1}^{N_{\rm w}-1}e^{-nsE}>0,\qquad \mathfrak q(O)=\sum_{j,l}p_j\,\mathfrak m(E_l-E_j)\,|\langle l|O|j\rangle|^2 .
+\end{equation}
+For $k\in\Lambda^*=\frac{2\pi}L\Z^d/2\pi\Z^d$ let $\hat p_k=N^{-1/2}\sum_xe^{\mathrm ik\cdot x}\hat p_x$ and $\mathcal E(k)=\sum_e|1-e^{\mathrm ik_e}|^2$.
+
+\begin{corollary}\label{cor:operator}
+$\displaystyle\mathfrak q(\hat p_k)\le\frac C{t'^2\,\mathcal E(k)}$ for all $k\in\Lambda^*$, $k\ne0$, for $0<t'\le1$, $0\le h\le1$ and $\beta=N_{\rm w}s$.
+\end{corollary}
+\begin{proof}
+Let $g=(g_b)$ be real numbers, $|g|^2=\sum_bg_b^2$, and let $\ell_x=\sum_{b=(x,\cdot)}g_b-\sum_{b=(\cdot,x)}g_b$ be the divergence of $g$. Then
+$\sum_bg_bS_{bw}=\sum_x\ell_xp_{x,w}$, \emph{because $p_{x,w}$ is the same field for all bonds at $x$}. Put $\hat p_{\ell}=\sum_x\ell_x\hat p_x$. Take $g_{bw}=g_b$ in Corollary \ref{cor:second}. For two windows at distance $n$ the insertion is a trace
+$Z^{-1}\Tr[U^{N_{\rm w}-n}\,\cdot\,U^n\,\cdot\,]$. So the left side of (\ref{eq:second}) is
+\[
+ N_{\rm w}\Bigl(\sum_{n=1}^{N_{\rm w}-1}Z^{-1}\Tr[U^{N_{\rm w}-n}\hat p_{\ell} U^n\hat p_{\ell}]+R\Bigr)=N_{\rm w}\bigl(\mathfrak q(\hat p_{\ell})+R\bigr),\qquad
+ R=\sum_{x,y}\ell_x\ell_y\langle\hat p_{xy}\rangle-\sum_bg_b^2\langle S_{bw}^2\rangle .
+\]
+Here the terms with $\hat p_{xy}$ come from two sources in the same window, and the cyclicity of the trace gives $\langle\hat p_{xy}\rangle$. The numbers $\langle S_{bw}^2\rangle$ are bounded, and $\sum_x\ell_x^2\le C|g|^2$. By Lemma \ref{lem:quasi}(c)
+\[
+ R\ge\langle\hat p_{\ell}^2\rangle-C\sum_{x,y}|\ell_x\ell_y|e^{-\operatorname{dist}(x,y)}-C|g|^2\ge-C|g|^2,
+\]
+because $\hat p_{\ell}$ is Hermitian and so $\langle\hat p_{\ell}^2\rangle\ge0$. The right side of (\ref{eq:second}) is $N_{\rm w}B^2|g|^2$ with $B^2\le C/t'^2$. So $\mathfrak q(\hat p_{\ell})\le C|g|^2/t'^2$ for real $g$.
+
+For complex $g=u+\mathrm iv$ the same bound holds. Let $O,O'$ be the Hermitian operators $\hat p_{\ell}$ for $u$ and for $v$. Then
+\[
+ \mathfrak q(O+\mathrm iO')=\mathfrak q(O)+\mathfrak q(O')-2\sum_{j,l}p_j\,\mathfrak m(E_l-E_j)\operatorname{Im}\bigl(\overline{\langle l|O|j\rangle}\langle l|O'|j\rangle\bigr).
+\]
+The weight $p_j\,\mathfrak m(E_l-E_j)=Z^{-1}\sum_ne^{-(\beta-ns)E_j-nsE_l}$ does not change if $j$ and $l$ are exchanged, and the imaginary part changes its sign. So the last sum is zero.
+
+Finally let $g_b=N^{-1/2}\mathcal E(k)^{-1}(1-e^{\mathrm ik_e})e^{\mathrm ik\cdot x}$ for $b=(x,x+e)$. Then
+\[
+ \ell_x=N^{-1/2}\mathcal E(k)^{-1}\sum_e(1-e^{\mathrm ik_e})(1-e^{-\mathrm ik_e})\,e^{\mathrm ik\cdot x}=N^{-1/2}e^{\mathrm ik\cdot x},
+\]
+so $\hat p_{\ell}=\hat p_k$, and $|g|^2=\mathcal E(k)^{-1}$.
+\end{proof}
+
+
+\subsection{An infrared bound for the pair field}
 
 In this section there is no vector potential and no external field, $A=0$ and $h=0$. Corollary~\ref{cor:operator} is a bound for the pair operators $\hat p_k$ of the windows, with the bad factor $1/t'^2$. We now
 turn it into a bound for the pair field on the doublets of the cells. The factor is compensated, because this field commutes
 with $H$ up to terms of the order $t'$, and because cells are rarely outside of their doublets.
 The argument is adapted from Cao's spectral estimates and his treatment of the excited states of the cells \cite{Cao}. We use one short window of constant length, the pair operator on the doublets without a rotation, and we need only the total weight of a small neighborhood of $k=0$.
 
-\paragraph{Assumptions and notation.} The cell is the one of Section~\ref{sec:cell}, it is fixed, $0<t_2\le t_2^*(m)$, and $\nu_0$ is the number of Lemma~\ref{lem:cell}. We assume that $|\nu-\nu_0|\le C_\nu t'^2$.
-The temperature is $T=1/\beta=\vartheta t'^2$ with $0<\vartheta\le1$. Constants $C$ may now also depend on $C_\nu$, but not on $t'$, $L$, $\vartheta$, $k$, $\delta$. For $k\in\Lambda^*$ we write $|k|$ for the length of its representative in $(-\pi,\pi]^d$, here and in Sections~\ref{sec:orderxy} and~\ref{sec:final}.
+\paragraph{Assumptions and notation.} The cell is the one of Appendix~\ref{sec:cell}, it is fixed, $0<t_2\le t_2^*(m)$, and $\nu_0$ is the number of Lemma~\ref{lem:cell}. We assume that $|\nu-\nu_0|\le C_\nu t'^2$.
+The temperature is $T=1/\beta=\vartheta t'^2$ with $0<\vartheta\le1$. Constants $C$ may now also depend on $C_\nu$, but not on $t'$, $L$, $\vartheta$, $k$, $\delta$. For $k\in\Lambda^*$ we write $|k|$ for the length of its representative in $(-\pi,\pi]^d$, here and in Appendix~\ref{sec:orderxy} and Section~\ref{sec:final}.
 Results for $T=0$ follow by $\beta\to\infty$ on a fixed torus, since all bounds are uniform in $\vartheta$.
 
 $Q_x$ is the projection onto the orthogonal complement of the doublet $\{|o\rangle_x,|p\rangle_x\}$ of the cell $x$. Let $K_x$ be $H_x$ at $\nu=\nu_0$ minus its lowest eigenvalue. Then
@@ -1017,7 +1422,7 @@ This proves the theorem for $\vartheta>0$ and $d=3$, with constants that do not 
 
 Let now $\vartheta\to0$ on a fixed torus. We sum \eqref{eq:onek} over $0<|k|\le\delta$ and use the bound for the sum of the $\sigma_k^2$, which is uniform in $\vartheta$. After that only the fixed operators $T_k$ are left on the left side, and their mean values converge to those in the mean of the ground states. The sum of the terms $\vartheta/|k|^2$ tends to zero, since there are finitely many $k$. So the bound holds for $\vartheta=0$, also for $d=2$.\hfill$\square$
 
-\section{Second order in the hopping between cells}\label{sec:effective}
+\section{Effective spin model and fixed-scale long-range order}\label{sec:effective}
 
 The local rotation of this section, the absorption of the remaining terms by the gap of the cells, and the reduction to a state on the doublets by a product of completely positive maps are used as in Cao \cite{Cao}. We need less, only a bound for the energy per cell of the resulting state, and we give the proofs for our cells.
 
@@ -1197,11 +1602,12 @@ Write $\langle X\rangle={\rm Tr}\,DX$ with a density matrix $D$, and consider th
 Use $|\sqrt a-\sqrt b|\le\sqrt{|a-b|}$.
 \end{proof}
 
-\section{Order in the effective model}\label{sec:orderxy}
 
-Section~\ref{sec:effective} gives a state $\varrho$ on the doublets whose energy per cell is close to the minimum for $H_{\rm eff}$. This does not say that $\varrho$ is close to a ground state on the torus, for which order is known. We show that \emph{every} translation-invariant ground state of the infinite system satisfies the infrared bound. If the state also has the other symmetries of the model, this forces order in $S^x$ for small $\Delta$ and $\xi$.
+\subsection{Order in the effective model}\label{sec:orderxy}
 
-\subsection{Setting}
+Appendix~\ref{sec:effective} gives a state $\varrho$ on the doublets whose energy per cell is close to the minimum for $H_{\rm eff}$. This does not say that $\varrho$ is close to a ground state on the torus, for which order is known. We show that \emph{every} translation-invariant ground state of the infinite system satisfies the infrared bound. If the state also has the other symmetries of the model, this forces order in $S^x$ for small $\Delta$ and $\xi$.
+
+\subsubsection{Setting}
 We consider the operator \eqref{eq:heff} with $u>0$, $\Delta\ge0$ and $|\xi|\le u$. It is invariant under the translations and the symmetries of the lattice. It is also invariant under the \emph{staggered rotations} $R_\varphi$, which rotate the spin in each cell $x$ around the $z$-axis by the angle $\varepsilon_x\varphi$. Indeed, $S^x_xS^x_y-S^y_xS^y_y=\frac12(S^+_xS^+_y+S^-_xS^-_y)$, and each bond joins an even and an odd cell. On the doublets the number of electrons is a constant plus $2\sum_x\varepsilon_xS^z_x$, so it generates the rotations $R_\varphi$. (If one rotates the spin in the odd cells by $\pi$ around the $x$-axis, \eqref{eq:heff} becomes the XXZ model $-2u\sum_b(S^x_xS^x_y+S^y_xS^y_y-\Delta S^z_xS^z_y)$ in the field $-2\xi\sum_x\varepsilon_xS^z_x$, and the operators $P_x=2S^x_x$ do not change. For $\Delta=\xi=0$ this is the XY model.)
 
 For real $s:\Lambda\to\R$ put $S(s)=\sum_xs_xS^x_x$ and $E(k)=\sum_{j=1}^d(1-\cos k_j)$. We use the Gaussian domination of Dyson, Lieb and Simon \cite{DLS}. The interaction in \eqref{eq:heff} is $-2u\sum_b(S^x_xS^x_y+S^y_x\,\theta S^y_y+\Delta S^z_xS^z_y)$, where $\theta S^y=-S^y$ is the complex conjugate, and the term with $\xi$ is real, acts on single cells and is the same in all of them. So $H_{\rm eff}$ has the form required there for all $\Delta\ge0$ and $\xi$, and for real $h_b$ and every $\beta>0$
@@ -1219,7 +1625,7 @@ On $\Z^d$ let $\mathfrak A_{\rm loc}$ be the algebra of the operators that act o
 \end{equation}
 For one direction restrict a minimizer to a cube. For the other one fill $\Z^d$ with independent copies of a ground state on the torus and average over the translations of this pattern. In both cases only $O(L^{d-1})$ bonds per cube change.
 
-\subsection{A local measurement with feedback}
+\subsubsection{A local measurement with feedback}
 For a minimizer $\omega$ and $B\in\mathfrak A_{\rm loc}$ let
 \[
  \mathfrak t(B)=\tfrac12\,\omega\big(B^*[H_{\rm eff},B]+[B^*,H_{\rm eff}]B\big)=\omega\big(B^*H_{\rm eff}B-\tfrac12\{B^*B,H_{\rm eff}\}\big).
@@ -1294,7 +1700,7 @@ So $\int(E+\epsilon)^{-1}d\sigma\le\mathcal Q(s)$, and $\epsilon\to0$ gives
 Moreover $\int E\,d\sigma=\langle\psi,\mathcal H\psi\rangle=\mathfrak t(S(s))=\frac12\omega([S(s),[H_{\rm eff},S(s)]])$, since $S(s)$ is self-adjoint. Now \eqref{eq:ir} follows from $\sigma((0,\infty))^2\le\int E^{-1}d\sigma\int E\,d\sigma$.
 \end{proof}
 
-\subsection{Every symmetric minimizer is ordered}
+\subsubsection{Every symmetric minimizer is ordered}
 From now on $\omega$ is a minimizer that is also invariant under the symmetries of the lattice $\Z^d$ and under the staggered rotations $R_\varphi$. Let $\mu$ be the measure on the torus $(-\pi,\pi]^d$ with
 \[
  \omega(S^x_0S^x_z)=\int e^{\mathrm i k\cdot z}\,d\mu(k),\qquad\mu\ge0,\quad\mu(\text{torus})=\tfrac14 .
@@ -1348,7 +1754,7 @@ Let $F\ge0$ be continuous and even on the torus and zero near $k=0$. Then $\sqrt
 The function $r\mapsto r-\frac12I_d(r+q)^{1/2}$ is increasing where $(r+q)^{1/2}\ge\frac14I_d$. This holds for $r\ge\rho_0$, because $\rho_0+q\ge\frac18$ and $I_d\le\sqrt2$. So \eqref{eq:sum} gives $\mu(\{0\})\ge\rho_0-\frac12I_d(\rho_0+q)^{1/2}=m_*^2(\Delta,\xi)$. For \eqref{eq:margin} note that $m_*^2$ decreases in $\Delta$ and in $|\xi|$, and $0.12-0.0005-0.33\cdot(0.13)^{1/2}>0.0005$.
 \end{proof}
 
-\subsection{Order of the pairs at small momentum}
+\subsubsection{Order of the pairs at small momentum}
 We return to the full model. Recall that $T_k=N^{-1/2}\sum_xe^{\mathrm i k\cdot x}P_x$ and that $\langle\,\cdot\,\rangle$ is the Gibbs state of $H$ at the temperature $T$, or its limit $T\to0$.
 
 \begin{proposition}\label{prop:onescale}
@@ -1376,148 +1782,42 @@ by \eqref{eq:margin}, in contradiction to \eqref{eq:contra}.
 \end{proof}
 
 \begin{remark}
-The numbers $t'_2(\delta)$ and $\vartheta_2(\delta)$ come from a compactness argument and are not computed. In Section~\ref{sec:infrared} the momenta $0<|k|<\delta$ are treated for all small $t'$ with constants that do not depend on $t'$. So one fixed $\delta$ is enough, and \eqref{eq:base} is used only for this $\delta$.
+The numbers $t'_2(\delta)$ and $\vartheta_2(\delta)$ come from a compactness argument and are not computed. In Appendix~\ref{sec:infrared} the momenta $0<|k|<\delta$ are treated for all small $t'$ with constants that do not depend on $t'$. So one fixed $\delta$ is enough, and \eqref{eq:base} is used only for this $\delta$.
 \end{remark}
 
 
-\section{Proof of the theorems on the Hubbard models}\label{sec:final}
-\subsection{Off-diagonal long-range order}\label{sec:odlro}
-\emph{The model.} By Lemma~\ref{lem:smalldelta} we can fix first an even number $m\ge4$ and then $t_2\in(0,t_2^*(m)]$ such that $u>0$ and $\Delta\le\frac1{25}$. By Corollary~\ref{cor:amplitude} we may also assume that $\ip p{\Delta_xo}\ne0$. The energies of the sites are given by $\nu$, with
-\begin{equation}\label{eq:nuinterval}
- \big|\nu-\nu_0+\tfrac d2K_1\,(t')^2\big|\le\xi_0\,(t')^2,\qquad\xi_0=\frac{ud}{500},
-\end{equation}
-where $\nu_0$ is the number of Lemma~\ref{lem:cell} and $K_1$ the one of Lemma~\ref{lem:heff}. So $\nu$ can be any number in an interval of the length $2\xi_0(t')^2$. Let $h=0$ and $T=\vartheta(t')^2$ with $0\le\vartheta\le1$, and $\vartheta=0$ if $d=2$. We write $\langle\,\cdot\,\rangle$ for the Gibbs state on the torus with $N=L^d$ cells, and $T_k=N^{-1/2}\sum_xe^{\mathrm i k\cdot x}P_x$ with the pair field $P_x$ of Section~\ref{sec:infrared}, $k\in\Lambda^*$.
 
-\emph{The two inputs.} By Theorem~\ref{thm:infrared} there are $C<\infty$ and $t'_1>0$, which do not depend on $L$, $t'$, $\vartheta$, $\delta$ and $\nu$, with
-\begin{equation}\label{eq:inputA}
- \frac1N\sum_{0<|k|\le\delta}\langle T_k^\dagger T_k\rangle\le C\big(\delta^{d-1}+\vartheta\,\delta^{d-2}\big)+Ct'\qquad(0<\delta\le\tfrac12,\ 0<t'\le t'_1).
-\end{equation}
-By Proposition~\ref{prop:onescale}, for each $\delta\in(0,1)$ there are $t'_2(\delta)>0$, $\vartheta_2(\delta)>0$ and $L_2(\delta)<\infty$ with
-\begin{equation}\label{eq:inputB}
- \frac1N\sum_{|k|\le\delta}\langle T_k^\dagger T_k\rangle\ge w:=\frac1{1000}\qquad(0<t'\le t'_2(\delta),\ 0\le\vartheta\le\vartheta_2(\delta),\ L\ge L_2(\delta)\text{ even}).
-\end{equation}
-
-\emph{The weight at $k=0$.} First we choose $\delta$ so small that the first term on the right side of \eqref{eq:inputA} is at most $\frac w4$ for all $\vartheta\le1$. This is possible for $d=3$, and for $d=2$ with $\vartheta=0$. This $\delta$ is fixed from now on, and so is $\vartheta_0=\min(1,\vartheta_2(\delta))$. We take $\vartheta\le\vartheta_0$ and $t'\le t'_*=\min(t'_1,t'_2(\delta),\frac w{4C})$. For $L\ge L_2(\delta)$ the difference of \eqref{eq:inputB} and \eqref{eq:inputA} is
-\begin{equation}\label{eq:zero}
- \frac1N\langle T_0^2\rangle=\Big\langle\Big(\frac1N\sum_xP_x\Big)^2\Big\rangle\ge\frac w2 .
-\end{equation}
-
-\emph{From $P_x$ to electrons.} We have $\Phi_x=\varepsilon_x(\Delta_x+\Delta_x^\dagger)$. Let $\alpha\ne0$ be the number $\ip p{\Delta_xo}$ in Corollary~\ref{cor:amplitude}, with an even cell $x$. In the basis of the eigenspaces of $H_x$ at $\nu=\nu_0$ we write $\Phi_x=\alpha P_x+O_x+D_x$. Here $O_x$ contains the matrix elements between the doublet of the cell and the other states, and $D_x$ those between the other states. (Inside of the doublet $\Phi_x$ is equal to $\alpha P_x$, since it changes the number of electrons by two, for odd cells by the symmetry between particles and holes, with the choice of the signs of the states in Section~\ref{sec:infrared}.) Let $Q_x$ be the projection onto the complement of the doublet. By Lemma~\ref{lem:excited} we have $\langle Q_x\rangle\le C(t')^2$ for every cell. For $x\ne y$ the operators $O_x,D_x$ commute with $O_y,D_y,Q_y$, and $O_x=Q_xO_x+O_xQ_x$, $D_x=Q_xD_xQ_x$. Hence for $x\neq y$ and $A_x\in\{O_x,D_x\}$, $B_y\in\{P_y,O_y,D_y\}$
-\[
- |\langle A_xB_y\rangle|\le C\langle Q_x\rangle^{1/2}\le Ct' .
-\]
-We sum over $x$ and $y$ and obtain from \eqref{eq:zero}
-\begin{equation}\label{eq:electrons}
- \Big\langle\Big(\frac1N\sum_x\Phi_x\Big)^2\Big\rangle\ge\alpha^2\,\frac w2-Ct'-\frac CN .
-\end{equation}
-The state is invariant under $e^{\mathrm i \varphi\cN}$ with the total number $\cN$ of electrons. So products of two annihilators or two creators of pairs have the mean value zero, and the left side of \eqref{eq:electrons} is
-\[
- \frac1{N^2}\sum_{x,y}\varepsilon_x\varepsilon_y\langle\Delta_x^\dagger\Delta_y+\Delta_y\Delta_x^\dagger\rangle=2\,\Omega_L(T)+\frac1{N^2}\sum_x\langle[\Delta_x,\Delta_x^\dagger]\rangle ,
-\]
-since operators of different cells with an even number of electrons commute. The last term is at most $C/N$. After making $t'_*$ smaller we get
-\begin{equation}\label{eq:final}
- \liminf_{L\to\infty}\Big\langle\Big(\frac1N\sum_x\Phi_x\Big)^2\Big\rangle\ge\frac{\alpha^2w}4,\qquad\liminf_{L\to\infty}\Omega_L(T)\ge\frac{\alpha^2w}8 .
-\end{equation}
-This proves Theorem~\ref{thm:main}.
-
-\subsection{From long-range order to the order parameter}\label{sec:field}
-Let $\Phi_x$ be the pair fields \eqref{eq:pairgeneral} and $O=\frac1N\sum_{x\in\Lambda}\Phi_x$. For $h\ge0$ let $\langle\,\cdot\,\rangle_{h}$ be the Gibbs state of $H-h\sum_x\Phi_x$ on the torus at the temperature $T$, or its limit $T\to0$. We write
-\begin{equation}\label{eq:Mh}
- M_{L,h}=\langle O\rangle_{h},\qquad\sigma_L=\langle O^2\rangle_{0}^{1/2} .
-\end{equation}
-At $h=0$ the number of electrons is conserved and $M_{L,0}=0$. The next proposition says that long-range order at $h=0$ gives a positive order parameter in every small field. Results of this kind go back to Griffiths \cite{Griffiths66}. For quantum systems see Koma and Tasaki \cite{KomaTasaki}, who have a better constant, and for the present kind of models also Cao \cite{Cao}, at $T=0$, and at positive temperature in three dimensions. There his trial state is $G\rho G$, up to normalization, with the Gibbs state $\rho$ at $h=0$ and a function $G$ of the averaged pair field, and he estimates its entropy relative to $\rho$ by a comparison with $\rho^{1/2}G^2\rho^{1/2}$. For $T>0$ we use a state of this second form directly. We give a short proof for all $T\ge0$.
-
-\begin{proposition}\label{prop:field}
-For every $T\ge0$ and every $h>0$
-\begin{equation}\label{eq:field}
- \liminf_{L\to\infty}M_{L,h}\ \ge\ \liminf_{L\to\infty}\sigma_L .
-\end{equation}
-\end{proposition}
-\begin{proof}
-We may assume that the right side is positive. Then $\sigma_L\ge\sigma>0$ for all large $L$. The constants $C$ in this proof do not depend on $L$ and $h$. Three facts are used.
-
-(i) Since $H$ conserves the number of electrons and $O$ changes it by $\pm2$, we have $\langle O\rangle_0=\langle O^3\rangle_0=0$.
-
-(ii) $\norm O\le C$, and $\norm{[O,[H,O]]}\le C/N$, because this is $N^{-2}$ times a sum of at most $CN$ nonzero double commutators of local operators.
-
-(iii) Let $F(h)=-T\log\Tr e^{-(H-h\sum_x\Phi_x)/T}$, and for $T=0$ let $F(h)$ be the ground state energy of $H-h\sum_x\Phi_x$. For $T>0$ the function $F$ is concave with $F'(h)=-NM_{L,h}$. So $NM_{L,h}\ge(F(0)-F(h))/h$. For $T\to0$ all terms converge, so this holds for $T=0$ as well.
-
-It remains to bound $F(h)$ from above by the energy of a trial state.
-
-\emph{The case $T=0$.} Let $E_0=F(0)$, and let $\langle\,\cdot\,\rangle_0$ be the mean over the ground states of $H$. Put $Y=1+O/\sigma_L$. By (i) $\langle Y^2\rangle_0=2$, so $\omega'(X)=\frac12\langle YXY\rangle_0$ is a state. By (i) again
-\begin{align*}
- \omega'(O)&=\tfrac12\Big(\langle O\rangle_0+\tfrac2{\sigma_L}\langle O^2\rangle_0+\tfrac1{\sigma_L^2}\langle O^3\rangle_0\Big)=\sigma_L,\\
- \omega'(H)-E_0&=\frac{\langle O(H-E_0)O\rangle_0}{2\sigma_L^2}=\frac{\langle[O,[H,O]]\rangle_0}{4\sigma_L^2}\le\frac C{\sigma^2N} .
-\end{align*}
-Hence $F(h)\le E_0+\frac C{\sigma^2N}-hN\sigma_L$, and $M_{L,h}\ge\sigma_L-\frac C{h\sigma^2N^2}$ by (iii).
-
-\emph{The case $T>0$.} Let $\rho=e^{-H/T}/\Tr e^{-H/T}$ and
-\[
- A=(1+O/\sigma_L)^2,\qquad\rho'=\tfrac12\,\rho^{1/2}A\,\rho^{1/2} .
-\]
-By (i) $\Tr\rho A=2$, so $\rho'$ is a density matrix. Since $0\le A\le\norm A$ we have $\rho'\le\frac12\norm A\,\rho$. The logarithm is operator monotone, so the relative entropy satisfies
-\[
- S(\rho'|\rho)=\Tr\rho'(\log\rho'-\log\rho)\le\log\tfrac12\norm A\le C_\sigma,
-\]
-where $C_\sigma$ depends on $\sigma$ but not on $L$. (If $\rho'$ has a kernel, use the monotonicity for $\rho'+\epsilon\le\frac12\norm A\,\rho+\epsilon$, take the trace with $\rho'$, and let $\epsilon\downarrow0$.) The variational principle for the free energy, with the trial state $\rho'$, reads $F(h)\le F(0)+T\,S(\rho'|\rho)-hN\Tr\rho'O$. By (i) the terms with $O$ and $O^3$ in $\Tr\rho'O$ vanish, since $\rho^{1/2}$ conserves the number of electrons. So
-\[
- \Tr\rho'O=\frac1{\sigma_L}\Tr\rho^{1/2}O\rho^{1/2}O=\sigma_L-\frac1{2\sigma_L}\sum_{j,l}\big(\sqrt{p_j}-\sqrt{p_l}\big)^2\abs{\bra jO\ket l}^2 .
-\]
-Here $\ket j$ are the eigenvectors of $H$ with the eigenvalues $E_j$, and $p_j$ those of $\rho$. We have
-\[
- \big(\sqrt{p_j}-\sqrt{p_l}\big)^2=(p_j-p_l)\tanh\frac{E_l-E_j}{4T}\le\frac1{4T}(p_j-p_l)(E_l-E_j),
-\]
-and $\sum_{j,l}(p_j-p_l)(E_l-E_j)\abs{\bra jO\ket l}^2=\langle[O,[H,O]]\rangle_0\le C/N$. Therefore $\Tr\rho'O\ge\sigma_L-\frac C{\sigma TN}$, and (iii) gives
-\[
- M_{L,h}\ge\sigma_L-\frac C{\sigma TN}-\frac{T\,C_\sigma}{hN} .
-\]
-Let $L\to\infty$.
-\end{proof}
-
-
-\subsection{The Meissner effect}\label{sec:meissner}
-\emph{The ground state.} Let $T=0$ and $h>0$. By \eqref{eq:final} and Proposition~\ref{prop:field} the order parameter $M_{L,h}=\frac1N\sum_x\langle\Phi_x\rangle$ satisfies
-\begin{equation}\label{eq:Mpositive}
- \liminf_{L\to\infty}M_{L,h}\ \ge\ \tfrac12\,|\alpha|\,w^{1/2}=:\mu>0
-\end{equation}
-for every $h>0$. The number $\mu$ depends neither on $t'$ nor on $h$. Theorems~\ref{thm:transverse} and~\ref{thm:stiffness}(a) say that for $h\le1$ and $\beta\ge1$
-\[
- \min_{q\in\Lambda^*,\,q_1=0}K_L(q)\ \ge\ \rho_L\ \ge\ c\,(t')^2\,|M_{L,h}|^3 .
-\]
-The constants in Theorem~\ref{thm:stiffness} depend on the Hamiltonian of the cell only through an upper bound for its norm, which enters $s_0$ and the constants of Lemma~\ref{lem:quasi}. So the same constants serve for all $\nu$ in \eqref{eq:nuinterval}, since there $|\nu-\nu_0|\le\frac d2|K_1|+\xi_0$. We first let $\beta\to\infty$ on a given torus. Then $M_{L,h}$ converges to its value at $T=0$. After that we let $L\to\infty$, and get \eqref{eq:meissner} with the constant $c\mu^3$.
-
-\emph{Positive temperature.} Let $d=3$ and $h=0$. In \eqref{eq:electrons} the errors are uniform in $0\le T\le\vartheta_0(t')^2$ and $\nu$. So after making $t'_*$ smaller there is $L_0$, which does not depend on $t'$, $T$ and $\nu$, with $\langle(\frac1N\sum_x\Phi_x)^2\rangle\ge\sigma^2:=\alpha^2w/4$ for all even $L\ge L_0$ and all these $T$. We apply Theorem~\ref{thm:stiffness}(b) with this $\sigma$. Since $\vartheta_0\le1$ and $t'\le1$, the last two conditions in \eqref{eq:orderhyp} hold for $\frac C{L^3}\le T\le\vartheta_0(t')^2$ and $L\ge C$. So $\rho_L\ge c\,(t')^2$, and \eqref{eq:meissnerT} follows from Theorem~\ref{thm:transverse}. This proves Theorem~\ref{thm:meissner}.\qed
-
-\begin{remark}\label{rem:twod}
-Let $d=2$ and $h=0$, $0<t'\le t'_*$ and $\nu$ as in \eqref{eq:nuinterval}. At a fixed positive temperature there is no long-range order for $L\to\infty$ \cite{KomaTasaki92}. But the temperature may go to zero slowly. For $d=2$ the second term of \eqref{eq:onek} contributes at most $C\vartheta\log L$ to the mean over the $k$ with $0<|k|\le\delta$. So \eqref{eq:zero} holds for $0\le T\le c\,(t')^2/\log L$ and $L\ge C$, and as above we get
-\[
- \min_{q\in\Lambda^*,\,q_1=0}K_L(q)\ \ge\ c\,(t')^2\qquad\text{for }\ \frac C{L^2}\le T\le\frac{c\,(t')^2}{\log L},\quad L\ge C .
-\]
-Cao \cite{Cao} has the stiffness of his models in this way for the sequence $T=(t')^2/L$, with his hopping in place of $t'$.
-\end{remark}
-
-\section{Flux quantization: the upper bound, and pairs in the presence of a flux}\label{sec:flux}
-
-In this section and the next two we prove Theorem~\ref{thm:flux}. So $d=3$ and $h=0$, the numbers $m$ and $t_2$ are those of Section~\ref{sec:odlro}, $\nu$ satisfies \eqref{eq:nuinterval}, and $H(\theta)$ is the Hamiltonian \eqref{eq:fluxH}. A gauge transformation moves the whole phase to the bonds that are cut by one plane, see Section~\ref{sec:nofield}.
-
-\subsection{Proof of Theorem \ref{thm:flux}}
-We collect the parts. \emph{Part (a)} is Theorem~\ref{thm:loops} with Remark~\ref{rem:loopsmodel}: if $t'$ is so small that $r\le\frac12$ and $\vartheta_0(t')^2\le g/(2\log D)$ there, then $r^L\le r^2\,2^{2-L}\le C(t')^2\,2^{-L}$, and the right side of \eqref{eq:rloops} is at most $C(t')^2e^{-cL}$ for large $L$, uniformly in $t'$ and $T$. For \emph{part (b)} we use the symmetries $F(-\theta)=F(\theta)=F(\theta+2\pi)$ of Lemma~\ref{lem:fluxeasy}. So we may assume $0\le\theta\le\pi$. If $\theta\le\frac\pi2$, then $\dist(\theta,\pi\Z)=\theta$. The upper bound is \eqref{eq:fluxupper}. The lower bound is Proposition~\ref{prop:barrier}: for $T\ge(t')^2/L^3$ the last factor in \eqref{eq:barriersmall} is at least $\frac12$, and for smaller $T$ the left side of \eqref{eq:fluxbarrier} is not positive for the $\theta$ in \eqref{eq:barriersmall}, if the constant in $\delta_L$ is large. If $\frac\pi2<\theta\le\pi$, we apply these bounds to $\theta-\pi$ and use part (a). \hfill$\square$
-
-\subsection{The upper bound}
-\begin{lemma}\label{lem:fluxeasy}
-Let $0\le T\le(t')^2$ and $t'\le t'_1$ with the number $t'_1$ of Section~\ref{sec:infrared}. Then $F(-\theta)=F(\theta)=F(\theta+2\pi)$ and
-\begin{equation}\label{eq:fluxupper}
- 0\ \le\ F(\theta)-F(0)\ \le\ C(t')^2L\,\theta^2\qquad\text{for all }\theta\in\R .
-\end{equation}
+\subsection{The integrals \texorpdfstring{$I_2$ and $I_3$}{I2 and I3}}\label{app:integrals}
+\begin{lemma}\label{lem:integrals}
+The integrals \eqref{eq:Id} satisfy $I_3\le I_2<0.66$.
 \end{lemma}
 \begin{proof}
-The complex conjugation in the occupation basis maps $H(\theta)$ to $H(-\theta)$. If the phase is moved to one plane, then it enters only through $e^{\mathrm i\theta}$. This gives the two symmetries. The first inequality is Theorem~\ref{thm:domination} without sources, and for $T=0$ its limit.
+Let $F(\gamma)=\gamma_+\big(\frac{1+\gamma}{1-\gamma}\big)^{1/2}$ for $-1\le\gamma<1$. For $\gamma>0$ let $c_n=4^{-n}\binom{2n}n$. Then
+\begin{equation}\label{eq:Fseries}
+ F(\gamma)=\frac{\gamma+\gamma^2}{(1-\gamma^2)^{1/2}}=\sum_{n\ge0}c_n\big(\gamma^{2n+1}+\gamma^{2n+2}\big).
+\end{equation}
+All coefficients are positive and $F=0$ for $\gamma\le0$, so $F$ is convex.
 
-Let $\rho$ be the Gibbs state of $H(0)$, and $a=\theta/L$. By the variational principle $F(\theta)-F(0)\le\Tr\rho\,(H(\theta)-H(0))$. For a bond $b=\{x,x+e_1\}$ we have $K_b(a)-K_b=(\cos a-1)K_b+\sin a\,J_b$, where $J_b=\mathrm is_b\sum_{i,\sigma}\kappa_i(c^\dagger_{xi\sigma}c_{x+e_1,i\sigma}-c^\dagger_{x+e_1,i\sigma}c_{xi\sigma})$. The state $\rho$ is real, and the matrix of $J_b$ is imaginary and Hermitian, so $\Tr\rho J_b=0$. By \eqref{eq:odd} $|\Tr\rho K_b|\le Ct'$. So $F(\theta)-F(0)\le t'N\,\frac{a^2}2\,Ct'=\frac C2(t')^2L\,\theta^2$. For $T=0$ let $T\to0$.
+\emph{$I_3\le I_2$.} We have $\frac13\sum_{j=1}^3\cos k_j=\frac13\sum_{i<j}\frac12(\cos k_i+\cos k_j)$. By convexity $F$ of the left side is at most the mean of the three numbers $F(\frac12(\cos k_i+\cos k_j))$. Integrate over the torus.
+
+\emph{The series for $I_2$.} We have $\frac12(\cos k_1+\cos k_2)=\cos v_1\cos v_2$ with $v_{1,2}=\frac12(k_1\pm k_2)$, and the mean over $k$ is the mean over $v\in[0,2\pi]^2$. The product is positive on one half of this square. With $w_j=\frac2\pi\int_0^{\pi/2}\cos^jv\,dv$, that is, $w_{2n}=c_n$ and $w_{2n+1}=\frac2{\pi(2n+1)c_n}$, \eqref{eq:Fseries} gives
+\[
+ I_2=\frac12\sum_{n\ge0}c_n\big(w_{2n+1}^2+w_{2n+2}^2\big)=\frac12\sum_{n\ge0}\Big(\frac4{\pi^2(2n+1)^2c_n}+c_nc_{n+1}^2\Big).
+\]
+\emph{The first four terms.} With $c_0,\dots,c_4=1,\frac12,\frac38,\frac5{16},\frac{35}{128}$,
+\begin{align*}
+ \sum_{n=0}^3\frac1{(2n+1)^2c_n}&=1+\frac29+\frac8{75}+\frac{16}{245}<1.3942,\\
+ \sum_{n=0}^3c_nc_{n+1}^2&=\frac14+\frac9{128}+\frac{75}{2048}+\frac{6125}{262144}<0.3803 .
+\end{align*}
+So they contribute less than $\frac12(0.4053\cdot1.3942+0.3803)<0.4727$.
+
+\emph{The other terms.} By Wallis' inequalities $(\pi(n+\frac12))^{-1/2}<c_n<(\pi(n+\frac14))^{-1/2}$. So the first part of the $n$-th term is at most $\pi^{-3/2}(n+\frac12)^{-3/2}$. The second part is at most $\pi^{-3/2}(n+\frac14)^{-1/2}(n+\frac54)^{-1}\le\pi^{-3/2}(n+\frac12)^{-3/2}$, because $(n+\frac14)(n+\frac54)^2\ge(n+\frac12)^3$. The function $r^{-3/2}$ is convex, so $\sum_{n\ge4}(n+\frac12)^{-3/2}\le\int_4^\infty r^{-3/2}dr=1$. The terms with $n\ge4$ contribute at most $\pi^{-3/2}<0.1796$. Together $I_2<0.6523$.
 \end{proof}
+(The values are $I_2\approx0.6468$ and $I_3\approx0.3499$.)
 
-\subsection{Pairs at small wave vectors in the presence of the flux}
-Let $\langle\,\cdot\,\rangle_\theta$ be the Gibbs state of $H(\theta)$ at the temperature $T=\vartheta(t')^2$, or its limit for $T\to0$. The operators $Q_x$, $P_x$ and $T_k=N^{-1/2}\sum_xe^{\mathrm ik\cdot x}P_x$ are those of Section~\ref{sec:infrared}. They do not depend on $\theta$.
+
+\subsection{Pairs at small wave vectors in the presence of a flux}\label{sec:fluxpairs}
+Let $\langle\,\cdot\,\rangle_\theta$ be the Gibbs state of $H(\theta)$ at the temperature $T=\vartheta(t')^2$, or its limit for $T\to0$. The operators $Q_x$, $P_x$ and $T_k=N^{-1/2}\sum_xe^{\mathrm ik\cdot x}P_x$ are those of Appendix~\ref{sec:infrared}. They do not depend on $\theta$.
 
 \begin{proposition}\label{prop:onescaleflux}
 There is a constant $C$ with
@@ -1540,7 +1840,7 @@ for all $|\theta|\le\pi$, $0<t'\le t'_2(\delta)$, $0\le\vartheta\le\vartheta_2(\
 \end{align}
 Since $F(0)\le E_0(H(0))$ and $S\le CN$, we get $\langle H(0)\rangle_\theta\le E_0(H(0))+CTN+C(t')^2N/L$.
 
-\emph{The reduction to the doublets.} In Section~\ref{sec:effective} the state enters only through its energy, through the bound for $\langle Q_x\rangle$, and through the conservation of the number of electrons. The rotation $V$ is the one for $\theta=0$. So we can put $\langle\,\cdot\,\rangle_\theta$ in place of $\langle\,\cdot\,\rangle$ there. Lemma~\ref{lem:transfer} holds as it stands, and in \eqref{eq:nearmin} there is one more error,
+\emph{The reduction to the doublets.} In Appendix~\ref{sec:effective} the state enters only through its energy, through the bound for $\langle Q_x\rangle$, and through the conservation of the number of electrons. The rotation $V$ is the one for $\theta=0$. So we can put $\langle\,\cdot\,\rangle_\theta$ in place of $\langle\,\cdot\,\rangle$ there. Lemma~\ref{lem:transfer} holds as it stands, and in \eqref{eq:nearmin} there is one more error,
 \[
  \frac1N\varrho(H_{\rm eff})\le\frac1NE_0(H_{\rm eff})+C\Bigl(t'+\vartheta+\frac1L\Bigr).
 \]
@@ -1548,166 +1848,37 @@ Since $F(0)\le E_0(H(0))$ and $S\le CN$, we get $\langle H(0)\rangle_\theta\le E
 \emph{The compactness argument.} Suppose that \eqref{eq:fluxbase} fails for some $\delta$. Then there is a sequence of parameters with $t'\to0$, $\vartheta\to0$, $L\to\infty$ and any $\theta_n\in[-\pi,\pi]$ for which it fails. The proof of Proposition~\ref{prop:onescale} takes the average of $\varrho$ over the translations and the symmetries of the torus, so it does not need that $\langle\,\cdot\,\rangle_\theta$ has these symmetries. The additional error $C/L$ goes to zero. So the proof gives the same contradiction.
 \end{proof}
 
-\section{Single electrons do not wind}\label{sec:loops}
+\section{Technical estimates for the flux barriers}\label{app:barrier}
 
-In this section we show that the free energy has the period $\pi$ in the flux, up to an error that is exponentially small in $L$. The reason is simple: a cell with an odd number of electrons costs energy, so a single electron cannot travel around the torus. \emph{No order is needed}, and no reflection positivity. The result says that the part of the flux dependence that distinguishes the charge $e$ from the charge $2e$ is exponentially small. It does not say that the pairs condense.
+In this appendix we supply the proof of the large-flux lower bound \eqref{eq:barrier} in Proposition~\ref{prop:barrier}, using the notation and assumptions of Section~\ref{sec:barrier} together with Lemma~\ref{lem:lines}.
 
-\subsection{Setting and result}
-Let $d\ge1$, $L\ge3$ and $\Lambda=(\Z/L\Z)^d$, $N=L^d$. The Fock space of each cell $x\in\Lambda$ has the finite dimension $D\ge2$. Let
-\begin{equation}\label{eq:Hloops}
- H(\theta)=H_0+t'\sum_bK_b(\theta),\qquad H_0=\sum_{x\in\Lambda}h_x,\qquad t'>0,
-\end{equation}
-where $h_x$ is a self-adjoint operator of the cell $x$ that conserves the number of electrons in the cell, and $b$ runs over the bonds between neighboring cells. For $b=\{x,y\}$ the operator $K_b=T_b+T_b^\dagger$ moves one electron: $T_b$ is a sum of products of a creation operator of $x$ and an annihilation operator of $y$. For a flux $\theta\in\R$ we put $K_b(\theta)=e^{\mathrm i \theta/L}T_b+e^{-\mathrm i \theta/L}T_b^\dagger$ if $y=x+e_1$, and $K_b(\theta)=K_b$ for the other directions. Let $\kappa=\max_{b,\theta}\norm{K_b(\theta)}$, and let
-\[
- F(\theta)=-\tfrac1\beta\log\Tr e^{-\beta H(\theta)}\ \ (0<\beta<\infty),\qquad F(\theta)=\inf{\rm spec}\,H(\theta)\ \ (\beta=\infty).
-\]
-Let $P_x^{\rm odd}$ be the projection onto the states of the cell $x$ with an odd number of electrons. We assume that these states cost energy: there is $g>0$ with
-\begin{equation}\label{eq:gapodd}
- P_x^{\rm odd}h_xP_x^{\rm odd}\ \ge\ \big(\inf{\rm spec}\,h_x+g\big)P_x^{\rm odd}\qquad\text{for all }x\in\Lambda .
-\end{equation}
-
-\begin{theorem}[Period $\pi$]\label{thm:loops}
-Let $r=8d\kappa t'/g\le\frac12$. Then for all $\theta\in\R$ and all $\beta\in[\frac2g\log D,\infty]$
-\begin{equation}\label{eq:rloops}
- \abs{F(\theta+\pi)-F(\theta)}\ \le\ \frac gd\,L^{d-1}\,r^{L}.
-\end{equation}
-\end{theorem}
-
-A single electron that goes once around the torus in the direction $-e_1$ gets the phase $e^{\mathrm i \theta}$, so $\theta=2\pi$ is the flux $hc/e$, and $\theta=\pi$ is the flux $hc/2e$. The period $2\pi$ is exact, by a gauge transformation \cite{ByersYang}.
-
-\begin{remark}\label{rem:loopsmodel}
-For the Hubbard models of Section~\ref{sec:modeldef} with $|\nu-\nu_0|\le C_\nu t'^2$ the assumption \eqref{eq:gapodd} holds with $g=\frac12g_0$ for small $t'$, by Lemma~\ref{lem:cell}, because the two lowest states of a cell have an even number of electrons. The signs $s_b$ and the boundary conditions play no role.
-\end{remark}
-
-\subsection{Proof}
-We subtract constants and assume $\inf{\rm spec}\,h_x=0$ for all $x$. By the gauge transformation $\exp(i\frac\theta L\sum_xx_1n_x)$, $0\le x_1<L$, with $n_x$ the number of electrons in $x$, the flux moves to the bonds with $x_1=L-1$, $y_1=0$. We call them the bonds of the \emph{plane}. They get the phase $e^{\pm i\theta}$, and all others have the phase $1$. We use the same letters for the operators after the transformation. So $K_b(\theta+\pi)=-K_b(\theta)$ for the bonds of the plane.
-
-\paragraph{Step 1: loops.} Let $0<\beta<\infty$. We expand in all hops,
-\begin{equation}\label{eq:loopsF}
- \begin{aligned}
- Z(\theta)&=\Tr e^{-\beta H(\theta)}\\
- &=\sum_{n\ge0}(-t')^n\int_{\beta>t_1>\dots>t_n>0}\sum_{b_1,\dots,b_n}\Tr\,e^{-(\beta-t_1)H_0}K_{b_1}e^{-(t_1-t_2)H_0}K_{b_2}\cdots K_{b_n}e^{-t_nH_0}\,dt_1\cdots dt_n,
- \end{aligned}
-\end{equation}
-and we insert the decomposition of the unity into the projections on given parities of all cells at the time $0$. $H_0$ conserves these parities, and $K_b$ changes the parity of exactly the two cells of $b$. So for each term the parity of each cell is known at each time, and the term vanishes unless the parities at $0$ and at $\beta$ are the same. We call the parities at the time $0$ together with the list $(t_i,b_i)$ a \emph{history}. Time is a circle of length $\beta$.
-
-An \emph{odd segment} is a cell together with a maximal interval of time on which it is odd. It has two ends, or it is a full circle. At a hop on $b=\{x,y\}$ the cell $x$ changes its parity, so exactly one odd segment of $x$ ends there (it lies before or after the hop), and the same holds for $y$. Up to a set of measure zero no two hops happen at the same time. So each hop joins two ends of odd segments, and each end belongs to one hop. \emph{The odd segments and the hops form disjoint closed loops.}
-
-\paragraph{Step 2: signs.} If $\theta$ is replaced by $\theta+\pi$, the term of a history gets the factor $(-1)^m$, where $m$ is the number of its hops on bonds of the plane. Each hop belongs to one loop. We call a loop \emph{winding} if it contains an odd number of hops on bonds of the plane, that is, if it goes around the torus an odd number of times in the direction $e_1$. So $(-1)^m=\prod_\gamma s(\gamma)$ over the loops of the history, with $s(\gamma)=-1$ for winding loops and $s(\gamma)=1$ for the others. We write $\prod_\gamma s(\gamma)=\sum_S(-2)^{|S|}$, the sum over all sets $S$ of winding loops of the history. So
-\begin{equation}\label{eq:subsets}
- Z(\theta+\pi)-Z(\theta)=\sum_{S\ne\emptyset}(-2)^{|S|}\,Z(\theta;S),
-\end{equation}
-where $S$ runs over the finite sets of disjoint winding loops (the sum includes the integral over the times of their hops), and $Z(\theta;S)$ is the sum of the terms of \eqref{eq:loopsF} for $\theta$ over all histories that contain the loops of $S$.
-
-\paragraph{Step 3: the rest is free.} Fix $S$. Let $t_1>\dots>t_n$ be the times of all hops of the loops in $S$ and $b_1,\dots,b_n$ their bonds. These times cut the circle into intervals $I_1,\dots,I_n$ of lengths $\tau_1,\dots,\tau_n$, $\sum_j\tau_j=\beta$. Let $O_j$ be the set of the cells that carry an odd segment of $S$ during $I_j$. A history contains $S$ if and only if it has the hops of $S$, the cells of $O_j$ are odd during $I_j$ and are not touched by any other hop in this time, and at each $t_j$ the two cells of $b_j$ change their parity in the way that is given by $S$. There is no other restriction for the other hops. So we can sum over them:
-\begin{equation}\label{eq:rest}
- Z(\theta;S)=(-t')^n\,\Tr\prod_{j=1}^n\big(A_j\,P_j\,e^{-\tau_jH_j}\big),\qquad H_j=H_0+t'\sum_{b:\ b\cap O_j=\emptyset}K_b(\theta),
-\end{equation}
-in the order of the times. Here $P_j=\prod_{x\in O_j}P^{\rm odd}_x$ commutes with $H_j$, and $A_j$ is the operator $K_{b}(\theta)$ of the hop at the end of $I_j$, multiplied from both sides by projections on the parities of its two cells. So $\norm{A_j}\le\kappa$. All operators in \eqref{eq:rest} are even, so there are no further signs. By H\"older's inequality for traces
-\[
- \abs{Z(\theta;S)}\le(\kappa t')^n\prod_{j=1}^n\big(\Tr P_je^{-\beta H_j}\big)^{\tau_j/\beta}.
-\]
-
-\paragraph{Step 4: odd cells cost energy.} In $H_j$ the cells of $O_j$ are decoupled from each other and from the rest. So the Gibbs state $\rho_j$ of $H_j$ is a product, and in $\rho_j$ the parities of the cells of $O_j$ are conserved. The hops $K_b(\theta)$ with $b\cap O_j\ne\emptyset$ change one of these parities, so their mean value in $\rho_j$ is zero. By the inequality of Peierls and Bogoliubov
-\begin{equation}\label{eq:PB}
- Z(\theta)\ \ge\ \Tr e^{-\beta H_j}\,\exp\Big(-\beta t'\sum_{b\cap O_j\ne\emptyset}\Tr\rho_jK_b(\theta)\Big)=\Tr e^{-\beta H_j}.
-\end{equation}
-In the quotient of $\Tr P_je^{-\beta H_j}$ and $\Tr e^{-\beta H_j}$ only the traces over the cells of $O_j$ are left. For one cell $\Tr e^{-\beta h_x}\ge1$ and $\Tr P_x^{\rm odd}e^{-\beta h_x}\le De^{-\beta g}$ by \eqref{eq:gapodd}. Together
-\[
- \Tr P_je^{-\beta H_j}\le Z(\theta)\,\big(De^{-\beta g}\big)^{|O_j|}\le Z(\theta)\,e^{-\beta g|O_j|/2}\qquad\text{for }\beta\ge\tfrac2g\log D .
-\]
-Let $n(\gamma)$ be the number of hops of a loop and $l(\gamma)$ the total length of its odd segments. Since $\sum_j\tau_j|O_j|=\sum_{\gamma\in S}l(\gamma)$,
-\begin{equation}\label{eq:weight}
- \abs{Z(\theta;S)}\le Z(\theta)\prod_{\gamma\in S}w(\gamma),\qquad w(\gamma)=(\kappa t')^{n(\gamma)}e^{-g\,l(\gamma)/2}.
-\end{equation}
-
-\paragraph{Step 5: the sum over the loops.} The bound \eqref{eq:weight} is a product, so \eqref{eq:subsets} gives
-\[
- Z(\theta+\pi)\le e^\epsilon Z(\theta),\qquad\epsilon=2\int_{\rm winding}w(\gamma)\,d\gamma .
-\]
-A winding loop has a hop on a bond of the plane. There are $L^{d-1}$ such bonds, and the time of the hop lies in an interval of length $\beta$. From this hop we follow the loop, starting at the cell with $x_1=0$. The next odd segment lies before or after the hop in time (two choices), it has a length $\tau>0$, and at its end there is a hop to one of $2d$ neighbors. This gives at most the factor
-\[
- 2\cdot2d\,\kappa t'\int_0^\infty e^{-g\tau/2}d\tau=\frac{8d\kappa t'}g=r
-\]
-for each hop after the first one. The last segment leads back to the first hop, so its length is fixed by the others, and there are two choices for its direction. A winding loop goes around the torus, and a hop changes only one coordinate, by one. So it has at least $L$ hops, and
-\[
- \epsilon\le2\cdot\beta L^{d-1}\kappa t'\cdot2\sum_{n\ge L}r^{n-1}\le8\,\beta L^{d-1}\kappa t'\,r^{L-1}=\frac gd\,\beta L^{d-1}r^L .
-\]
-
-\paragraph{Step 6: both directions.} The bound of Step 5 holds for every flux. We use it for $\theta+\pi$ in place of $\theta$. Since $Z(\theta+2\pi)=Z(\theta)$, it says $Z(\theta)\le e^\epsilon Z(\theta+\pi)$. So for all finite $\beta\ge\frac2g\log D$
-\[
- \abs{F(\theta+\pi)-F(\theta)}=\frac1\beta\,\Bigl|\log\frac{Z(\theta+\pi)}{Z(\theta)}\Bigr|\le\frac\epsilon\beta\le\frac gd\,L^{d-1}r^L .
-\]
-\emph{The right side does not depend on $\beta$.} On a given torus $F(\theta)$ converges for $\beta\to\infty$ to the lowest eigenvalue of $H(\theta)$. This proves \eqref{eq:rloops}, also for $\beta=\infty$.\hfill$\square$
-
-\begin{remark}
-The theorem holds in every dimension, and for each chemical potential in $h_x$ for which odd cells cost energy. It does not use translation invariance. It also holds for a normal state of pairs. If in such a state $F(\theta)-F(0)$ goes to zero for all $\theta$ as $L\to\infty$, then the theorem says very little. It becomes a statement about a superconductor together with the lower bound of Theorem~\ref{thm:flux}(b).
-\end{remark}
-
-
-\section{The barrier between two minima}\label{sec:barrier}
-
-In this section $d=3$, $h=0$ and $|\theta|\le\frac\pi2$. The numbers $m$ and $t_2$ are those of Section~\ref{sec:odlro}, and $\nu$ satisfies \eqref{eq:nuinterval}. The flux $\theta$ goes through the torus with the potential $A_x=A:=\theta/L$ for all $x$, and $H_\theta=H(A,0)$. We write $\langle\,\cdot\,\rangle$ for the state of $H_\theta$ at the temperature $T=\vartheta t'^2$, $0\le\vartheta\le1$. For a Hermitian matrix $K$ let
-$\mathfrak F(K)=-T\log\Tr e^{-K/T}$ if $T>0$, and let $\mathfrak F(K)$ be the lowest eigenvalue of $K$ if $T=0$. We put $\delta F=\mathfrak F(H_\theta)-\mathfrak F(H_{\theta=0})$.
-By Theorem~\ref{thm:domination} $\delta F\ge0$. Constants $C,c>0$ do not depend on $\theta,\vartheta,t',\nu,L$.
-
-\begin{proposition}\label{prop:barrier}
-There are $c,\vartheta_0,t'_*>0$ and $C_*,L_*<\infty$ such that for $0<t'\le t'_*$, $0\le T=\vartheta t'^2\le\vartheta_0t'^2$, all $\nu$ in \eqref{eq:nuinterval}, all even $L\ge L_*$ and $|\theta|\le\frac\pi2$
-\begin{align}
- \delta F&\ \ge\ c\,t'^2\,\theta^2L&&\text{if }\ \theta^2\ge C_*\Bigl(\frac\vartheta L+\frac1{L^4}\Bigr),\label{eq:barrier}\\
- \delta F&\ \ge\ c\,t'^2\,\theta^2L\,\frac{\vartheta}{\vartheta+L^{-3}}&&\text{for all other }\theta.\label{eq:barriersmall}
-\end{align}
-\end{proposition}
-
-So for $T\ge t'^2/L^3$ the bound $\delta F\ge c\,t'^2\theta^2L$ holds for all $|\theta|\le\frac\pi2$, and at $T=0$ we have $\delta F\ge c\,t'^2\theta^2L-Ct'^2L^{-3}$.
-
-\emph{The idea.} At small momenta the pair field has a fixed weight. A pair has two charges, so a pair field $e^{\mathrm ik_1x_1}$ is twisted by the angle $k_1-2A$ from cell to cell. We show that a weight at such a momentum costs a free energy of the order $t'^2(k_1-2A)^2L^3$. If $\delta F$ is small compared with $t'^2L$, only
-the momentum $k=0$ is left, and then $\delta F$ is at least of the order $t'^2A^2L^3$. The tool is Theorem~\ref{thm:domination} with sources on a few lines parallel to $e_1$.
-
-The notation is that of Section~\ref{sec:infrared}. The operators $Q_x,P_x,X_x$ and the number $a\ne0$ do not depend on $\theta$, while $\hat p_x$ and $Y_x=Q_x\mathring p_xQ_x+(\hat p_x-\mathring p_x)$ are formed with $H_\theta$. An upper index $-$ denotes the part of an operator that lowers
+The notation is that of Appendix~\ref{sec:infrared}. The operators $Q_x,P_x,X_x$ and the number $a\ne0$ do not depend on $\theta$, while $\hat p_x$ and $Y_x=Q_x\mathring p_xQ_x+(\hat p_x-\mathring p_x)$ are formed with $H_\theta$. An upper index $-$ denotes the part of an operator that lowers
 the number of electrons by two, and $+$ the part that raises it by two. So $P_x=P_x^-+P_x^+$ with $P_x^+=(P_x^-)^\dagger$, and $\hat p^\gamma_x=e^{\mathrm i\gamma}\hat p_x^-+e^{-\mathrm i\gamma}\hat p_x^+$. Let $\Lambda^\perp=(\Z/L\Z)^2$ and $x=(x_1,x_\perp)$. A \emph{line} is a set $\Z/L\Z\times\{z\}$ with $z\in\Lambda^\perp$.
 
-\emph{Temperature zero.} The length $s\in[\frac12s_1,s_1]$ of the windows is chosen as in Section~\ref{sec:infrared}, with $\beta=N_{\rm w}s$. For $T=0$ we fix one such $s$ and let $N_{\rm w}\to\infty$ on the given torus. Then $\mathfrak F$ and the mean values of the finitely many operators
+\emph{Temperature zero.} The length $s\in[\frac12s_1,s_1]$ of the windows is chosen as in Appendix~\ref{sec:infrared}, with $\beta=N_{\rm w}s$. For $T=0$ we fix one such $s$ and let $N_{\rm w}\to\infty$ on the given torus. Then $\mathfrak F$ and the mean values of the finitely many operators
 $T_k,X_x,Y_x$ converge, the latter to the mean over the ground states. So it is enough to prove Lemmas~\ref{lem:perp} and~\ref{lem:field} for $T>0$, with constants that do not depend on $T$.
 
-\subsection{Momenta that are not parallel to $e_1$}
+
+\subsection{Momenta that are not parallel to \texorpdfstring{$e_1$}{e1}}
 
 \begin{lemma}\label{lem:perp}
 For all $k=(k_1,k_\perp)\in\Lambda^*$ with $k_\perp\ne0$
 \[
  \langle T_k^\dagger T_k\rangle\le C\Bigl[\frac1{|k_\perp|}+\frac\vartheta{|k_\perp|^2}+\sigma_k^2+t'\Bigr],\qquad\text{and}\qquad \frac1N\sum_{k\in\Lambda^*}\sigma_k^2\le Ct'^2 ,
 \]
-where $\sigma_k^2=\langle X_kX_k^\dagger\rangle+\langle X_k'^\dagger X_k'\rangle+\langle Y_k^\dagger Y_k\rangle$ as in Section~\ref{sec:infrared}.
+where $\sigma_k^2=\langle X_kX_k^\dagger\rangle+\langle X_k'^\dagger X_k'\rangle+\langle Y_k^\dagger Y_k\rangle$ as in Appendix~\ref{sec:infrared}.
 \end{lemma}
 \begin{proof}
 Consider sources on bonds in the directions $e_2$ and $e_3$ only, with $\gamma=0$. A reflection at planes perpendicular to $e_2$ or $e_3$ does not change the phases $A$ on the bonds in the direction $e_1$, see \eqref{eq:mirrorA}, and every bond with a source is cut by such planes. So Step~4 in the proof of
 Theorem~\ref{thm:domination}, with these reflections only, gives $|Z[A,\varphi]|\le Z[A,0]$. The bonds with sources have no phase, so $S_{bw}=p_{x,w}-p_{y,w}$. The terms of first order vanish, because $H_\theta$ conserves the number of electrons, and the real part of the terms of second order satisfies \eqref{eq:second}. The proof of
 Corollary~\ref{cor:operator} uses only that the operators $\hat p_x$ are Hermitian and quasi-local, and Lemma~\ref{lem:quasi} holds for $H_\theta$ with the same proof. With numbers $g_b$ on the bonds in the directions $e_2,e_3$ we obtain $\mathfrak q(\hat p_k)\le C/(t'^2\mathcal E_\perp(k))$, where $\mathcal E_\perp(k)=|1-e^{\mathrm ik_2}|^2+|1-e^{\mathrm ik_3}|^2$.
 
-Section~\ref{sec:infrared} now applies without change, with $\mathcal E_\perp$ in place of $\mathcal E$, and \eqref{eq:onek} is the claim. We only have to see that $\langle Q_x\rangle$ does not depend on $x$. The unitary $W$ of Lemma~\ref{lem:ph} maps $H(A,0)$ to $H(-A,0)$ and $Q_x$ to $Q_{x+e}$, the complex conjugation maps $H(-A,0)$ to $H(A,0)$, and
+Appendix~\ref{sec:infrared} now applies without change, with $\mathcal E_\perp$ in place of $\mathcal E$, and \eqref{eq:onek} is the claim. We only have to see that $\langle Q_x\rangle$ does not depend on $x$. The unitary $W$ of Lemma~\ref{lem:ph} maps $H(A,0)$ to $H(-A,0)$ and $Q_x$ to $Q_{x+e}$, the complex conjugation maps $H(-A,0)$ to $H(A,0)$, and
 $\langle Q_x\rangle$ is real.
 \end{proof}
 
-\subsection{Sources on a few lines}
 
-Let $R$ be a set of $n$ lines, and let $y$ be a real function on $\Z/L\Z$. We take the sources
-\begin{equation}\label{eq:linesource}
- \varphi_{bw}=\arctan y(x_1)\quad\text{for }b=(x,x+e_1)\text{ on a line of }R\text{ and all windows }w,
-\end{equation}
-and $\varphi_{bw}=0$ for all other bonds.
-
-\begin{lemma}\label{lem:lines}
-$|Z[A,\varphi]|\le Z[A,0]\,\exp\bigl(\frac n{L^2}\,\beta\,\delta F\bigr)$ for $0<\beta<\infty$.
-\end{lemma}
-\begin{proof}
-For $D\subset\Lambda^\perp$ let $Z(D)$ be $|Z[A,\varphi]|$ with the sources \eqref{eq:linesource} on the lines of $D$, and
-\[
- G(D)=Z(D)\,Z[A,0]^{-1+|D|/L^2}\,Z[0,0]^{-|D|/L^2}.
-\]
-Reflections at planes perpendicular to $e_2$ or $e_3$ cut no line, and they change neither $A$ nor $y$. So \eqref{eq:CS} gives $G(D)\le G(D^{\rm L})^{1/2}G(D^{\rm R})^{1/2}$, where $D^{\rm L}$ and $D^{\rm R}$ are the symmetric sets that agree with $D$ on one of the halves. As in the proof of Proposition~\ref{prop:chess},
-a maximizer of $G$ with the largest number of pairs of neighbors that both belong to $D$ or both do not belong to $D$ is $\emptyset$ or $\Lambda^\perp$. We have $G(\emptyset)=1$, and $G(\Lambda^\perp)=Z(\Lambda^\perp)/Z[0,0]\le1$ by Theorem~\ref{thm:domination}. So $G(D)\le1$ for all $D$, and $Z[0,0]/Z[A,0]=e^{\beta\,\delta F}$.
-\end{proof}
-
+\subsection{From window sources to a pair field}
 The next lemma turns the sources in the windows into a pair field in the Hamiltonian. Let $\lambda=B^{-1}=t'/(2s\|f\|_1)$. For a function $y$ and a phase $\gamma$ we put
 \begin{equation}\label{eq:u}
  u(r)=e^{\mathrm i\gamma}\bigl(e^{-\mathrm iA}y(r)-e^{\mathrm iA}y(r-1)\bigr),\qquad r\in\Z/L\Z.
@@ -1755,6 +1926,7 @@ tends to $\Tr\exp(N_{\rm w}(\log\Gamma-sH_\theta))$. With \eqref{eq:logG}, the m
 \]
 Together with Lemma~\ref{lem:lines} this is the claim for $T>0$, after taking the logarithm and dividing by $\beta$. For $T=0$ let $N_{\rm w}\to\infty$ with $s$ fixed.
 \end{proof}
+
 
 \subsection{What the field gains}
 
@@ -1890,7 +2062,7 @@ because $\mathcal M_\ell^2$ is larger than $q^{-2}$ and $\vartheta\ell q^{-2}$ t
  \sum_{\ell}\mathcal M_\ell^2\le C\Bigl(\kappa^{1/2}+\vartheta^2\log\frac e\vartheta+\frac{\log L}{L^2}+t'^2\Bigr).
 \]
 
-\paragraph{The other momenta with $0<|k|\le\delta$.} If $k_\perp=0$, then $|k_1|\ge\frac{2\pi}L$ and $k$ belongs to some $\mathcal K_\ell$. So the $k$ with $0<|k|\le\delta$ that are in no $\mathcal K_\ell$ have $k_\perp\ne0$, and we use Lemma~\ref{lem:perp}. The first, third and fourth term there contribute at most $C\delta^2+Ct'$ to the mean \eqref{eq:wflux}. For the second term
+\paragraph{The other momenta with $0<|k|\le\delta$.} If $k_\perp=0$, then $|k_1|\ge\frac{2\pi}L$ and $k$ belongs to some $\mathcal K_\ell$. So the $k$ with $0<|k|\le\delta$ that are in no $\mathcal K_\ell$ have $k_\perp\ne0$, and we use Lemma~\ref{lem:perp}. The first, third and fourth term there contribute at most $C\delta^2+Ct'$ to the mean \eqref{eq:wflux}. The second term is zero for $\vartheta=0$. For $\vartheta>0$
 consider first the $k$ with $\frac\pi{2\ell}\le|k_1|\le\frac\pi\ell$ and $\max(|k_2|,|k_3|)>1/q_\ell$. There are at most $CL/\ell$ values of $k_1$, and the sum of $|k_\perp|^{-2}$ over these $k_\perp$ is at most $CL^2\log(eq_\ell)\le CL^2(\log(e\ell)+\log(e/\vartheta))$. The $k$ with $k_1=0$ contribute $C\vartheta L^{-1}\log L$. Together the second term contributes at most
 \[
  C\sum_{\ell}\frac\vartheta\ell\Bigl(\log(e\ell)+\log\frac e\vartheta\Bigr)+C\vartheta\frac{\log L}L\le C\vartheta\log\frac e\vartheta+C\vartheta\frac{\log L}L .
@@ -1916,84 +2088,22 @@ We proceed as before. For $\mathcal D'\ge\mathcal D$, small constants $\epsilon$
 Then the left side of \eqref{eq:zeroraw} is at least $\frac12c_6\epsilon\epsilon't'^2\mathcal D'$, and $n\le2C_7\mathcal D'L/\theta^2$. So $\delta F\ge c\,t'^2\mathcal D'L^2/n\ge c\,t'^2\theta^2L$. The conditions hold: $n=1$ if $\mathcal D'=\theta^2/C_7L$, and if $\mathcal D'=\mathcal D$ then $n\le2C_7(\vartheta+L^{-3})L/\theta^2\le L^2$ by the assumption on $\theta$ in \eqref{eq:barrier}, with $C_*=2C_7$. As before,
 $\lambda n\phi\sum_r|u(r)|\le C\epsilon t'^2\mathcal D'$ and $\lambda^2n\phi^2L\le C\epsilon^2t'^4\mathcal D'$ are small. This proves \eqref{eq:barrier}.\hfill$\square$
 
-\subsection{Small fluxes at positive temperature}
-
-For $T=0$ \eqref{eq:barriersmall} says only $\delta F\ge0$. Let $T>0$ and $z(\theta)=Z[\theta/L,0]/Z[0,0]=e^{-\beta\,\delta F}$, $\theta\in\R$. We use Cao's positive law \cite{Cao} for a flux on one plane, as in Section~\ref{sec:nofield}, and an elementary inequality for the cosine. A gauge transformation puts the whole flux on the bonds that are cut by \emph{one} of two antipodal planes perpendicular to $e_1$. These bonds get the phase $\theta$, and all others the phase zero. Then
-\eqref{eq:RP} with $\overline{a_{\rm R}}=a_{\rm L}$ says
-\[
- z(\theta)=\int d\omega\,p(\omega)\,e^{\mathrm i\theta n(\omega)},\qquad p(\omega)=\frac{t'^{|\omega|}|a_{\rm L}(\omega)|^2}{Z[0,0]}\ge0,\qquad\int d\omega\,p(\omega)=1,
-\]
-where the integer $\pm n(\omega)$ is the sum of the $n_b(\omega)$ over the bonds of this plane. Since $z$ is real, $1-z(\theta)$ is the mean value of $1-\cos(\theta n)$. From $1-\cos2v=2(1-\cos v)(1+\cos v)\le4(1-\cos v)$ we get
-\begin{equation}\label{eq:doubling}
- 1-z(2\theta)\le4\,(1-z(\theta))\qquad\text{for all }\theta .
-\end{equation}
-Let $\theta_1^2=C_*(\vartheta L^{-1}+L^{-4})$. For large $L$ we have $2\theta_1\le\frac\pi2$. If $\theta_1\le\theta'\le2\theta_1$, then \eqref{eq:barrier} gives $\beta\,\delta F(\theta')\ge c\,\theta_1^2L/\vartheta\ge cC_*$, hence $1-z(\theta')\ge c_8>0$. For $0<|\theta|<\theta_1$ choose $j\ge1$ with $\theta_1\le2^j|\theta|<2\theta_1$. By \eqref{eq:doubling}, applied $j$ times,
-$1-z(\theta)\ge4^{-j}c_8\ge c_8\theta^2/(4\theta_1^2)$. Since $-\log z\ge1-z$,
-\[
- \delta F\ \ge\ T\,\frac{c_8\theta^2}{4\theta_1^2}=\frac{c_8}{4C_*}\,t'^2\theta^2L\,\frac{\vartheta}{\vartheta+L^{-3}} .
-\]
-This is \eqref{eq:barriersmall}, and Proposition~\ref{prop:barrier} is proved.\hfill$\square$
-
-\appendix
-\section{The four-site ring}\label{app:ring}
-\emph{Characteristic polynomials.} Let $h$ be the operator \eqref{eq:ring}. In the sector with $n_\uparrow$ and $n_\downarrow$ electrons $\det(E-h)$ is the product of the following factors, up to signs. The exponents are the multiplicities. By the symmetry between the two spin directions and by $E_{8-n}=E_n+(4-n)U$ these are all sectors that we need. The products were computed with integer coefficients in $E$ and $U$.
-\begin{itemize}[leftmargin=1.4em]
-\item $(1,0)$ and $(3,0)$: $(E-2)(E+2)E^2$.
-\item $(1,1)$: $(E-2)^2(E+2)^2E^4(E-U)\,(E^3-UE^2-16E+8U)\,(E^2-UE-4)^2$.
-\item $(2,1)$: $(E-2)(E+2)E^2(E-U)^2(E-U+2)(E-U-2)\,(E^2-UE+U-4)^2(E^2-UE-U-4)^2$ $\times\,(E^4-2UE^3+U^2E^2-16E^2+16UE-3U^2)^2$.
-\item $(2,2)$: $E(E-2U)(E-U)^6(E-U+2)^4(E-U-2)^4(E^2-UE-4)^2(E^2-3UE+2U^2-4)^2$ $\times\,(E^3-3UE^2+2U^2E-16E+24U)\,(E^3-3UE^2+2U^2E-16E+8U)$ $\times\,(E^3-2UE^2+U^2E-16E+8U)\,(E^3-4UE^2+5U^2E-16E-2U^3+24U)$.
-\item $(3,1)$: $E(E-U)^4(E-U+2)^2(E-U-2)^2(E^2-UE-4)^2(E^3-2UE^2+U^2E-16E+8U)$.
-\end{itemize}
-For $U=2$ the lowest roots are $-3.62721\ldots$ and then $-2$ in $(1,1)$, $-3.20925\ldots$ (twice) and then $-2$ in $(2,1)$, $-2\sqrt2$ and then $-2.68584\ldots$ in $(2,2)$, and $-2.68584\ldots$ in $(3,1)$. Since $-3.20925\ldots$ is not an eigenvalue in $(3,0)$, the lowest level with three electrons has the spin $\frac12$ and the multiplicity $4$. Since $-2\sqrt2$ is not an eigenvalue in $(3,1)$, $\phi_4$ is a singlet, and so is $\phi_2$.
-
-\emph{Matrix elements.} For $U=2$ let $\tilde\phi$ be a vector with rational components in the occupation basis and $\tilde E$ a rational number. If the other eigenvalues in the sector differ from $\tilde E$ by at least $g$, then the distance of $\tilde\phi/\norm{\tilde\phi}$ to the eigenspace is at most $\norm{(h-\tilde E)\tilde\phi}/(g\norm{\tilde\phi})$. With numerical eigenvectors, rounded to multiples of $2^{-50}$, and rational arithmetic, all these distances are smaller than $10^{-13}$. For the projection $\Pi_3$ we use two such vectors in each of the sectors $(2,1)$ and $(1,2)$, which are orthonormal up to errors below $10^{-12}$. One finds for the numbers in Lemmas~\ref{lem:ring} and~\ref{lem:repel}
-\[
- 0.34072762139<|a_0|<0.34072762141,\qquad 1.86586313726<Z<1.86586313729 .
-\]
-A second calculation without eigenvectors confirms these intervals: if $p$ is the square-free part of the characteristic polynomial in a sector, $E$ its lowest root and $r(X)=p(X)/(X-E)$, then $r(h)/r(E)$ is exactly the projection onto the lowest eigenspace, also if $E$ is degenerate. Here $a_0^2$ and $Z$ are traces of products of these projections and of electron operators, and they were evaluated with interval arithmetic. For orientation, the couplings in \eqref{eq:couplings} are $u=50.24$, $D_{24}=-50.31$, $D_{44}=-1.59$, $D_{22}=-0.04$, and the coupling $K_z$ of two mirror rings, defined as in \eqref{eq:uK}, is $122.67$. These last numbers are not used in the proof.
-
-\section{The integrals \texorpdfstring{$I_2$ and $I_3$}{I2 and I3}}\label{app:integrals}
-\begin{lemma}\label{lem:integrals}
-The integrals \eqref{eq:Id} satisfy $I_3\le I_2<0.66$.
-\end{lemma}
-\begin{proof}
-Let $F(\gamma)=\gamma_+\big(\frac{1+\gamma}{1-\gamma}\big)^{1/2}$ for $-1\le\gamma<1$. For $\gamma>0$ let $c_n=4^{-n}\binom{2n}n$. Then
-\begin{equation}\label{eq:Fseries}
- F(\gamma)=\frac{\gamma+\gamma^2}{(1-\gamma^2)^{1/2}}=\sum_{n\ge0}c_n\big(\gamma^{2n+1}+\gamma^{2n+2}\big).
-\end{equation}
-All coefficients are positive and $F=0$ for $\gamma\le0$, so $F$ is convex.
-
-\emph{$I_3\le I_2$.} We have $\frac13\sum_{j=1}^3\cos k_j=\frac13\sum_{i<j}\frac12(\cos k_i+\cos k_j)$. By convexity $F$ of the left side is at most the mean of the three numbers $F(\frac12(\cos k_i+\cos k_j))$. Integrate over the torus.
-
-\emph{The series for $I_2$.} We have $\frac12(\cos k_1+\cos k_2)=\cos v_1\cos v_2$ with $v_{1,2}=\frac12(k_1\pm k_2)$, and the mean over $k$ is the mean over $v\in[0,2\pi]^2$. The product is positive on one half of this square. With $w_j=\frac2\pi\int_0^{\pi/2}\cos^jv\,dv$, that is, $w_{2n}=c_n$ and $w_{2n+1}=\frac2{\pi(2n+1)c_n}$, \eqref{eq:Fseries} gives
-\[
- I_2=\frac12\sum_{n\ge0}c_n\big(w_{2n+1}^2+w_{2n+2}^2\big)=\frac12\sum_{n\ge0}\Big(\frac4{\pi^2(2n+1)^2c_n}+c_nc_{n+1}^2\Big).
-\]
-\emph{The first four terms.} With $c_0,\dots,c_4=1,\frac12,\frac38,\frac5{16},\frac{35}{128}$,
-\begin{align*}
- \sum_{n=0}^3\frac1{(2n+1)^2c_n}&=1+\frac29+\frac8{75}+\frac{16}{245}<1.3942,\\
- \sum_{n=0}^3c_nc_{n+1}^2&=\frac14+\frac9{128}+\frac{75}{2048}+\frac{6125}{262144}<0.3803 .
-\end{align*}
-So they contribute less than $\frac12(0.4053\cdot1.3942+0.3803)<0.4727$.
-
-\emph{The other terms.} By Wallis' inequalities $(\pi(n+\frac12))^{-1/2}<c_n<(\pi(n+\frac14))^{-1/2}$. So the first part of the $n$-th term is at most $\pi^{-3/2}(n+\frac12)^{-3/2}$. The second part is at most $\pi^{-3/2}(n+\frac14)^{-1/2}(n+\frac54)^{-1}\le\pi^{-3/2}(n+\frac12)^{-3/2}$, because $(n+\frac14)(n+\frac54)^2\ge(n+\frac12)^3$. The function $r^{-3/2}$ is convex, so $\sum_{n\ge4}(n+\frac12)^{-3/2}\le\int_4^\infty r^{-3/2}dr=1$. The terms with $n\ge4$ contribute at most $\pi^{-3/2}<0.1796$. Together $I_2<0.6523$.
-\end{proof}
-(The values are $I_2\approx0.6468$ and $I_3\approx0.3499$.)
-
 \section*{Acknowledgments}
 This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
 \begin{thebibliography}{99}
 \bibitem{Araki90} H. Araki, On an inequality of Lieb and Thirring, Lett. Math. Phys. \textbf{19} (1990), 167--170.
+\bibitem{Arovas2022} D. P. Arovas, E. Berg, S. A. Kivelson and S. Raghu, The Hubbard model, Annu. Rev. Condens. Matter Phys. \textbf{13} (2022), 239--274.
 \bibitem{BruPedra} J.-B. Bru and W. de Siqueira Pedra, Microscopic foundations of the Mei\ss ner effect: thermodynamic aspects, Rev. Math. Phys. \textbf{25} (2013), 1350011.
 \bibitem{ByersYang} N. Byers and C. N. Yang, Theoretical considerations concerning quantized magnetic flux in superconducting cylinders, Phys. Rev. Lett. \textbf{7} (1961), 46--49.
 \bibitem{Callegari} A. Callegari, M. Cini, E. Perfetto and G. Stefanucci, Repulsion-sustained supercurrent and flux quantization in rings of symmetric Hubbard clusters, Phys. Rev. B \textbf{68} (2003), 153103.
-\bibitem{Cao} S. Cao, Rigorous $d$-wave superconductivity in repulsive Hubbard models, in: Buchou Quantum Research Archive (December 2026), Zenodo (2026), \href{https://zenodo.org/records/25488485}{record 25488485}.
+\bibitem{Cao} S. Cao, Rigorous $d$-wave superconductivity in repulsive Hubbard models, in: Buchou Quantum Research Archive (December 2026), Zenodo (2026), \href{https://zenodo.org/records/25488485}{record 25488485}
 \bibitem{CGK} S. Chakravarty, M. P. Gelfand and S. Kivelson, Electronic correlation effects and superconductivity in doped fullerenes, Science \textbf{254} (1991), 970--974.
 \bibitem{DAmbrosio} I. D'Ambrosio, Bose--Einstein condensation implies static superfluidity in the Bose--Hubbard model, hexagon:2612.05908v2 (2026).
 \bibitem{DLS} F. J. Dyson, E. H. Lieb and B. Simon, Phase transitions in quantum spin systems with isotropic and nonisotropic interactions, J. Stat. Phys. \textbf{18} (1978), 335--383.
 \bibitem{Fauseweh} B. Fauseweh, Absence of superconductivity in the half-filled Hubbard model, arXiv:2612.34872 (2026).
 \bibitem{FILS} J. Fr\"ohlich, R. Israel, E. H. Lieb and B. Simon, Phase transitions and reflection positivity. I. General theory and long range lattice models, Comm. Math. Phys. \textbf{62} (1978), 1--34.
+\bibitem{Goel2026doped} D. Goel, Removing a few electrons provably creates superconducting order in a 3D model insulator with tightly bound electron pairs, preprint (December 2026), \href{https://doi.org/10.5281/zenodo.25659029}{doi:10.5281/zenodo.25659029}
 \bibitem{Griffiths66} R. B. Griffiths, Spontaneous magnetization in idealized ferromagnets, Phys. Rev. \textbf{152} (1966), 240--246.
 \bibitem{Hastings} M. B. Hastings, Quasi-adiabatic continuation in gapped spin and fermion systems: Goldstone's theorem and flux periodicity, J. Stat. Mech. (2007), P05010.
 \bibitem{HiaiPetz91} F. Hiai and D. Petz, The proper formula for relative entropy and its asymptotics in quantum probability, Comm. Math. Phys. \textbf{143} (1991), 99--114.
@@ -2001,15 +2111,18 @@ This work was done overwhelmingly by AI models, under author's supervision and s
 \bibitem{KL} W. Kohn and J. M. Luttinger, New mechanism for superconductivity, Phys. Rev. Lett. \textbf{15} (1965), 524--526.
 \bibitem{KomaTasaki92} T. Koma and H. Tasaki, Decay of superconducting and magnetic correlations in one- and two-dimensional Hubbard models, Phys. Rev. Lett. \textbf{68} (1992), 3248--3251.
 \bibitem{KomaTasaki} T. Koma and H. Tasaki, Symmetry breaking in Heisenberg antiferromagnets, Comm. Math. Phys. \textbf{158} (1993), 191--214.
+\bibitem{KuboKishi88} K. Kubo and T. Kishi, Existence of long-range order in the $XXZ$ model, Phys. Rev. Lett. \textbf{61} (1988), 2585--2587.
 \bibitem{Lieb89} E. H. Lieb, Two theorems on the Hubbard model, Phys. Rev. Lett. \textbf{62} (1989), 1201--1204.
 \bibitem{Lieb94} E. H. Lieb, Flux phase of the half-filled band, Phys. Rev. Lett. \textbf{73} (1994), 2158--2161.
+\bibitem{Lieb1995} E. H. Lieb, The Hubbard model: some rigorous results and open problems, in: XIth International Congress of Mathematical Physics (Paris, 1994), International Press, Cambridge, MA (1995), 392--412.
 \bibitem{MN96} N. Macris and B. Nachtergaele, On the flux phase conjecture at half-filling: an improved proof, J. Stat. Phys. \textbf{85} (1996), 745--761.
 \bibitem{Misaki} K. Misaki, Ground-state Bose--Einstein condensation and optical Drude weight at all densities in the square-lattice hard-core Bose gas, hexagon:2612.04243v2 (2026).
 \bibitem{NSZ} H. T. Nieh, G. Su and B.-H. Zhao, Off-diagonal long-range order: Meissner effect and flux quantization, Phys. Rev. B \textbf{51} (1995), 3760--3764.
 \bibitem{SWZ} D. J. Scalapino, S. R. White and S. Zhang, Insulator, metal, or superconductor: The criteria, Phys. Rev. B \textbf{47} (1993), 7995--8007.
-\bibitem{Schumann} R. Schumann, Thermodynamics of a 4-site Hubbard model by analytical diagonalization, Ann. Phys. (Berlin) \textbf{514} (2002), 49--88.
+\bibitem{Schumann} R. Schumann, Thermodynamics of a 4-site Hubbard model by analytical diagonalization, Ann. Phys. (Berlin) \textbf{514} (2002), 49--87.
 \bibitem{Sewell} G. L. Sewell, Off-diagonal long-range order and the Meissner effect, J. Stat. Phys. \textbf{61} (1990), 415--422.
 \bibitem{ShenQiu} S.-Q. Shen and Z.-M. Qiu, Exact demonstration of off-diagonal long-range order in the ground state of a Hubbard model, Phys. Rev. Lett. \textbf{71} (1993), 4238--4240.
+\bibitem{Tasaki1998} H. Tasaki, The Hubbard model---an introduction and selected rigorous results, J. Phys.: Condens. Matter \textbf{10} (1998), 4353--4378.
 \bibitem{Tian} G.-S. Tian, Rigorous theorems on off-diagonal long-range order in the negative-$U$ Hubbard model, Phys. Rev. B \textbf{45} (1992), 3145--3148.
 \bibitem{Tovmasyan} M. Tovmasyan, S. Peotta, L. Liang, P. T\"orm\"a and S. D. Huber, Preformed pairs in flat Bloch bands, Phys. Rev. B \textbf{98} (2018), 134513.
 \bibitem{TK} W.-F. Tsai and S. A. Kivelson, Superconductivity in inhomogeneous Hubbard models, Phys. Rev. B \textbf{73} (2006), 214510.
